@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DailyPulse – Technology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ══ VARIABLES & RESET ══ */
+    :root{
+      --red:#BB1919;--red-dark:#8B0000;
+      --tech:#0a1628;--tech-mid:#1a2d4a;--tech-accent:#00d4ff;--tech-purple:#7c3aed;
+      --black:#0A0A0A;--white:#fff;
+      --off-white:#F7F5F2;--light-gray:#EDEBE8;
+      --mid-gray:#9A9693;--dark-gray:#2C2C2C;
+      --accent:#E8A020;--nav-h:52px;--r:4px;
+      --sh:0 6px 20px rgba(0,0,0,.12);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:var(--off-white);color:var(--black);font-size:15px;line-height:1.55}
+    a{text-decoration:none;color:inherit}
+    img{display:block;width:100%;object-fit:cover}
+    button{font-family:inherit;cursor:pointer}
+
+    /* ══ TOPBAR ══ */
+    .topbar{background:var(--black);color:#aaa;font-size:11px;letter-spacing:.05em;padding:6px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .topbar-right{display:flex;gap:14px;flex-shrink:0}
+    .topbar a{color:#aaa;transition:color .2s}.topbar a:hover{color:#fff}
+
+    /* ══ HEADER ══ */
+    header{background:var(--red);position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+    .header-inner{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:var(--nav-h);gap:12px}
+    .logo{font-family:'Playfair Display',serif;font-weight:900;font-size:24px;color:#fff;letter-spacing:-.03em;display:flex;align-items:center;gap:8px;flex-shrink:0}
+    .logo-icon{background:#fff;color:var(--red);width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900}
+    .desktop-nav{display:flex;gap:2px}
+    .desktop-nav a{color:rgba(255,255,255,.85);font-size:13px;font-weight:500;padding:7px 10px;border-radius:var(--r);transition:all .2s;white-space:nowrap}
+    .desktop-nav a:hover,.desktop-nav a.active{background:rgba(255,255,255,.18);color:#fff}
+    .header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+    .header-search{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:5px 12px 5px 9px;display:flex;align-items:center;gap:5px;color:#fff;transition:background .2s}
+    .header-search:focus-within{background:rgba(255,255,255,.28)}
+    .header-search input{background:none;border:none;outline:none;color:#fff;font-size:13px;width:130px;font-family:inherit}
+    .header-search input::placeholder{color:rgba(255,255,255,.6)}
+    .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px}
+    .hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:all .3s}
+    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .hamburger.open span:nth-child(2){opacity:0}
+    .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+    /* ══ MOBILE DRAWER ══ */
+    .mobile-menu{position:fixed;top:0;left:-280px;width:280px;height:100vh;background:var(--black);z-index:300;transition:left .3s ease;overflow-y:auto}
+    .mobile-menu.open{left:0}
+    .mobile-menu-inner{padding:70px 24px 32px;display:flex;flex-direction:column;gap:4px}
+    .mobile-menu-inner a{color:#ccc;font-size:16px;font-weight:500;padding:12px 14px;border-radius:var(--r);transition:all .2s}
+    .mobile-menu-inner a:hover,.mobile-menu-inner a.active{background:rgba(255,255,255,.08);color:#fff}
+    .mob-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:299;display:none}
+    .mob-overlay.open{display:block}
+
+    /* ══ TICKER ══ */
+    .ticker{background:var(--dark-gray);color:#fff;overflow:hidden;white-space:nowrap;height:34px;display:flex;align-items:center}
+    .ticker-label{background:var(--red);padding:0 14px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;height:100%;display:flex;align-items:center;flex-shrink:0}
+    .ticker-overflow{overflow:hidden;flex:1}
+    .ticker-track{display:inline-flex;animation:ticker 45s linear infinite;gap:60px;padding-left:30px}
+    .ticker-track span{font-size:12px;color:#ddd}
+    .ticker-track span::before{content:'◆ ';color:var(--accent);font-size:8px;vertical-align:middle;margin-right:4px}
+    @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* ══ CAT BAND ══ */
+    .cat-band{background:#fff;border-bottom:1px solid var(--light-gray)}
+    .cat-band-inner{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;overflow-x:auto;scrollbar-width:none}
+    .cat-band-inner::-webkit-scrollbar{display:none}
+    .cat-link{padding:9px 14px;font-size:13px;font-weight:500;color:#555;white-space:nowrap;border-bottom:3px solid transparent;transition:all .2s;flex-shrink:0}
+    .cat-link:hover,.cat-link.active{color:var(--red);border-bottom-color:var(--red)}
+
+    /* ══ WRAPPER ══ */
+    .wrapper{max-width:1200px;margin:0 auto;padding:0 16px}
+
+    /* ══ TECH BANNER ══ */
+    .tech-banner{
+      position:relative;overflow:hidden;border-radius:6px;margin:22px 0 0;
+      background:var(--tech);
+      padding:36px 44px;display:flex;align-items:center;justify-content:space-between;gap:24px;
+    }
+    .tech-banner::before{
+      content:'';position:absolute;inset:0;
+      background:url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400&h=300&fit=crop') center/cover no-repeat;
+      opacity:.12;
+    }
+    /* animated grid lines */
+    .tech-banner::after{
+      content:'';position:absolute;inset:0;
+      background:
+        linear-gradient(rgba(0,212,255,.06) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(0,212,255,.06) 1px,transparent 1px);
+      background-size:40px 40px;
+      pointer-events:none;
+    }
+    .tech-banner-left{position:relative;z-index:1}
+    .tech-banner-icon{font-size:48px;line-height:1;margin-bottom:10px}
+    .tech-banner-title{font-family:'Playfair Display',serif;font-size:44px;font-weight:900;color:#fff;line-height:1.1}
+    .tech-banner-desc{font-size:15px;color:rgba(255,255,255,.75);margin-top:8px;max-width:500px;line-height:1.55}
+    .tech-banner-right{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;align-items:flex-end;flex-shrink:0}
+    .tech-stat{background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.25);color:#fff;font-size:12px;font-weight:600;padding:6px 16px;border-radius:20px;white-space:nowrap}
+
+    /* ══ SUB-NAV ══ */
+    .subnav{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0 4px}
+    .subnav-tab{padding:7px 18px;border-radius:20px;font-size:13px;font-weight:500;border:1.5px solid var(--light-gray);background:#fff;color:#555;transition:all .2s}
+    .subnav-tab:hover{border-color:var(--tech-accent);color:var(--tech)}
+    .subnav-tab.active{background:var(--tech);border-color:var(--tech);color:#fff}
+
+    /* ══ CONTENT ROW ══ */
+    .content-row{display:grid;grid-template-columns:1fr 296px;gap:28px;padding:20px 0 40px}
+    .main-col{min-width:0}.side-col{min-width:0}
+
+    /* ══ SECTION HEADER ══ */
+    .section-header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--black);padding-bottom:8px;margin-bottom:18px}
+    .section-title{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;display:flex;align-items:center;gap:9px}
+    .section-title::before{content:'';display:block;width:4px;height:20px;background:var(--red);border-radius:2px}
+    .section-more{font-size:12px;color:var(--red);font-weight:600;cursor:pointer}
+    .section-more:hover{text-decoration:underline}
+
+    /* ══ TOP STORY ══ */
+    .hero-story{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:6px;overflow:hidden;margin-bottom:24px;cursor:pointer;transition:box-shadow .2s,transform .2s}
+    .hero-story:hover{box-shadow:var(--sh);transform:translateY(-2px)}
+    .hero-story-img{overflow:hidden;min-height:280px}
+    .hero-story-img img{height:100%;min-height:280px;transition:transform .4s}
+    .hero-story:hover .hero-story-img img{transform:scale(1.04)}
+    .hero-story-body{padding:28px 26px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+    .story-tag{display:inline-block;background:var(--red);color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px;width:fit-content}
+    .story-tag.dark{background:var(--tech)}
+    .story-tag.purple{background:var(--tech-purple)}
+    .hero-story-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;line-height:1.3;color:var(--black)}
+    .hero-story-desc{font-size:14px;color:#555;line-height:1.6}
+    .hero-story-meta{font-size:12px;color:var(--mid-gray);display:flex;gap:12px;flex-wrap:wrap}
+    .reading-chip{background:var(--light-gray);color:#666;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:500}
+    .read-more{color:var(--red);font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+
+    /* ══ LIVE BADGE ══ */
+    .live-badge{display:inline-flex;align-items:center;gap:5px;background:var(--red);color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px;width:fit-content}
+    .live-dot{width:6px;height:6px;background:#fff;border-radius:50%;animation:pulse 1.2s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+    /* ══ LIVE UPDATES ══ */
+    .live-updates-box{background:#fff;border-radius:6px;padding:20px;margin-bottom:26px;border-left:4px solid var(--red)}
+    .live-updates-header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+    .live-updates-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700}
+    .live-update-item{padding:12px 0;border-bottom:1px solid var(--light-gray);display:flex;gap:14px;cursor:pointer}
+    .live-update-item:last-child{border-bottom:none}
+    .live-update-item:hover .lu-title{color:var(--red)}
+    .lu-time{font-size:11px;font-weight:700;color:var(--red);flex-shrink:0;width:48px;padding-top:2px}
+    .lu-title{font-size:14px;font-weight:600;line-height:1.4;margin-bottom:3px;transition:color .2s}
+    .lu-desc{font-size:12px;color:#666;line-height:1.45}
+
+    /* ══ ARTICLE GRIDS ══ */
+    .article-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}
+    .article-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:26px}
+    .article-card{background:#fff;border-radius:6px;overflow:hidden;cursor:pointer;transition:box-shadow .2s,transform .2s;display:flex;flex-direction:column}
+    .article-card:hover{box-shadow:var(--sh);transform:translateY(-2px)}
+    .article-card-img{overflow:hidden;aspect-ratio:16/9;position:relative}
+    .article-card-img img{height:100%;transition:transform .4s}
+    .article-card:hover .article-card-img img{transform:scale(1.04)}
+    .article-card-body{padding:14px;flex:1;display:flex;flex-direction:column;gap:6px}
+    .article-card-cat{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+    .article-card-title{font-family:'Source Serif 4',serif;font-size:15px;font-weight:600;line-height:1.4;color:var(--black)}
+    .article-card-desc{font-size:13px;color:#555;line-height:1.5;flex:1}
+    .article-card-meta{font-size:11px;color:var(--mid-gray);display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+    .video-badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;font-weight:600;padding:3px 9px;border-radius:3px}
+    .new-badge{position:absolute;top:8px;right:8px;background:var(--tech-accent);color:var(--tech);font-size:10px;font-weight:800;padding:2px 8px;border-radius:3px;letter-spacing:.05em}
+
+    /* ══ FEATURED FULL ══ */
+    .featured-full{position:relative;border-radius:6px;overflow:hidden;height:280px;cursor:pointer;margin-bottom:26px}
+    .featured-full img{width:100%;height:100%;transition:transform .4s}
+    .featured-full:hover img{transform:scale(1.03)}
+    .featured-full-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(10,22,40,.95) 40%,rgba(10,22,40,.2) 100%);padding:32px 36px;display:flex;flex-direction:column;justify-content:center;gap:10px;max-width:640px}
+    .featured-full-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#fff;line-height:1.3}
+    .featured-full-desc{font-size:14px;color:rgba(255,255,255,.8);line-height:1.5}
+    .featured-full-meta{font-size:12px;color:rgba(255,255,255,.5);display:flex;gap:12px;flex-wrap:wrap}
+
+    /* ══ TOPIC CARDS BAND ══ */
+    .topics-band{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:26px}
+    .topic-card{background:#fff;border-radius:6px;padding:16px 14px;text-align:center;cursor:pointer;border:2px solid transparent;transition:all .2s;border-top:3px solid transparent}
+    .topic-card:hover,.topic-card.active{box-shadow:var(--sh);transform:translateY(-2px)}
+    .topic-card-icon{font-size:28px;margin-bottom:8px}
+    .topic-card-name{font-size:13px;font-weight:700;color:var(--black);margin-bottom:3px}
+    .topic-card-count{font-size:11px;color:var(--mid-gray)}
+
+    /* ══ LIST CARDS ══ */
+    .list-card{display:flex;gap:12px;background:#fff;border-radius:6px;overflow:hidden;cursor:pointer;transition:box-shadow .2s}
+    .list-card:hover{box-shadow:var(--sh)}
+    .list-card-img{width:130px;flex-shrink:0;overflow:hidden}
+    .list-card-img img{height:100%;min-height:90px;transition:transform .3s}
+    .list-card:hover .list-card-img img{transform:scale(1.05)}
+    .list-card-body{padding:14px 14px 14px 0;display:flex;flex-direction:column;justify-content:center;gap:5px}
+    .list-card-tag{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+    .list-card-title{font-family:'Source Serif 4',serif;font-size:14px;font-weight:600;line-height:1.4;color:var(--black)}
+    .list-card-meta{font-size:11px;color:var(--mid-gray)}
+    .list-cards-col{display:flex;flex-direction:column;gap:12px;margin-bottom:26px}
+
+    /* ══ OPINION STRIP ══ */
+    .opinion-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+    .opinion-card{background:#fff;border-radius:6px;padding:18px;cursor:pointer;transition:box-shadow .2s;border-top:3px solid var(--tech)}
+    .opinion-card:hover{box-shadow:var(--sh)}
+    .opinion-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tech);margin-bottom:8px}
+    .opinion-title{font-family:'Source Serif 4',serif;font-size:15px;font-weight:600;line-height:1.4;margin-bottom:10px;color:var(--black)}
+    .opinion-author{display:flex;align-items:center;gap:8px}
+    .opinion-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+    .opinion-name{font-size:12px;font-weight:600;color:var(--black)}
+    .opinion-role{font-size:11px;color:var(--mid-gray)}
+
+    /* ══ STOCK TICKER WIDGET ══ */
+    .stock-widget{background:var(--tech);border-radius:6px;padding:16px 20px;margin-bottom:26px;overflow:hidden}
+    .stock-widget-title{font-size:11px;font-weight:700;color:rgba(255,255,255,.5);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+    .stock-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+    .stock-row:last-child{border-bottom:none}
+    .stock-name{font-size:13px;font-weight:700;color:#fff}
+    .stock-price{font-size:13px;color:rgba(255,255,255,.7);margin-left:auto;margin-right:12px}
+    .stock-change{font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px}
+    .stock-up{color:#00c853;background:rgba(0,200,83,.12)}
+    .stock-down{color:#ff5252;background:rgba(255,82,82,.12)}
+
+    /* ══ DATA BOX ══ */
+    .data-box{background:var(--tech);border-radius:6px;padding:22px;margin-bottom:26px;color:#fff}
+    .data-box-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+    .data-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .data-item-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--tech-accent);line-height:1}
+    .data-item-label{font-size:11px;color:rgba(255,255,255,.65);margin-top:4px;line-height:1.4}
+
+    /* ══ SIDEBAR WIDGETS ══ */
+    .sidebar-widget{margin-bottom:26px}
+    .widget-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;border-left:3px solid var(--red);padding-left:10px;margin-bottom:14px}
+    .weather-widget{background:linear-gradient(135deg,#1a3a5c 0%,#2d6ea8 100%);border-radius:6px;padding:16px;color:#fff}
+    .weather-icon{font-size:30px;margin-bottom:5px}
+    .weather-city{font-size:12px;opacity:.7;margin-bottom:3px}
+    .weather-temp{font-family:'Playfair Display',serif;font-size:44px;font-weight:700;line-height:1}
+    .weather-desc{font-size:13px;opacity:.85;margin-bottom:12px}
+    .weather-row{display:flex;justify-content:space-between;font-size:11px;opacity:.7;flex-wrap:wrap;gap:4px}
+    .most-read-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--light-gray);cursor:pointer;text-decoration:none;color:inherit}
+    .most-read-item:last-child{border-bottom:none}
+    .most-read-item:hover .most-read-title{color:var(--red)}
+    .most-read-rank{font-family:'Playfair Display',serif;font-weight:900;font-size:20px;color:var(--red);line-height:1;flex-shrink:0;width:24px;text-align:center}
+    .most-read-title{font-size:13px;font-weight:500;line-height:1.4;transition:color .2s}
+
+    /* Timeline */
+    .timeline{padding-left:16px;border-left:2px solid var(--light-gray)}
+    .timeline-item{position:relative;padding-left:16px;padding-bottom:18px}
+    .timeline-item::before{content:'';position:absolute;left:-20px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--tech)}
+    .timeline-item:last-child{padding-bottom:0}
+    .timeline-date{font-size:10px;font-weight:700;color:var(--tech);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+    .timeline-title{font-size:13px;font-weight:600;color:var(--black);line-height:1.4;margin-bottom:3px;cursor:pointer;transition:color .2s}
+    .timeline-title:hover{color:var(--red)}
+    .timeline-desc{font-size:12px;color:#666;line-height:1.4}
+
+    /* Correspondent */
+    .corr-card{background:#fff;border-radius:6px;padding:14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+    .corr-init{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#fff;flex-shrink:0}
+    .corr-name{font-size:14px;font-weight:700;margin-bottom:2px}
+    .corr-role{font-size:11px;color:var(--tech);font-weight:600;margin-bottom:4px}
+    .corr-bio{font-size:12px;color:#666;line-height:1.4}
+
+    /* Newsletter */
+    .newsletter-widget{background:var(--black);border-radius:6px;padding:16px;color:#fff}
+    .newsletter-widget h3{font-family:'Playfair Display',serif;font-size:16px;margin-bottom:7px}
+    .newsletter-widget p{font-size:12px;color:#aaa;margin-bottom:12px}
+    .newsletter-input{width:100%;padding:8px 11px;border:1px solid #444;border-radius:var(--r);background:#1a1a1a;color:#fff;font-size:13px;margin-bottom:8px;outline:none;font-family:inherit;transition:border-color .2s}
+    .newsletter-input:focus{border-color:var(--red)}
+    .btn-red{background:var(--red);color:#fff;border:none;padding:9px 16px;border-radius:var(--r);font-size:13px;font-weight:600;width:100%;font-family:inherit;transition:background .2s}
+    .btn-red:hover{background:var(--red-dark)}
+    .ad-placeholder{background:var(--light-gray);border-radius:var(--r);height:250px;display:flex;align-items:center;justify-content:center;color:var(--mid-gray);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px dashed #ccc}
+
+    /* ══ MODAL ══ */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:500;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
+    .modal-overlay.open{display:flex;animation:fadeIn .2s ease}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    .modal{background:#fff;max-width:720px;width:100%;border-radius:8px;overflow-y:auto;max-height:92vh;padding:28px 24px;position:relative;animation:slideUp .25s ease}
+    @keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+    .modal-close{position:absolute;top:14px;right:14px;background:var(--light-gray);border:none;width:30px;height:30px;border-radius:50%;font-size:13px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+    .modal-close:hover{background:#ddd}
+    .modal-hero{width:100%;max-height:300px;object-fit:cover;border-radius:4px;margin:12px 0 16px}
+    .modal-cat{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+    .modal-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;line-height:1.25;margin-bottom:10px}
+    .modal-meta{font-size:12px;color:var(--mid-gray);margin-bottom:16px;display:flex;gap:14px;flex-wrap:wrap}
+    .modal-body{font-family:'Source Serif 4',serif;font-size:16px;line-height:1.75;color:#222}
+    .modal-body p{margin-bottom:14px}
+    .modal-body h3{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;margin:22px 0 10px}
+    .modal-body blockquote{background:var(--off-white);border-left:4px solid var(--tech);padding:14px 18px;margin:18px 0;border-radius:0 4px 4px 0;font-style:italic;font-size:17px;color:#333;line-height:1.6}
+    .modal-share{display:flex;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--light-gray);flex-wrap:wrap}
+    .share-btn{padding:7px 14px;border-radius:var(--r);font-size:12px;font-weight:600;border:none;color:#fff;cursor:pointer;transition:opacity .2s}
+    .share-btn:hover{opacity:.85}
+    .share-x{background:#0f1419}.share-fb{background:#1877f2}.share-li{background:#0a66c2}.share-cp{background:var(--dark-gray)}
+
+    /* ══ BACK TO TOP ══ */
+    .back-to-top{position:fixed;bottom:28px;right:24px;width:44px;height:44px;background:var(--red);color:#fff;border:none;border-radius:50%;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:400;display:flex;align-items:center;justify-content:center}
+    .back-to-top.visible{opacity:1;pointer-events:auto}
+    .back-to-top:hover{transform:translateY(-3px)}
+
+    /* ══ FOOTER ══ */
+    footer{background:var(--black);color:#888;margin-top:40px}
+    .footer-main{max-width:1200px;margin:0 auto;padding:32px 16px 24px;display:grid;grid-template-columns:200px 1fr 1fr 1fr;gap:28px}
+    .footer-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:#fff;margin-bottom:9px}
+    .footer-tagline{font-size:12px;line-height:1.6;margin-bottom:14px}
+    .footer-socials{display:flex;gap:8px}
+    .social-btn{width:32px;height:32px;background:#222;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;transition:background .2s;cursor:pointer}
+    .social-btn:hover{background:var(--red);color:#fff}
+    .footer-col h4{color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+    .footer-col a{display:block;font-size:12px;color:#777;margin-bottom:7px;transition:color .2s}
+    .footer-col a:hover{color:#fff}
+    .footer-bottom{border-top:1px solid #222;max-width:1200px;margin:0 auto;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-size:11px;flex-wrap:wrap;gap:6px}
+
+    /* ══ FADE UP ══ */
+    .fade-up{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+    .fade-up.visible{opacity:1;transform:translateY(0)}
+
+    /* ══ RESPONSIVE ══ */
+    @media(max-width:960px){
+      .desktop-nav{display:none}.hamburger{display:flex}
+      .header-search input{width:80px}
+      .content-row{grid-template-columns:1fr 250px;gap:20px}
+      .article-grid-3{grid-template-columns:repeat(2,1fr)}
+      .topics-band{grid-template-columns:repeat(2,1fr)}
+      .opinion-strip{grid-template-columns:repeat(2,1fr)}
+      .data-grid{grid-template-columns:repeat(3,1fr)}
+      .footer-main{grid-template-columns:1fr 1fr}
+      .tech-banner-title{font-size:34px}
+      .tech-banner-right{display:none}
+    }
+    @media(max-width:680px){
+      #datetime{display:none}
+      .content-row{grid-template-columns:1fr}
+      .article-grid-3{grid-template-columns:repeat(2,1fr)}
+      .article-grid-2{grid-template-columns:1fr}
+      .hero-story{grid-template-columns:1fr}
+      .hero-story-img{min-height:200px}
+      .featured-full{height:210px}
+      .featured-full-overlay{max-width:100%;padding:20px}
+      .featured-full-title{font-size:20px}
+      .opinion-strip{grid-template-columns:1fr}
+      .topics-band{grid-template-columns:repeat(2,1fr)}
+      .tech-banner{padding:24px 20px}
+      .tech-banner-title{font-size:26px}
+      .footer-main{grid-template-columns:1fr 1fr;gap:20px}
+    }
+    @media(max-width:420px){
+      .article-grid-3{grid-template-columns:1fr}
+      .topics-band{grid-template-columns:repeat(2,1fr)}
+      .data-grid{grid-template-columns:repeat(2,1fr)}
+      .tech-banner-title{font-size:22px}
+      .hero-story-title{font-size:20px}
+      .footer-main{grid-template-columns:1fr}
+      .opinion-strip{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ TOPBAR ══ -->
+<div class="topbar">
+  <span id="datetime"></span>
+  <div class="topbar-right">
+    <a href="login.html">Sign In</a>
+    <a href="login.html">Subscribe</a>
+  </div>
+</div>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo" style="color:#fff">
+      <div class="logo-icon">DP</div>
+      <span style="font-family:'Playfair Display',serif">DailyPulse</span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="../index.html">Home</a>
+      <a href="World.html">World</a>
+      <a href="UK.html">UK</a>
+      <a href="Politics.html">Politics</a>
+      <a href="Technology.html" class="active">Tech</a>
+      <a href="Business.html">Business</a>
+      <a href="Science.html">Science</a>
+      <a href="Sport.html">Sport</a>
+    </nav>
+    <div class="header-actions">
+      <div class="header-search">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search…" id="searchInput" onkeydown="handleSearch(event)">
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE DRAWER -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-inner">
+    <a href="../index.html">Home</a>
+    <a href="World.html">World</a>
+    <a href="UK.html">UK</a>
+    <a href="Politics.html">Politics</a>
+    <a href="Technology.html" class="active">Tech</a>
+    <a href="Business.html">Business</a>
+    <a href="Science.html">Science</a>
+    <a href="Sport.html">Sport</a>
+  </div>
+</div>
+<div class="mob-overlay" id="mobOverlay" onclick="closeMob()"></div>
+
+<!-- ══ TICKER ══ -->
+<div class="ticker">
+  <div class="ticker-label">Breaking</div>
+  <div class="ticker-overflow">
+    <div class="ticker-track">
+      <span>AI regulation bill passes Senate committee in bipartisan vote</span>
+      <span>Quantum chip achieves 1,000-qubit milestone</span>
+      <span>Self-driving trucks begin commercial runs across Texas</span>
+      <span>Cybersecurity breach exposes 40 million financial records</span>
+      <span>ByteDance reports record $15bn quarterly profit</span>
+      <span>Deepfake detection startup raises $200m Series C</span>
+      <span>AI regulation bill passes Senate committee in bipartisan vote</span>
+      <span>Quantum chip achieves 1,000-qubit milestone</span>
+      <span>Self-driving trucks begin commercial runs across Texas</span>
+      <span>Cybersecurity breach exposes 40 million financial records</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CAT BAND ══ -->
+<div class="cat-band">
+  <div class="cat-band-inner">
+    <a href="../index.html"    class="cat-link">Top Stories</a>
+    <a href="World.html"       class="cat-link">World</a>
+    <a href="UK.html"          class="cat-link">UK</a>
+    <a href="Politics.html"    class="cat-link">Politics</a>
+    <a href="Business.html"    class="cat-link">Business</a>
+    <a href="Technology.html"  class="cat-link active">Technology</a>
+    <a href="Science.html"     class="cat-link">Science</a>
+    <a href="Health.html"      class="cat-link">Health</a>
+    <a href="Environment.html" class="cat-link">Environment</a>
+    <a href="Arts.html"        class="cat-link">Arts</a>
+    <a href="Sport.html"       class="cat-link">Sport</a>
+    <a href="Travel.html"      class="cat-link">Travel</a>
+  </div>
+</div>
+
+<!-- ══════════════ MAIN ══════════════ -->
+<main class="wrapper">
+
+  <!-- TECH BANNER -->
+  <div class="tech-banner fade-up">
+    <div class="tech-banner-left">
+      <div class="tech-banner-icon">💻</div>
+      <div class="tech-banner-title">Technology</div>
+      <div class="tech-banner-desc">Artificial intelligence, cybersecurity, startups and the digital forces reshaping every industry — reported by DailyPulse's dedicated technology team.</div>
+    </div>
+    <div class="tech-banner-right">
+      <span class="tech-stat">210 articles this week</span>
+      <span class="tech-stat">Updated daily</span>
+      <span class="tech-stat">9 tech journalists</span>
+    </div>
+  </div>
+
+  <!-- SUB-NAV TABS -->
+  <div class="subnav fade-up">
+    <button class="subnav-tab active" data-tab="all">All Tech</button>
+    <button class="subnav-tab" data-tab="ai">Artificial Intelligence</button>
+    <button class="subnav-tab" data-tab="cyber">Cybersecurity</button>
+    <button class="subnav-tab" data-tab="startups">Startups</button>
+    <button class="subnav-tab" data-tab="bigtech">Big Tech</button>
+    <button class="subnav-tab" data-tab="hardware">Hardware</button>
+    <button class="subnav-tab" data-tab="policy">Policy & Regulation</button>
+  </div>
+
+  <!-- ════ CONTENT ROW ════ -->
+  <div class="content-row">
+    <div class="main-col">
+
+      <!-- TOP STORY -->
+      <div class="fade-up">
+        <div class="section-header">
+          <div class="section-title">Top Story</div>
+          <span class="live-badge"><span class="live-dot"></span>Live Updates</span>
+        </div>
+        <div class="hero-story" onclick="openModal('ai-bill')">
+          <div class="hero-story-img">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=500&fit=crop" alt="AI Regulation">
+          </div>
+          <div class="hero-story-body">
+            <span class="story-tag dark">Policy</span>
+            <div class="hero-story-title">Landmark AI Regulation Bill Passes Senate Committee in Rare Bipartisan Vote</div>
+            <div class="hero-story-desc">The Algorithmic Accountability and Safety Act advances to the full Senate floor — the most significant move toward federal AI oversight in US history.</div>
+            <div class="hero-story-meta">
+              <span>By James Colton</span>
+              <span>1 hour ago</span>
+              <span class="reading-chip">4 min read</span>
+            </div>
+            <span class="read-more">Read full story →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE UPDATES -->
+      <div class="fade-up">
+        <div class="live-updates-box">
+          <div class="live-updates-header">
+            <span class="live-badge"><span class="live-dot"></span>Live</span>
+            <span class="live-updates-title">AI Regulation Bill — Live Updates</span>
+          </div>
+          <div class="live-update-item" onclick="openModal('lu1')">
+            <div class="lu-time">15:30</div>
+            <div>
+              <div class="lu-title">Senate floor debate scheduled for June 24th</div>
+              <div class="lu-desc">Majority leader confirms three weeks of floor time — amendments expected from both sides.</div>
+            </div>
+          </div>
+          <div class="live-update-item" onclick="openModal('lu2')">
+            <div class="lu-time">13:55</div>
+            <div>
+              <div class="lu-title">Google, Microsoft issue statements supporting "regulatory clarity"</div>
+              <div class="lu-desc">Both companies backed the bill's passage while flagging concerns over specific audit timelines.</div>
+            </div>
+          </div>
+          <div class="live-update-item" onclick="openModal('lu3')">
+            <div class="lu-time">11:40</div>
+            <div>
+              <div class="lu-title">Meta and OpenAI oppose mandatory third-party audits</div>
+              <div class="lu-desc">Joint statement warns the audit requirement would "disproportionately burden" smaller AI developers.</div>
+            </div>
+          </div>
+          <div class="live-update-item" onclick="openModal('lu4')">
+            <div class="lu-time">09:15</div>
+            <div>
+              <div class="lu-title">Committee passes bill 14–9 in bipartisan vote</div>
+              <div class="lu-desc">Five Republicans joined all nine Democrats on the Commerce Committee to advance the legislation.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOPICS BAND -->
+      <div class="fade-up">
+        <div class="section-header">
+          <div class="section-title">Browse by Topic</div>
+        </div>
+        <div class="topics-band">
+          <div class="topic-card" style="border-top-color:#7c3aed" onclick="setTopic(this)">
+            <div class="topic-card-icon">🤖</div>
+            <div class="topic-card-name">Artificial Intelligence</div>
+            <div class="topic-card-count">74 stories</div>
+          </div>
+          <div class="topic-card" style="border-top-color:#dc2626" onclick="setTopic(this)">
+            <div class="topic-card-icon">🛡️</div>
+            <div class="topic-card-name">Cybersecurity</div>
+            <div class="topic-card-count">38 stories</div>
+          </div>
+          <div class="topic-card" style="border-top-color:#0a1628" onclick="setTopic(this)">
+            <div class="topic-card-icon">🚀</div>
+            <div class="topic-card-name">Startups & VC</div>
+            <div class="topic-card-count">29 stories</div>
+          </div>
+          <div class="topic-card" style="border-top-color:#059669" onclick="setTopic(this)">
+            <div class="topic-card-icon">🔬</div>
+            <div class="topic-card-name">Hardware & Chips</div>
+            <div class="topic-card-count">22 stories</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LATEST TECH NEWS -->
+      <div class="fade-up">
+        <div class="section-header">
+          <div class="section-title">Latest Tech News</div>
+          <span class="section-more" onclick="loadMore()">Load more →</span>
+        </div>
+        <div class="article-grid-3" id="articleGrid">
+          <div class="article-card" onclick="openModal('quantum')">
+            <div class="article-card-img">
+              <div class="new-badge">NEW</div>
+              <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=500&h=300&fit=crop" alt="">
+            </div>
+            <div class="article-card-body">
+              <div class="article-card-cat">Hardware</div>
+              <div class="article-card-title">IBM Quantum Chip Achieves 1,000-Qubit Milestone</div>
+              <div class="article-card-desc">Breakthrough signals step-change in computational power for drug discovery and logistics.</div>
+              <div class="article-card-meta"><span>3 hours ago</span><span class="reading-chip">5 min</span></div>
+            </div>
+          </div>
+          <div class="article-card" onclick="openModal('autonomous')">
+            <div class="article-card-img">
+              <div class="video-badge">▶ Video</div>
+              <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=500&h=300&fit=crop" alt="">
+            </div>
+            <div class="article-card-body">
+              <div class="article-card-cat">Autonomous Vehicles</div>
+              <div class="article-card-title">Self-Driving Trucks Begin Commercial Freight Runs Across Texas</div>
+              <div class="article-card-desc">Aurora Innovation launches fully driverless hauls on 500-mile I-45 corridor between Dallas and Houston.</div>
+              <div class="article-card-meta"><span>5 hours ago</span><span class="reading-chip">4 min</span></div>
+            </div>
+          </div>
+          <div class="article-card" onclick="openModal('breach')">
+            <div class="article-card-img">
+              <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=500&h=300&fit=crop" alt="">
+            </div>
+            <div class="article-card-body">
+              <div class="article-card-cat">Cybersecurity</div>
+              <div class="article-card-title">Cybersecurity Breach Exposes 40 Million Financial Records</div>
+              <div class="article-card-desc">Major bank confirms attack; regulators open investigation into data protection failures.</div>
+              <div class="article-card-meta"><span>6 hours ago</span><span class="reading-chip">5 min</span></div>
+            </div>
+          </div>
+          <div class="article-card" onclick="openModal('deepfake')">
+            <div class="article-card-img">
+              <div class="new-badge">NEW</div>
+              <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500&h=300&fit=crop" alt="">
+            </div>
+            <div class="article-card-body">
+              <div class="article-card-cat">Startups</div>
+              <div class="article-card-title">Deepfake Detection Startup Raises $200m Series C at $2bn Valuation</div>
+              <div class="article-card-desc">Growing demand from media companies and government clients drives record valuation.</div>
+              <div class="article-card-meta"><span>7 hours ago</span><span class="reading-chip">4 min</span></div>
+            </div>
+          </div>
+          <div class="article-card" onclick="openModal('bytedance')">
+            <div class="article-card-img">
+              <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=500&h=300&fit=crop" alt="">
+            </div>
+            <div class="article-card-body">
+              <div class="article-card-cat">Big Tech</div>
+              <div class="article-card-title">ByteDance Reports Record $15bn Quarterly Profit Despite Regulatory Pressure</div>
+              <div class="article-card-desc">TikTok parent's advertising revenue surges 34% as western regulators circle the company.</div>
+              <div class="article-card-meta"><span>9 hours ago</span><span class="reading-chip">3 min</span></div>
+            </div>
+          </div>
+          <div class="article-card" onclick="openModal('ai-hospital')">
+            <div class="article-card-img">
+              <div class="video-badge">▶ Video</div>
+              <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=500&h=300&fit=crop" alt="">
+            </div>
+            <div class="article-card-body">
+              <div class="article-card-cat">AI &amp; Innovation</div>
+              <div class="article-card-title">Inside the World's First Hospital Entirely Designed by AI</div>
+              <div class="article-card-desc">Singapore's new medical centre used machine learning for every design decision — emergency times down 31%.</div>
+              <div class="article-card-meta"><span>Yesterday</span><span class="reading-chip">3 min</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURED FULL WIDTH -->
+      <div class="fade-up">
+        <div class="featured-full" onclick="openModal('women-tech')">
+          <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=1200&h=400&fit=crop" alt="">
+          <div class="featured-full-overlay">
+            <span class="story-tag purple" style="margin-bottom:8px">Analysis</span>
+            <div class="featured-full-title">Why Women in Tech Are Still Leaving at Alarming Rates — Despite Every Pledge Made</div>
+            <div class="featured-full-desc">New longitudinal data covering 80,000 workers reveals the real causes. They have nothing to do with family commitments.</div>
+            <div class="featured-full-meta"><span>Dr. Priya Sharma</span><span>8 min read</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MORE STORIES LIST -->
+      <div class="fade-up">
+        <div class="section-header"><div class="section-title">More Technology Stories</div></div>
+        <div class="list-cards-col">
+          <div class="list-card" onclick="openModal('amazon-health')">
+            <div class="list-card-img"><img src="https://images.unsplash.com/photo-1591696331111-ef9586a5b17a?w=300&h=200&fit=crop" alt=""></div>
+            <div class="list-card-body">
+              <div class="list-card-tag">Big Tech</div>
+              <div class="list-card-title">Amazon Acquires Healthcare Giant in $8.5bn Deal to Dominate Primary Care</div>
+              <div class="list-card-meta">10 hours ago · 4 min read</div>
+            </div>
+          </div>
+          <div class="list-card" onclick="openModal('ev-battery')">
+            <div class="list-card-img"><img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=300&h=200&fit=crop" alt=""></div>
+            <div class="list-card-body">
+              <div class="list-card-tag">Clean Tech</div>
+              <div class="list-card-title">New Solid-State Battery Doubles EV Range — Goes to Mass Production in 2027</div>
+              <div class="list-card-meta">11 hours ago · 5 min read</div>
+            </div>
+          </div>
+          <div class="list-card" onclick="openModal('social-media')">
+            <div class="list-card-img"><img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=300&h=200&fit=crop" alt=""></div>
+            <div class="list-card-body">
+              <div class="list-card-tag">Social Media</div>
+              <div class="list-card-title">EU Fines Meta €1.2bn for GDPR Violations in Largest Ever Data Privacy Penalty</div>
+              <div class="list-card-meta">Yesterday · 4 min read</div>
+            </div>
+          </div>
+          <div class="list-card" onclick="openModal('space-tech')">
+            <div class="list-card-img"><img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=300&h=200&fit=crop" alt=""></div>
+            <div class="list-card-body">
+              <div class="list-card-tag">Space Tech</div>
+              <div class="list-card-title">SpaceX Starship Completes First Commercial Payload Delivery to Lunar Orbit</div>
+              <div class="list-card-meta">Yesterday · 6 min read</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OPINION STRIP -->
+      <div class="fade-up">
+        <div class="section-header">
+          <div class="section-title">Opinion &amp; Analysis</div>
+          <a href="#" class="section-more">All analysis →</a>
+        </div>
+        <div class="opinion-strip">
+          <div class="opinion-card" onclick="openModal('op1')">
+            <div class="opinion-label">Analysis</div>
+            <div class="opinion-title">The AI Regulation Bill Is a Start. It Is Not Enough.</div>
+            <div class="opinion-author">
+              <div class="opinion-avatar" style="background:#0a1628">JC</div>
+              <div><div class="opinion-name">James Colton</div><div class="opinion-role">Tech Policy Correspondent</div></div>
+            </div>
+          </div>
+          <div class="opinion-card" onclick="openModal('op2')">
+            <div class="opinion-label">Opinion</div>
+            <div class="opinion-title">The Quantum Computing Race Is Not About Computers. It's About National Security.</div>
+            <div class="opinion-author">
+              <div class="opinion-avatar" style="background:#7c3aed">PS</div>
+              <div><div class="opinion-name">Dr. Priya Sharma</div><div class="opinion-role">Technology Editor</div></div>
+            </div>
+          </div>
+          <div class="opinion-card" onclick="openModal('op3')">
+            <div class="opinion-label">In Depth</div>
+            <div class="opinion-title">Big Tech Lobbying Spent $340m in Q1 — and It's Only Getting Started</div>
+            <div class="opinion-author">
+              <div class="opinion-avatar" style="background:#BB1919">AR</div>
+              <div><div class="opinion-name">Alex Reed</div><div class="opinion-role">Investigations Desk</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TECH IN NUMBERS -->
+      <div class="fade-up">
+        <div class="data-box">
+          <div class="data-box-title">📊 Technology in Numbers</div>
+          <div class="data-grid">
+            <div><div class="data-item-num">$340M</div><div class="data-item-label">AI industry lobbying spend in Q1 2026 — up 280%</div></div>
+            <div><div class="data-item-num">40M</div><div class="data-item-label">Financial records exposed in latest cybersecurity breach</div></div>
+            <div><div class="data-item-num">1,000</div><div class="data-item-label">Qubits on IBM's latest quantum processor</div></div>
+            <div><div class="data-item-num">$15B</div><div class="data-item-label">ByteDance quarterly profit — an all-time record</div></div>
+            <div><div class="data-item-num">$200M</div><div class="data-item-label">Series C raised by deepfake detection startup</div></div>
+            <div><div class="data-item-num">31%</div><div class="data-item-label">Reduction in emergency response times at AI-designed hospital</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /main-col -->
+
+    <!-- ══ SIDEBAR ══ -->
+    <aside class="side-col">
+
+      <!-- Tech Stock Tracker -->
+      <div class="sidebar-widget fade-up">
+        <div class="widget-title">Tech Stocks</div>
+        <div class="stock-widget">
+          <div class="stock-widget-title">Live prices · Delayed 15 min</div>
+          <div class="stock-row">
+            <div class="stock-name">NVDA</div>
+            <div class="stock-price">$924.40</div>
+            <div class="stock-change stock-up">+3.2%</div>
+          </div>
+          <div class="stock-row">
+            <div class="stock-name">MSFT</div>
+            <div class="stock-price">$448.12</div>
+            <div class="stock-change stock-up">+1.8%</div>
+          </div>
+          <div class="stock-row">
+            <div class="stock-name">AAPL</div>
+            <div class="stock-price">$212.50</div>
+            <div class="stock-change stock-up">+0.9%</div>
+          </div>
+          <div class="stock-row">
+            <div class="stock-name">GOOGL</div>
+            <div class="stock-price">$178.30</div>
+            <div class="stock-change stock-down">-0.4%</div>
+          </div>
+          <div class="stock-row">
+            <div class="stock-name">META</div>
+            <div class="stock-price">$534.20</div>
+            <div class="stock-change stock-down">-1.1%</div>
+          </div>
+          <div class="stock-row">
+            <div class="stock-name">AMZN</div>
+            <div class="stock-price">$196.80</div>
+            <div class="stock-change stock-up">+2.1%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weather -->
+      <div class="sidebar-widget fade-up">
+        <div class="weather-widget">
+          <div class="weather-icon">⛅</div>
+          <div class="weather-city">Phnom Penh, KH</div>
+          <div class="weather-temp">32°</div>
+          <div class="weather-desc">Partly cloudy · Feels like 36°</div>
+          <div class="weather-row">
+            <span>Humidity 78%</span><span>Wind 14 km/h</span><span>UV High</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Most Read -->
+      <div class="sidebar-widget fade-up">
+        <div class="widget-title">Most Read</div>
+        <a class="most-read-item" onclick="openModal('ai-bill')">
+          <div class="most-read-rank">1</div>
+          <div class="most-read-title">Landmark AI Regulation Bill Passes Senate Committee</div>
+        </a>
+        <a class="most-read-item" onclick="openModal('breach')">
+          <div class="most-read-rank">2</div>
+          <div class="most-read-title">Cybersecurity Breach Exposes 40 Million Financial Records</div>
+        </a>
+        <a class="most-read-item" onclick="openModal('quantum')">
+          <div class="most-read-rank">3</div>
+          <div class="most-read-title">IBM Quantum Chip Achieves 1,000-Qubit Milestone</div>
+        </a>
+        <a class="most-read-item" onclick="openModal('women-tech')">
+          <div class="most-read-rank">4</div>
+          <div class="most-read-title">Why Women in Tech Are Still Leaving at Alarming Rates</div>
+        </a>
+        <a class="most-read-item" onclick="openModal('autonomous')">
+          <div class="most-read-rank">5</div>
+          <div class="most-read-title">Self-Driving Trucks Begin Commercial Freight Runs Across Texas</div>
+        </a>
+      </div>
+
+      <!-- Correspondents -->
+      <div class="sidebar-widget fade-up">
+        <div class="widget-title">Our Tech Team</div>
+        <div class="corr-card">
+          <div class="corr-init" style="background:#0a1628">JC</div>
+          <div>
+            <div class="corr-name">James Colton</div>
+            <div class="corr-role">Technology Policy</div>
+            <div class="corr-bio">Covers AI regulation, Big Tech and Washington's role in tech governance.</div>
+          </div>
+        </div>
+        <div class="corr-card">
+          <div class="corr-init" style="background:#7c3aed">PS</div>
+          <div>
+            <div class="corr-name">Dr. Priya Sharma</div>
+            <div class="corr-role">Technology &amp; Innovation</div>
+            <div class="corr-bio">Reports on AI, hardware, and the societal impact of emerging technologies.</div>
+          </div>
+        </div>
+        <div class="corr-card">
+          <div class="corr-init" style="background:#BB1919">AR</div>
+          <div>
+            <div class="corr-name">Alex Reed</div>
+            <div class="corr-role">Cybersecurity &amp; Privacy</div>
+            <div class="corr-bio">Investigations into data breaches, surveillance and digital rights.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="sidebar-widget fade-up">
+        <div class="widget-title">This Week in Tech</div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">Fri 6 Jun</div>
+            <div class="timeline-title" onclick="openModal('ai-bill')">AI regulation bill passes committee</div>
+            <div class="timeline-desc">14–9 bipartisan vote sends bill to Senate floor.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Thu 5 Jun</div>
+            <div class="timeline-title" onclick="openModal('autonomous')">First driverless truck commercial runs</div>
+            <div class="timeline-desc">Aurora Innovation launches on I-45 corridor.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Wed 4 Jun</div>
+            <div class="timeline-title" onclick="openModal('quantum')">IBM 1,000-qubit chip announced</div>
+            <div class="timeline-desc">Breakthrough in quantum computing published in Nature.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Tue 3 Jun</div>
+            <div class="timeline-title" onclick="openModal('breach')">Major cybersecurity breach confirmed</div>
+            <div class="timeline-desc">40 million records exposed; regulators open inquiry.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Mon 2 Jun</div>
+            <div class="timeline-title" onclick="openModal('deepfake')">Deepfake startup raises $200m</div>
+            <div class="timeline-desc">Series C at $2bn valuation — fastest in the sector.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="sidebar-widget fade-up">
+        <div class="newsletter-widget">
+          <h3>Tech Briefing</h3>
+          <p>The day's most important technology stories in your inbox every morning.</p>
+          <input class="newsletter-input" type="email" placeholder="your@email.com" id="emailInput">
+          <button class="btn-red" id="subscribeBtn">Subscribe Free</button>
+        </div>
+      </div>
+
+      <div class="sidebar-widget fade-up">
+        <div class="ad-placeholder">Advertisement</div>
+      </div>
+
+    </aside>
+  </div>
+</main>
+
+<!-- ══════════════ MODAL ══════════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-cat"   id="mCat"></div>
+    <h2 class="modal-title"  id="mTitle"></h2>
+    <div class="modal-meta"  id="mMeta"></div>
+    <img class="modal-hero"  id="mImg" src="" alt="">
+    <div class="modal-body"  id="mBody"></div>
+    <div class="modal-share">
+      <button class="share-btn share-x"  onclick="share('x')">𝕏 Twitter</button>
+      <button class="share-btn share-fb" onclick="share('fb')">f Facebook</button>
+      <button class="share-btn share-li" onclick="share('li')">in LinkedIn</button>
+      <button class="share-btn share-cp" id="cpBtn" onclick="share('cp')">🔗 Copy Link</button>
+    </div>
+  </div>
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-main">
+    <div>
+      <div class="footer-logo">DailyPulse</div>
+      <div class="footer-tagline">Independent journalism that informs, challenges, and connects the world since 1995.</div>
+      <div class="footer-socials">
+        <div class="social-btn">𝕏</div><div class="social-btn">f</div>
+        <div class="social-btn">in</div><div class="social-btn">▶</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Technology</h4>
+      <a href="#">Artificial Intelligence</a><a href="#">Cybersecurity</a>
+      <a href="#">Startups</a><a href="#">Big Tech</a><a href="#">Hardware</a>
+    </div>
+    <div class="footer-col">
+      <h4>Features</h4>
+      <a href="#">Analysis</a><a href="#">Investigations</a>
+      <a href="#">Podcasts</a><a href="#">Video</a><a href="#">Newsletters</a>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <a href="#">About Us</a><a href="#">Editorial Standards</a>
+      <a href="#">Privacy Policy</a><a href="#">Advertise</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 DailyPulse Ltd. All rights reserved.</span>
+    <span>Terms · Privacy · Cookies · Accessibility</span>
+  </div>
+</footer>
+
+<!-- ══════════════ JS ══════════════ -->
+<script>
+/* datetime */
+function updateTime(){const el=document.getElementById('datetime');if(el)el.textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})}
+updateTime();setInterval(updateTime,60000);
+
+/* hamburger */
+function closeMob(){document.getElementById('mobileMenu').classList.remove('open');document.getElementById('mobOverlay').classList.remove('open');document.getElementById('hamburger').classList.remove('open')}
+document.getElementById('hamburger').addEventListener('click',function(){this.classList.toggle('open');document.getElementById('mobileMenu').classList.toggle('open');document.getElementById('mobOverlay').classList.toggle('open')});
+
+/* back to top */
+window.addEventListener('scroll',()=>{document.getElementById('backToTop').classList.toggle('visible',scrollY>400)},{passive:true});
+
+/* subnav */
+document.querySelectorAll('.subnav-tab').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.subnav-tab').forEach(x=>x.classList.remove('active'));b.classList.add('active')})});
+
+/* topic cards */
+function setTopic(el){document.querySelectorAll('.topic-card').forEach(c=>c.classList.remove('active'));el.classList.add('active')}
+
+/* search */
+function handleSearch(e){if(e.key==='Enter'&&e.target.value.trim()){alert('Searching: "'+e.target.value.trim()+'"');e.target.value=''}}
+
+/* newsletter */
+document.getElementById('subscribeBtn').addEventListener('click',()=>{
+  const i=document.getElementById('emailInput');
+  if(i.value.includes('@')&&i.value.includes('.')){i.value='✓ Subscribed!';i.style.color='#4caf50';i.disabled=true;document.getElementById('subscribeBtn').textContent='Subscribed ✓';document.getElementById('subscribeBtn').style.background='#2a7a2a'}
+  else{i.style.borderColor='#BB1919';i.placeholder='Please enter a valid email';i.value=''}
+});
+
+/* load more */
+const extra=[
+  {id:'robot',cat:'Robotics',title:'Boston Dynamics Deploys Atlas Robots in 50 Warehouses Across North America',desc:'Commercial deployment of humanoid robots marks a new chapter for automated logistics.',img:'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=500&h=300&fit=crop',time:'2 days ago',read:'4 min'},
+  {id:'5g',cat:'Telecoms',title:'5G Coverage Now Reaches 90% of UK Population — But Speed Gaps Remain',desc:'Ofcom data shows near-universal coverage, but rural-urban disparity worsens.',img:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&h=300&fit=crop',time:'2 days ago',read:'3 min'},
+  {id:'crypto',cat:'Crypto',title:'Bitcoin Hits $120,000 as Institutional Inflows Reach Record $4bn in a Week',desc:'Spot ETF flows and halving cycle dynamics push BTC to all-time high.',img:'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=500&h=300&fit=crop',time:'3 days ago',read:'3 min'},
+];
+let moreLoaded=false;
+function loadMore(){
+  if(moreLoaded)return;
+  const g=document.getElementById('articleGrid');
+  extra.forEach(a=>{
+    const c=document.createElement('div');c.className='article-card';c.onclick=()=>openModal(a.id);
+    c.innerHTML=`<div class="article-card-img"><img src="${a.img}" loading="lazy" alt=""></div><div class="article-card-body"><div class="article-card-cat">${a.cat}</div><div class="article-card-title">${a.title}</div><div class="article-card-desc">${a.desc}</div><div class="article-card-meta"><span>${a.time}</span><span class="reading-chip">${a.read}</span></div></div>`;
+    g.appendChild(c);
+  });
+  moreLoaded=true;
+}
+
+/* ══ MODAL DATA ══ */
+const MODALS={
+  'ai-bill':{cat:'Policy',title:'Landmark AI Regulation Bill Passes Senate Committee in Rare Bipartisan Vote',meta:['By James Colton','1 hour ago','4 min read'],img:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&h=400&fit=crop',body:`<p>The Senate Commerce Committee has passed the Algorithmic Accountability and Safety Act in a 14-9 bipartisan vote — the most comprehensive federal AI regulation bill in US history — advancing it to a full Senate floor debate expected later this month.</p><h3>What the bill does</h3><p>The legislation creates a tiered regulatory structure based on risk level. Tier 1 systems — those making autonomous decisions with significant impact on individuals in healthcare, finance, and law enforcement — face stringent pre-deployment safety testing, explainability requirements, and mandatory third-party audits every 18 months.</p><blockquote>"We are not trying to stop innovation. We are trying to ensure that when AI systems make decisions about people's lives, those people have rights and recourse." — Senator Maria Torres, bill co-sponsor</blockquote><h3>Industry reaction</h3><p>Microsoft and IBM issued supportive statements. Meta and several AI startups warned that audit requirements would create barriers for smaller companies. Silicon Valley companies spent a combined $340 million on federal lobbying in Q1 2026 — up 280% year-on-year.</p>`},
+  lu1:{cat:'Live Update',title:'Senate Floor Debate Scheduled for June 24th',meta:['Live update','15:30'],img:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&h=400&fit=crop',body:`<p>Senate Majority Leader has confirmed the Algorithmic Accountability and Safety Act will receive floor time starting June 24th. The debate is expected to last three weeks, with amendments anticipated from both supporters seeking stronger enforcement and opponents pushing for narrower scope.</p><p>Reconciliation with House legislation — which takes a more sector-specific approach — is expected to be the principal challenge after floor passage.</p>`},
+  lu2:{cat:'Big Tech',title:'Google and Microsoft Support "Regulatory Clarity"',meta:['Live update','13:55'],img:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&h=400&fit=crop',body:`<p>Google and Microsoft issued statements expressing broad support for the AI regulation bill's passage through committee, describing the legislation as providing "the regulatory clarity the industry needs."</p><p>Both companies flagged concerns about specific compliance timelines, suggesting the 18-month audit cycle was "too compressed" for first-generation deployments. Legal analysts noted the companies have been preparing compliance frameworks for over a year, suggesting the timeline objection may be partly tactical.</p>`},
+  lu3:{cat:'Industry',title:'Meta and OpenAI Oppose Mandatory Third-Party Audits',meta:['Live update','11:40'],img:'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=900&h=400&fit=crop',body:`<p>Meta and OpenAI issued a joint statement opposing the bill's mandatory third-party audit provisions, warning they would "disproportionately burden" smaller AI developers and startups relative to large incumbents.</p><p>Critics of the companies' position noted that both Meta and OpenAI are among the largest AI developers in the world, making the "burden on small developers" framing difficult to sustain. Digital rights groups argued the audit requirement was precisely the kind of accountability mechanism that responsible deployment required.</p>`},
+  lu4:{cat:'Breaking',title:'Committee Passes Bill 14–9 in Bipartisan Vote',meta:['Live update','09:15'],img:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&h=400&fit=crop',body:`<p>The Senate Commerce Committee voted 14-9 to advance the Algorithmic Accountability and Safety Act, with five Republicans joining all nine Democrats on the committee.</p><p>The bipartisan margin was larger than most observers had predicted, reflecting sustained pressure from consumer advocacy groups, civil society organisations, and a series of high-profile AI-related incidents in the months prior to the vote. The result was described by committee chair as "a signal that Congress is finally ready to take AI governance seriously."</p>`},
+  quantum:{cat:'Hardware',title:'IBM Quantum Chip Achieves 1,000-Qubit Milestone',meta:['By Dr. Priya Sharma','3 hours ago','5 min read'],img:'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=900&h=400&fit=crop',body:`<p>IBM has announced its Condor II quantum processor has achieved 1,127 operational qubits — a milestone that quantum computing researchers have described as a "threshold event" that brings practical quantum advantage meaningfully closer.</p><h3>What 1,000 qubits means</h3><p>The significance of the milestone lies not in the raw qubit count but in the error rates. IBM's announcement included data showing error rates low enough to run meaningful drug discovery simulations — the first quantum processor to demonstrate this in peer-reviewed conditions.</p><blockquote>"We have crossed the threshold where quantum computing can do something useful that classical computers cannot. That is a different kind of milestone than simply counting qubits." — IBM Quantum division VP</blockquote><h3>Applications</h3><p>IBM identified three near-term application areas: pharmaceutical molecular simulation, logistics optimisation, and financial risk modelling. A partnership with three major pharmaceutical companies to run drug discovery workloads on Condor II was announced simultaneously.</p>`},
+  autonomous:{cat:'Autonomous Vehicles',title:'Self-Driving Trucks Begin Commercial Freight Runs Across Texas',meta:['By Alex Reed','5 hours ago','4 min read'],img:'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=900&h=400&fit=crop',body:`<p>Aurora Innovation has launched fully driverless commercial trucking operations on the 500-mile Interstate 45 corridor between Dallas and Houston — the first fully autonomous commercial freight service operating at scale in the United States.</p><p>The service, operating with 20 Class 8 trucks and no human safety driver on board, began runs at 03:00 local time on Thursday. Aurora's CEO described the moment as "the commercial dawn of self-driving."</p><h3>The road to this moment</h3><p>Aurora has operated supervised autonomous trucks on this corridor since 2022, accumulating over 10 million miles of data. The transition to driverless operation followed regulatory approval from the Texas Department of Motor Vehicles in March and a six-month supervised transition period.</p><blockquote>"Everything we have built over seven years was aimed at this morning. Commercial autonomy is no longer a future technology. It is happening now." — Aurora Innovation CEO</blockquote><p>The announcement immediately reignited debate about the impact on the 3.5 million truck drivers employed in the United States. Aurora said it was "committed to working with unions and workforce bodies" on transition programmes.</p>`},
+  breach:{cat:'Cybersecurity',title:'Cybersecurity Breach Exposes 40 Million Financial Records',meta:['By Alex Reed','6 hours ago','5 min read'],img:'https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=900&h=400&fit=crop',body:`<p>A major financial institution has confirmed a cybersecurity breach that exposed the personal and financial records of approximately 40 million customers — one of the largest financial data breaches in history — prompting regulators in three jurisdictions to open formal investigations.</p><h3>What was compromised</h3><p>Exposed data includes full names, addresses, national insurance or social security numbers, account numbers, and in approximately 8 million cases, full payment card details. The bank confirmed the breach was discovered by its own security team on May 31st but not disclosed publicly until Thursday, raising questions about its incident response obligations.</p><blockquote>"The 6-day gap between discovery and disclosure will be central to the regulatory inquiry. Every jurisdiction involved has 72-hour notification requirements." — Cybersecurity attorney</blockquote><h3>Who is responsible</h3><p>The bank attributed the breach to a "sophisticated state-sponsored actor" exploiting a zero-day vulnerability in a third-party identity management platform. The platform's developer disputes this characterisation and says it had patched the vulnerability two months prior.</p>`},
+  deepfake:{cat:'Startups',title:'Deepfake Detection Startup Raises $200m Series C at $2bn Valuation',meta:['By James Colton','7 hours ago','4 min read'],img:'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=900&h=400&fit=crop',body:`<p>Reality Defender, a startup specialising in AI-generated content detection, has raised $200 million in a Series C funding round at a $2 billion valuation — the largest single fundraise in the deepfake detection sector and a signal of the explosive demand for authenticity verification tools.</p><p>The round was led by Andreessen Horowitz with participation from Sequoia Capital and a consortium of sovereign wealth funds. The company's revenues grew 340% in 2025 as demand from news organisations, electoral authorities, and financial institutions surged.</p><h3>The market they're serving</h3><p>Reality Defender's primary clients are governments, media companies, and financial services firms needing to verify whether images, audio, and video are genuine. The 2026 US election cycle drove significant new contracts; the company's software was used by 14 state electoral authorities to screen campaign materials for synthetic content.</p>`},
+  bytedance:{cat:'Big Tech',title:'ByteDance Reports Record $15bn Quarterly Profit Despite Regulatory Pressure',meta:['By Linda Chen','9 hours ago','3 min read'],img:'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=900&h=400&fit=crop',body:`<p>ByteDance, the Chinese parent company of TikTok, reported a record $15 billion quarterly profit as advertising revenue surged 34% year-on-year, defying the sustained regulatory pressure the company faces across its western markets.</p><p>The results — disclosed in documents seen by DailyPulse ahead of a planned IPO — show that TikTok's global monthly active user base grew to 2.1 billion in Q1 2026, with particularly strong growth in Southeast Asia and Latin America compensating for slower growth in the US and Europe.</p><p>The company continues to face divestiture pressure from the US government, with the deadline for a forced sale of TikTok's US operations having been extended three times. Legal challenges to the divestiture law are ongoing in the federal courts.</p>`},
+  'ai-hospital':{cat:'AI & Innovation',title:'Inside the World\'s First Hospital Entirely Designed by Artificial Intelligence',meta:['By Dr. Priya Sharma','Yesterday','3 min read'],img:'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=900&h=400&fit=crop',body:`<p>Singapore's Ng Teng Fong AI-Designed Medical Centre has opened its doors — and the results are compelling. The hospital's entire physical layout was determined by an AI system that analysed 12 years of patient flow data and iterated through 4.7 million architectural configurations over six months.</p><blockquote>"The AI found relationships in the data that we simply hadn't seen. It identified that the distance between the radiology department and the ICU was one of the strongest predictors of patient outcomes." — Chief Medical Officer</blockquote><p>Emergency response times have fallen 31%. Natural light penetration increased 40%. Staff walking distances fell 22%. The construction cost came in 8% below comparable facilities. The building is, unexpectedly, also beautiful.</p>`},
+  'women-tech':{cat:'Analysis',title:'Why Women in Tech Are Still Leaving at Alarming Rates',meta:['By Dr. Priya Sharma','2 days ago','8 min read'],img:'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=900&h=400&fit=crop',body:`<p>Despite a decade of diversity pledges, women continue to exit the technology industry at rates 45% higher than men with the same tenure. New longitudinal data covering 80,000 workers at 200 technology companies has finally identified why.</p><h3>The real reason</h3><p>The single strongest predictor of female attrition is performance review systems that undervalue collaborative and facilitative work — work disproportionately performed by women. Companies that adjusted their performance metrics to include cross-functional contribution saw female attrition fall 28% within 18 months.</p><blockquote>"We kept asking why women were leaving. We weren't asking why our promotion system was treating identical work differently depending on who performed it." — Chief People Officer</blockquote><h3>What actually works</h3><p>Three structural interventions correlate with dramatically lower female attrition: formal executive sponsorship (not mentorship — sponsorship means using your own political capital on someone's behalf), pay transparency, and structured promotion criteria that remove individual manager discretion. Unconscious bias training showed no statistically significant effect.</p>`},
+  'amazon-health':{cat:'Big Tech',title:'Amazon Acquires Healthcare Giant in $8.5bn Deal',meta:['10 hours ago','4 min read'],img:'https://images.unsplash.com/photo-1591696331111-ef9586a5b17a?w=900&h=400&fit=crop',body:`<p>Amazon has agreed to acquire One Medical's parent company in an $8.5 billion cash deal — the e-commerce and cloud giant's most ambitious push yet into primary healthcare, combining its logistics infrastructure with a network of 200 primary care clinics across 25 US cities.</p><p>The deal, which requires FTC approval, would give Amazon access to health data on millions of patients alongside its existing pharmacy and insurance businesses, creating a vertically integrated healthcare ecosystem that analysts describe as "the most significant structural shift in US primary care in a generation."</p>`},
+  'ev-battery':{cat:'Clean Tech',title:'New Solid-State Battery Doubles EV Range',meta:['11 hours ago','5 min read'],img:'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=900&h=400&fit=crop',body:`<p>Toyota has announced a solid-state battery that delivers twice the energy density of current lithium-ion cells, enabling an electric vehicle range of over 1,200 kilometres on a single charge — a performance level that would eliminate range anxiety as a barrier to EV adoption for virtually all use cases.</p><p>The battery, developed in partnership with Panasonic, will enter mass production in 2027 and be fitted to Toyota's flagship EV range from that model year. Analysts called the announcement "the most consequential development in battery technology since the commercialisation of lithium-ion."</p>`},
+  'social-media':{cat:'Social Media',title:'EU Fines Meta €1.2bn for GDPR Violations',meta:['Yesterday','4 min read'],img:'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=900&h=400&fit=crop',body:`<p>The Irish Data Protection Commission has issued a €1.2 billion fine against Meta for systematically transferring European user data to US servers in violation of GDPR data localisation requirements — the largest data privacy penalty in European history and more than double the previous record.</p><p>Meta said it would appeal the decision, describing the ruling as "fundamentally flawed" and warning it could make European data-driven services "economically unviable." Privacy advocates called the fine "overdue" and argued the penalty, while record-breaking, still represented less than two weeks of Meta's profit.</p>`},
+  'space-tech':{cat:'Space Tech',title:'SpaceX Starship Completes First Commercial Payload Delivery to Lunar Orbit',meta:['Yesterday','6 min read'],img:'https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=900&h=400&fit=crop',body:`<p>SpaceX's Starship vehicle has successfully delivered a NASA science payload to lunar orbit — the first commercial spacecraft to complete a lunar orbital mission — in a landmark that SpaceX CEO described as "the moment the economics of space changed forever."</p><p>The mission, designated IM-4, deployed three scientific instruments into a stable lunar orbit after a 72-hour transit from Earth. The payload cost was $180 million — approximately one-tenth the cost of equivalent missions conducted by government launch providers in the 2010s.</p>`},
+  op1:{cat:'Analysis',title:'The AI Regulation Bill Is a Start. It Is Not Enough.',meta:['By James Colton','Tech Policy Correspondent'],img:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&h=400&fit=crop',body:`<p>Let me be clear about what the Algorithmic Accountability and Safety Act is. It is a meaningful piece of legislation. The bipartisan vote is significant. The creation of a federal oversight body is long overdue. The mandatory audit requirement, if it survives the floor amendments, will create real accountability for AI systems making real decisions about real people.</p><p>And it is not enough.</p><h3>The consumer AI gap</h3><p>The bill's most significant limitation is its exclusion of consumer-facing generative AI from its scope. This was a political compromise. It was also a fundamental error. The AI systems that will affect the most people in the most direct ways — the chatbots that help students write essays, the image generators that create synthetic content, the recommendation algorithms that shape what billions of people see — are precisely the systems outside the bill's scope.</p><p>Regulating AI that makes credit decisions is important. Regulating the AI that shapes information environments is arguably more important. The bill does one and not the other.</p>`},
+  op2:{cat:'Opinion',title:'The Quantum Computing Race Is Not About Computers. It\'s About National Security.',meta:['By Dr. Priya Sharma','Technology Editor'],img:'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=900&h=400&fit=crop',body:`<p>Most coverage of IBM's 1,000-qubit milestone focuses on drug discovery and logistics. This is understandable. These are the applications that IBM's communications team has chosen to emphasise. They are real, and they matter.</p><p>But the application that the world's intelligence agencies are focused on is encryption. Specifically: the possibility that a sufficiently powerful quantum computer could break the public-key cryptography that secures the internet, financial systems, military communications, and essentially everything else that depends on digital security.</p><p>The US, China, and the EU are all treating quantum computing as a strategic technology with national security implications comparable to nuclear capability. The public debate, focused on pharmaceutical breakthroughs, is missing this entirely. IBM's milestone is a scientific achievement. It is also a geopolitical event.</p>`},
+  op3:{cat:'Investigation',title:'Big Tech Lobbying Spent $340m in Q1 — and It\'s Only Getting Started',meta:['By Alex Reed','Investigations Desk'],img:'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=900&h=400&fit=crop',body:`<p>AI companies spent a combined $340 million on federal lobbying in the first quarter of 2026 — a 280% increase on the same period last year. To put that number in context: it is more than the entire annual budget of the FTC's technology oversight division.</p><h3>What they're buying</h3><p>Lobbying disclosures reviewed by DailyPulse show the primary targets were the AI regulation bill's committee members, the FTC, and the Commerce Department's AI safety standards office. The principal asks: narrower scope, longer compliance timelines, self-certification instead of third-party audits, and exclusion of consumer AI products.</p><p>The bill that emerged from committee reflects these priorities in part. The consumer AI exclusion — the most significant limitation of the legislation — was inserted in the final markup after sustained industry pressure. The third-party audit requirement, a key accountability mechanism, survived but may not survive the floor.</p>`},
+  robot:{cat:'Robotics',title:'Boston Dynamics Deploys Atlas Robots in 50 Warehouses',meta:['2 days ago','4 min read'],img:'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=900&h=400&fit=crop',body:`<p>Boston Dynamics has deployed its Atlas humanoid robot in 50 commercial warehouses across North America, marking the largest commercial deployment of bipedal robots in history and the first at sufficient scale to provide meaningful operational data from real-world logistics environments.</p><p>The robots are currently performing picking, packing, and inventory audit tasks. Performance data from the first 30 days shows Atlas completing tasks at 78% of the speed of experienced human workers, with a defect rate 40% lower. Boston Dynamics said it expected performance parity with human workers within 18 months as the AI models continued learning from operational data.</p>`},
+  '5g':{cat:'Telecoms',title:'5G Coverage Now Reaches 90% of UK Population',meta:['2 days ago','3 min read'],img:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&h=400&fit=crop',body:`<p>Ofcom's annual Connected Nations report has confirmed that 5G coverage now reaches 90% of the UK population — a milestone that the telecoms regulator described as marking "the mainstream phase" of fifth-generation mobile adoption.</p><p>However, the report also highlighted a deepening speed disparity between urban and rural areas. Urban 5G users in major cities experience median download speeds of 285 Mbps; rural users on 5G experience median speeds of 68 Mbps — below what many urban users receive on 4G. Ofcom said closing this gap was the "defining challenge" of the next phase of network investment.</p>`},
+  crypto:{cat:'Crypto',title:'Bitcoin Hits $120,000 as Institutional Inflows Reach Record $4bn',meta:['3 days ago','3 min read'],img:'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&h=400&fit=crop',body:`<p>Bitcoin reached a new all-time high of $120,000 on Wednesday, driven by institutional inflows of $4 billion into spot Bitcoin ETFs in a single week — the largest weekly inflow since the products launched — and the continued post-halving supply dynamics that have historically preceded major price appreciation cycles.</p><p>Total crypto market capitalisation surpassed $3.8 trillion for the first time. Ethereum rose 18% on the week to $6,400, while a number of large-cap altcoins posted gains exceeding 30%.</p>`},
+};
+
+function openModal(id){
+  const d=MODALS[id];if(!d)return;
+  document.getElementById('mCat').innerHTML=`<span style="display:inline-block;background:#BB1919;color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px">${d.cat}</span>`;
+  document.getElementById('mTitle').textContent=d.title;
+  document.getElementById('mMeta').innerHTML=d.meta.map(m=>`<span>${m}</span>`).join('');
+  document.getElementById('mImg').src=d.img;
+  document.getElementById('mBody').innerHTML=d.body;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(e){
+  if(e&&e.target!==document.getElementById('modalOverlay'))return;
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow=''}});
+
+function share(p){
+  const url=encodeURIComponent(location.href);
+  if(p==='cp'){navigator.clipboard.writeText(location.href).then(()=>{const b=document.getElementById('cpBtn');b.textContent='✓ Copied!';setTimeout(()=>b.textContent='🔗 Copy Link',2000)});return;}
+  const urls={x:`https://twitter.com/intent/tweet?url=${url}`,fb:`https://www.facebook.com/sharer/?u=${url}`,li:`https://www.linkedin.com/sharing/share-offsite/?url=${url}`};
+  if(urls[p])window.open(urls[p],'_blank','width=600,height=400');
+}
+
+/* fade-up */
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.07});
+document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

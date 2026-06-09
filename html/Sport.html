@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DailyPulse – Sport</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ══ VARIABLES & RESET ══ */
+    :root{
+      --red:#BB1919;--red-dark:#8B0000;
+      --sport:#0f1f0f;--sport-mid:#1a3a1a;--sport-green:#22c55e;--sport-gold:#f59e0b;
+      --black:#0A0A0A;--white:#fff;
+      --off-white:#F7F5F2;--light-gray:#EDEBE8;
+      --mid-gray:#9A9693;--dark-gray:#2C2C2C;
+      --accent:#E8A020;--nav-h:52px;--r:4px;
+      --sh:0 6px 20px rgba(0,0,0,.12);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:var(--off-white);color:var(--black);font-size:15px;line-height:1.55}
+    a{text-decoration:none;color:inherit}
+    img{display:block;width:100%;object-fit:cover}
+    button{font-family:inherit;cursor:pointer}
+
+    /* ══ TOPBAR ══ */
+    .topbar{background:var(--black);color:#aaa;font-size:11px;letter-spacing:.05em;padding:6px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .topbar-right{display:flex;gap:14px;flex-shrink:0}
+    .topbar a{color:#aaa;transition:color .2s}.topbar a:hover{color:#fff}
+
+    /* ══ HEADER ══ */
+    header{background:var(--red);position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+    .header-inner{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:var(--nav-h);gap:12px}
+    .logo{font-family:'Playfair Display',serif;font-weight:900;font-size:24px;color:#fff;letter-spacing:-.03em;display:flex;align-items:center;gap:8px;flex-shrink:0}
+    .logo-icon{background:#fff;color:var(--red);width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900}
+    .desktop-nav{display:flex;gap:2px}
+    .desktop-nav a{color:rgba(255,255,255,.85);font-size:13px;font-weight:500;padding:7px 10px;border-radius:var(--r);transition:all .2s;white-space:nowrap}
+    .desktop-nav a:hover,.desktop-nav a.active{background:rgba(255,255,255,.18);color:#fff}
+    .header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+    .header-search{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:5px 12px 5px 9px;display:flex;align-items:center;gap:5px;color:#fff;transition:background .2s}
+    .header-search:focus-within{background:rgba(255,255,255,.28)}
+    .header-search input{background:none;border:none;outline:none;color:#fff;font-size:13px;width:130px;font-family:inherit}
+    .header-search input::placeholder{color:rgba(255,255,255,.6)}
+    .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px}
+    .hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:all .3s}
+    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .hamburger.open span:nth-child(2){opacity:0}
+    .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+    /* ══ MOBILE DRAWER ══ */
+    .mobile-menu{position:fixed;top:0;left:-280px;width:280px;height:100vh;background:var(--black);z-index:300;transition:left .3s ease;overflow-y:auto}
+    .mobile-menu.open{left:0}
+    .mobile-menu-inner{padding:70px 24px 32px;display:flex;flex-direction:column;gap:4px}
+    .mobile-menu-inner a{color:#ccc;font-size:16px;font-weight:500;padding:12px 14px;border-radius:var(--r);transition:all .2s}
+    .mobile-menu-inner a:hover,.mobile-menu-inner a.active{background:rgba(255,255,255,.08);color:#fff}
+    .mob-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:299;display:none}
+    .mob-overlay.open{display:block}
+
+    /* ══ TICKER ══ */
+    .ticker{background:var(--dark-gray);color:#fff;overflow:hidden;white-space:nowrap;height:34px;display:flex;align-items:center}
+    .ticker-label{background:var(--red);padding:0 14px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;height:100%;display:flex;align-items:center;flex-shrink:0}
+    .ticker-overflow{overflow:hidden;flex:1}
+    .ticker-track{display:inline-flex;animation:ticker 45s linear infinite;gap:60px;padding-left:30px}
+    .ticker-track span{font-size:12px;color:#ddd}
+    .ticker-track span::before{content:'◆ ';color:var(--accent);font-size:8px;vertical-align:middle;margin-right:4px}
+    @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* ══ CAT BAND ══ */
+    .cat-band{background:#fff;border-bottom:1px solid var(--light-gray)}
+    .cat-band-inner{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;overflow-x:auto;scrollbar-width:none}
+    .cat-band-inner::-webkit-scrollbar{display:none}
+    .cat-link{padding:9px 14px;font-size:13px;font-weight:500;color:#555;white-space:nowrap;border-bottom:3px solid transparent;transition:all .2s;flex-shrink:0}
+    .cat-link:hover,.cat-link.active{color:var(--red);border-bottom-color:var(--red)}
+
+    /* ══ WRAPPER ══ */
+    .wrapper{max-width:1200px;margin:0 auto;padding:0 16px}
+
+    /* ══ SPORT BANNER ══ */
+    .sport-banner{
+      position:relative;overflow:hidden;border-radius:6px;margin:22px 0 0;
+      background:var(--sport);
+      padding:36px 44px;display:flex;align-items:center;justify-content:space-between;gap:24px;
+    }
+    .sport-banner::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=1400&h=300&fit=crop') center/cover no-repeat;opacity:.15}
+    .sport-banner::after{content:'';position:absolute;top:0;right:0;width:300px;height:100%;background:linear-gradient(90deg,transparent,rgba(34,197,94,.06));pointer-events:none}
+    .sport-banner-left{position:relative;z-index:1}
+    .sport-banner-icon{font-size:48px;line-height:1;margin-bottom:10px}
+    .sport-banner-title{font-family:'Playfair Display',serif;font-size:44px;font-weight:900;color:#fff;line-height:1.1}
+    .sport-banner-desc{font-size:15px;color:rgba(255,255,255,.75);margin-top:8px;max-width:500px;line-height:1.55}
+    .sport-banner-right{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;align-items:flex-end;flex-shrink:0}
+    .sport-stat{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.25);color:#fff;font-size:12px;font-weight:600;padding:6px 16px;border-radius:20px;white-space:nowrap}
+
+    /* ══ SUB-NAV ══ */
+    .subnav{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0 4px}
+    .subnav-tab{padding:7px 18px;border-radius:20px;font-size:13px;font-weight:500;border:1.5px solid var(--light-gray);background:#fff;color:#555;transition:all .2s}
+    .subnav-tab:hover{border-color:var(--sport-green);color:var(--sport)}
+    .subnav-tab.active{background:var(--sport);border-color:var(--sport);color:#fff}
+
+    /* ══ CONTENT ROW ══ */
+    .content-row{display:grid;grid-template-columns:1fr 296px;gap:28px;padding:20px 0 40px}
+    .main-col{min-width:0}.side-col{min-width:0}
+
+    /* ══ SECTION HEADER ══ */
+    .section-header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--black);padding-bottom:8px;margin-bottom:18px}
+    .section-title{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;display:flex;align-items:center;gap:9px}
+    .section-title::before{content:'';display:block;width:4px;height:20px;background:var(--red);border-radius:2px}
+    .section-more{font-size:12px;color:var(--red);font-weight:600;cursor:pointer}
+    .section-more:hover{text-decoration:underline}
+
+    /* ══ LIVE BADGE ══ */
+    .live-badge{display:inline-flex;align-items:center;gap:5px;background:var(--red);color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px;width:fit-content}
+    .live-dot{width:6px;height:6px;background:#fff;border-radius:50%;animation:pulse 1.2s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+    /* ══ STORY TAG ══ */
+    .story-tag{display:inline-block;background:var(--red);color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px;width:fit-content}
+    .story-tag.green{background:var(--sport-green);color:var(--sport)}
+    .story-tag.gold{background:var(--sport-gold);color:#fff}
+    .story-tag.dark{background:var(--sport)}
+    .reading-chip{background:var(--light-gray);color:#666;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:500}
+
+    /* ══ TOP STORY (hero split) ══ */
+    .hero-story{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:6px;overflow:hidden;margin-bottom:24px;cursor:pointer;transition:box-shadow .2s,transform .2s}
+    .hero-story:hover{box-shadow:var(--sh);transform:translateY(-2px)}
+    .hero-story-img{overflow:hidden;min-height:280px}
+    .hero-story-img img{height:100%;min-height:280px;transition:transform .4s}
+    .hero-story:hover .hero-story-img img{transform:scale(1.04)}
+    .hero-story-body{padding:28px 26px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+    .hero-story-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;line-height:1.3;color:var(--black)}
+    .hero-story-desc{font-size:14px;color:#555;line-height:1.6}
+    .hero-story-meta{font-size:12px;color:var(--mid-gray);display:flex;gap:12px;flex-wrap:wrap}
+    .read-more{color:var(--red);font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+
+    /* ══ LIVE SCORES BAND ══ */
+    .scores-band{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px}
+    .score-card{background:#fff;border-radius:6px;padding:16px;cursor:pointer;transition:box-shadow .2s;border-top:3px solid var(--light-gray)}
+    .score-card.live-game{border-top-color:var(--red)}
+    .score-card.finished{border-top-color:var(--sport-green)}
+    .score-card:hover{box-shadow:var(--sh)}
+    .score-sport{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid-gray);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+    .score-live-pip{width:6px;height:6px;background:var(--red);border-radius:50%;animation:pulse 1.2s infinite}
+    .score-teams{display:flex;flex-direction:column;gap:6px}
+    .score-row{display:flex;align-items:center;justify-content:space-between}
+    .score-team{font-size:14px;font-weight:700;color:var(--black)}
+    .score-num{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--black)}
+    .score-num.winner{color:var(--sport-green)}
+    .score-divider{border:none;border-top:1px solid var(--light-gray);margin:8px 0}
+    .score-status{font-size:11px;color:var(--mid-gray);text-align:center}
+    .score-status.live{color:var(--red);font-weight:700}
+
+    /* ══ ARTICLE GRIDS ══ */
+    .article-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}
+    .article-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:26px}
+    .article-card{background:#fff;border-radius:6px;overflow:hidden;cursor:pointer;transition:box-shadow .2s,transform .2s;display:flex;flex-direction:column}
+    .article-card:hover{box-shadow:var(--sh);transform:translateY(-2px)}
+    .article-card-img{overflow:hidden;aspect-ratio:16/9;position:relative}
+    .article-card-img img{height:100%;transition:transform .4s}
+    .article-card:hover .article-card-img img{transform:scale(1.04)}
+    .article-card-body{padding:14px;flex:1;display:flex;flex-direction:column;gap:6px}
+    .article-card-cat{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+    .article-card-title{font-family:'Source Serif 4',serif;font-size:15px;font-weight:600;line-height:1.4;color:var(--black)}
+    .article-card-desc{font-size:13px;color:#555;line-height:1.5;flex:1}
+    .article-card-meta{font-size:11px;color:var(--mid-gray);display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+    .video-badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;font-weight:600;padding:3px 9px;border-radius:3px}
+
+    /* ══ FEATURED FULL ══ */
+    .featured-full{position:relative;border-radius:6px;overflow:hidden;height:280px;cursor:pointer;margin-bottom:26px}
+    .featured-full img{width:100%;height:100%;transition:transform .4s}
+    .featured-full:hover img{transform:scale(1.03)}
+    .featured-full-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(15,31,15,.95) 40%,rgba(15,31,15,.2) 100%);padding:32px 36px;display:flex;flex-direction:column;justify-content:center;gap:10px;max-width:640px}
+    .featured-full-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#fff;line-height:1.3}
+    .featured-full-desc{font-size:14px;color:rgba(255,255,255,.8);line-height:1.5}
+    .featured-full-meta{font-size:12px;color:rgba(255,255,255,.5);display:flex;gap:12px;flex-wrap:wrap}
+
+    /* ══ SPORTS TOPICS BAND ══ */
+    .sports-band{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:26px}
+    .sport-topic-card{background:#fff;border-radius:6px;padding:16px 12px;text-align:center;cursor:pointer;border:2px solid transparent;transition:all .2s}
+    .sport-topic-card:hover,.sport-topic-card.active{border-color:var(--red);box-shadow:var(--sh);transform:translateY(-2px)}
+    .sport-topic-icon{font-size:28px;margin-bottom:8px}
+    .sport-topic-name{font-size:13px;font-weight:700;color:var(--black);margin-bottom:2px}
+    .sport-topic-count{font-size:11px;color:var(--mid-gray)}
+
+    /* ══ LIST CARDS ══ */
+    .list-card{display:flex;gap:12px;background:#fff;border-radius:6px;overflow:hidden;cursor:pointer;transition:box-shadow .2s}
+    .list-card:hover{box-shadow:var(--sh)}
+    .list-card-img{width:130px;flex-shrink:0;overflow:hidden}
+    .list-card-img img{height:100%;min-height:90px;transition:transform .3s}
+    .list-card:hover .list-card-img img{transform:scale(1.05)}
+    .list-card-body{padding:14px 14px 14px 0;display:flex;flex-direction:column;justify-content:center;gap:5px}
+    .list-card-tag{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+    .list-card-title{font-family:'Source Serif 4',serif;font-size:14px;font-weight:600;line-height:1.4;color:var(--black)}
+    .list-card-meta{font-size:11px;color:var(--mid-gray)}
+    .list-cards-col{display:flex;flex-direction:column;gap:12px;margin-bottom:26px}
+
+    /* ══ LEAGUE TABLE ══ */
+    .league-table{background:#fff;border-radius:6px;overflow:hidden;margin-bottom:26px}
+    .league-table-header{background:var(--sport);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+    .league-table-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700}
+    .league-table-sub{font-size:11px;opacity:.6;margin-left:auto}
+    .table-row{display:grid;grid-template-columns:28px 1fr 36px 36px 36px 44px;gap:8px;padding:10px 16px;border-bottom:1px solid var(--light-gray);align-items:center;font-size:13px;cursor:pointer;transition:background .15s}
+    .table-row:hover{background:var(--off-white)}
+    .table-row:last-child{border-bottom:none}
+    .table-row.header{font-size:11px;font-weight:700;color:var(--mid-gray);letter-spacing:.06em;text-transform:uppercase;cursor:default;background:var(--off-white)}
+    .table-row.header:hover{background:var(--off-white)}
+    .table-pos{font-weight:700;color:var(--mid-gray);text-align:center}
+    .table-pos.ucl{color:#1d4ed8}
+    .table-pos.rel{color:var(--red)}
+    .table-team{font-weight:600}
+    .table-num{text-align:center;color:#444}
+    .table-pts{text-align:center;font-weight:800;color:var(--black)}
+    .table-form{display:flex;gap:3px;justify-content:flex-end}
+    .form-w{width:16px;height:16px;background:var(--sport-green);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff}
+    .form-d{width:16px;height:16px;background:#9ca3af;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff}
+    .form-l{width:16px;height:16px;background:var(--red);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff}
+
+    /* ══ OPINION ══ */
+    .opinion-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+    .opinion-card{background:#fff;border-radius:6px;padding:18px;cursor:pointer;transition:box-shadow .2s;border-top:3px solid var(--sport)}
+    .opinion-card:hover{box-shadow:var(--sh)}
+    .opinion-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sport-green);margin-bottom:8px}
+    .opinion-title{font-family:'Source Serif 4',serif;font-size:15px;font-weight:600;line-height:1.4;margin-bottom:10px;color:var(--black)}
+    .opinion-author{display:flex;align-items:center;gap:8px}
+    .opinion-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+    .opinion-name{font-size:12px;font-weight:600;color:var(--black)}
+    .opinion-role{font-size:11px;color:var(--mid-gray)}
+
+    /* ══ DATA BOX ══ */
+    .data-box{background:var(--sport);border-radius:6px;padding:22px;margin-bottom:26px;color:#fff}
+    .data-box-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+    .data-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .data-item-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--sport-gold);line-height:1}
+    .data-item-label{font-size:11px;color:rgba(255,255,255,.65);margin-top:4px;line-height:1.4}
+
+    /* ══ SIDEBAR ══ */
+    .sidebar-widget{margin-bottom:26px}
+    .widget-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;border-left:3px solid var(--red);padding-left:10px;margin-bottom:14px}
+    .weather-widget{background:linear-gradient(135deg,#1a3a5c 0%,#2d6ea8 100%);border-radius:6px;padding:16px;color:#fff}
+    .weather-icon{font-size:30px;margin-bottom:5px}
+    .weather-city{font-size:12px;opacity:.7;margin-bottom:3px}
+    .weather-temp{font-family:'Playfair Display',serif;font-size:44px;font-weight:700;line-height:1}
+    .weather-desc{font-size:13px;opacity:.85;margin-bottom:12px}
+    .weather-row{display:flex;justify-content:space-between;font-size:11px;opacity:.7;flex-wrap:wrap;gap:4px}
+    .most-read-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--light-gray);cursor:pointer;text-decoration:none;color:inherit}
+    .most-read-item:last-child{border-bottom:none}
+    .most-read-item:hover .most-read-title{color:var(--red)}
+    .most-read-rank{font-family:'Playfair Display',serif;font-weight:900;font-size:20px;color:var(--red);line-height:1;flex-shrink:0;width:24px;text-align:center}
+    .most-read-title{font-size:13px;font-weight:500;line-height:1.4;transition:color .2s}
+
+    /* Fixtures */
+    .fixture-item{display:flex;align-items:center;padding:10px 0;border-bottom:1px solid var(--light-gray);gap:8px;cursor:pointer;transition:background .15s}
+    .fixture-item:last-child{border-bottom:none}
+    .fixture-item:hover{background:var(--off-white)}
+    .fixture-date{font-size:10px;font-weight:700;color:var(--red);flex-shrink:0;width:36px;text-align:center;line-height:1.3}
+    .fixture-teams{flex:1;font-size:13px;font-weight:600;color:var(--black)}
+    .fixture-comp{font-size:10px;color:var(--mid-gray);margin-top:2px}
+    .fixture-time{font-size:12px;font-weight:700;color:var(--mid-gray);flex-shrink:0}
+
+    /* Top Scorers */
+    .scorer-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--light-gray)}
+    .scorer-item:last-child{border-bottom:none}
+    .scorer-rank{font-family:'Playfair Display',serif;font-weight:900;font-size:18px;color:var(--sport-gold);width:22px;flex-shrink:0;text-align:center}
+    .scorer-name{font-size:13px;font-weight:700;flex:1}
+    .scorer-club{font-size:11px;color:var(--mid-gray)}
+    .scorer-goals{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:var(--sport-green)}
+
+    /* Corr */
+    .corr-card{background:#fff;border-radius:6px;padding:14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+    .corr-init{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#fff;flex-shrink:0}
+    .corr-name{font-size:14px;font-weight:700;margin-bottom:2px}
+    .corr-role{font-size:11px;color:var(--sport-green);font-weight:600;margin-bottom:4px}
+    .corr-bio{font-size:12px;color:#666;line-height:1.4}
+
+    /* Newsletter */
+    .newsletter-widget{background:var(--black);border-radius:6px;padding:16px;color:#fff}
+    .newsletter-widget h3{font-family:'Playfair Display',serif;font-size:16px;margin-bottom:7px}
+    .newsletter-widget p{font-size:12px;color:#aaa;margin-bottom:12px}
+    .newsletter-input{width:100%;padding:8px 11px;border:1px solid #444;border-radius:var(--r);background:#1a1a1a;color:#fff;font-size:13px;margin-bottom:8px;outline:none;font-family:inherit;transition:border-color .2s}
+    .newsletter-input:focus{border-color:var(--red)}
+    .btn-red{background:var(--red);color:#fff;border:none;padding:9px 16px;border-radius:var(--r);font-size:13px;font-weight:600;width:100%;font-family:inherit;transition:background .2s}
+    .btn-red:hover{background:var(--red-dark)}
+    .ad-placeholder{background:var(--light-gray);border-radius:var(--r);height:250px;display:flex;align-items:center;justify-content:center;color:var(--mid-gray);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px dashed #ccc}
+
+    /* ══ MODAL ══ */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:500;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
+    .modal-overlay.open{display:flex;animation:fadeIn .2s ease}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    .modal{background:#fff;max-width:720px;width:100%;border-radius:8px;overflow-y:auto;max-height:92vh;padding:28px 24px;position:relative;animation:slideUp .25s ease}
+    @keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+    .modal-close{position:absolute;top:14px;right:14px;background:var(--light-gray);border:none;width:30px;height:30px;border-radius:50%;font-size:13px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+    .modal-close:hover{background:#ddd}
+    .modal-hero{width:100%;max-height:300px;object-fit:cover;border-radius:4px;margin:12px 0 16px}
+    .modal-cat{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+    .modal-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;line-height:1.25;margin-bottom:10px}
+    .modal-meta{font-size:12px;color:var(--mid-gray);margin-bottom:16px;display:flex;gap:14px;flex-wrap:wrap}
+    .modal-body{font-family:'Source Serif 4',serif;font-size:16px;line-height:1.75;color:#222}
+    .modal-body p{margin-bottom:14px}
+    .modal-body h3{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;margin:22px 0 10px}
+    .modal-body blockquote{background:var(--off-white);border-left:4px solid var(--sport);padding:14px 18px;margin:18px 0;border-radius:0 4px 4px 0;font-style:italic;font-size:17px;color:#333;line-height:1.6}
+    .modal-share{display:flex;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--light-gray);flex-wrap:wrap}
+    .share-btn{padding:7px 14px;border-radius:var(--r);font-size:12px;font-weight:600;border:none;color:#fff;cursor:pointer;transition:opacity .2s}
+    .share-btn:hover{opacity:.85}
+    .share-x{background:#0f1419}.share-fb{background:#1877f2}.share-li{background:#0a66c2}.share-cp{background:var(--dark-gray)}
+
+    /* ══ BACK TO TOP ══ */
+    .back-to-top{position:fixed;bottom:28px;right:24px;width:44px;height:44px;background:var(--red);color:#fff;border:none;border-radius:50%;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:400;display:flex;align-items:center;justify-content:center}
+    .back-to-top.visible{opacity:1;pointer-events:auto}
+    .back-to-top:hover{transform:translateY(-3px)}
+
+    /* ══ FOOTER ══ */
+    footer{background:var(--black);color:#888;margin-top:40px}
+    .footer-main{max-width:1200px;margin:0 auto;padding:32px 16px 24px;display:grid;grid-template-columns:200px 1fr 1fr 1fr;gap:28px}
+    .footer-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:#fff;margin-bottom:9px}
+    .footer-tagline{font-size:12px;line-height:1.6;margin-bottom:14px}
+    .footer-socials{display:flex;gap:8px}
+    .social-btn{width:32px;height:32px;background:#222;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;transition:background .2s;cursor:pointer}
+    .social-btn:hover{background:var(--red);color:#fff}
+    .footer-col h4{color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+    .footer-col a{display:block;font-size:12px;color:#777;margin-bottom:7px;transition:color .2s}
+    .footer-col a:hover{color:#fff}
+    .footer-bottom{border-top:1px solid #222;max-width:1200px;margin:0 auto;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-size:11px;flex-wrap:wrap;gap:6px}
+
+    /* ══ FADE UP ══ */
+    .fade-up{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+    .fade-up.visible{opacity:1;transform:translateY(0)}
+
+    /* ══ RESPONSIVE ══ */
+    @media(max-width:960px){
+      .desktop-nav{display:none}.hamburger{display:flex}
+      .header-search input{width:80px}
+      .content-row{grid-template-columns:1fr 250px;gap:20px}
+      .article-grid-3{grid-template-columns:repeat(2,1fr)}
+      .sports-band{grid-template-columns:repeat(2,1fr)}
+      .scores-band{grid-template-columns:repeat(2,1fr)}
+      .opinion-strip{grid-template-columns:repeat(2,1fr)}
+      .data-grid{grid-template-columns:repeat(3,1fr)}
+      .footer-main{grid-template-columns:1fr 1fr}
+      .sport-banner-title{font-size:34px}
+      .sport-banner-right{display:none}
+    }
+    @media(max-width:680px){
+      #datetime{display:none}
+      .content-row{grid-template-columns:1fr}
+      .article-grid-3{grid-template-columns:repeat(2,1fr)}
+      .article-grid-2{grid-template-columns:1fr}
+      .hero-story{grid-template-columns:1fr}
+      .hero-story-img{min-height:200px}
+      .featured-full{height:210px}
+      .featured-full-overlay{max-width:100%;padding:20px}
+      .featured-full-title{font-size:20px}
+      .opinion-strip{grid-template-columns:1fr}
+      .scores-band{grid-template-columns:1fr}
+      .sports-band{grid-template-columns:repeat(2,1fr)}
+      .sport-banner{padding:24px 20px}
+      .sport-banner-title{font-size:26px}
+      .footer-main{grid-template-columns:1fr 1fr;gap:20px}
+      .table-row{grid-template-columns:24px 1fr 30px 30px 30px 40px;font-size:12px}
+    }
+    @media(max-width:420px){
+      .article-grid-3{grid-template-columns:1fr}
+      .sports-band{grid-template-columns:repeat(2,1fr)}
+      .data-grid{grid-template-columns:repeat(2,1fr)}
+      .sport-banner-title{font-size:22px}
+      .hero-story-title{font-size:20px}
+      .footer-main{grid-template-columns:1fr}
+      .opinion-strip{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ TOPBAR ══ -->
+<div class="topbar">
+  <span id="datetime"></span>
+  <div class="topbar-right">
+    <a href="login.html">Sign In</a>
+    <a href="login.html">Subscribe</a>
+  </div>
+</div>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo" style="color:#fff">
+      <div class="logo-icon">DP</div>
+      <span style="font-family:'Playfair Display',serif">DailyPulse</span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="../index.html">Home</a>
+      <a href="World.html">World</a>
+      <a href="UK.html">UK</a>
+      <a href="Politics.html">Politics</a>
+      <a href="Technology.html">Tech</a>
+      <a href="Business.html">Business</a>
+      <a href="Science.html">Science</a>
+      <a href="Sport.html" class="active">Sport</a>
+    </nav>
+    <div class="header-actions">
+      <div class="header-search">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search…" id="searchInput" onkeydown="handleSearch(event)">
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE DRAWER -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-inner">
+    <a href="../index.html">Home</a>
+    <a href="World.html">World</a>
+    <a href="UK.html">UK</a>
+    <a href="Politics.html">Politics</a>
+    <a href="Technology.html">Tech</a>
+    <a href="Business.html">Business</a>
+    <a href="Science.html">Science</a>
+    <a href="Sport.html" class="active">Sport</a>
+  </div>
+</div>
+<div class="mob-overlay" id="mobOverlay" onclick="closeMob()"></div>
+
+<!-- ══ TICKER ══ -->
+<div class="ticker">
+  <div class="ticker-label">Breaking</div>
+  <div class="ticker-overflow">
+    <div class="ticker-track">
+      <span>Champions League Final: kick-off 8pm CET Saturday</span>
+      <span>Wimbledon wildcard shocks World No.1 in straight sets</span>
+      <span>Formula One: Hamilton leads McLaren 1-2 at Monaco</span>
+      <span>NBA Finals Game 7 goes to overtime — result coming soon</span>
+      <span>Tour de France favourite crashes out on Stage 8</span>
+      <span>Olympic qualifier selections trigger legal challenges</span>
+      <span>Champions League Final: kick-off 8pm CET Saturday</span>
+      <span>Wimbledon wildcard shocks World No.1 in straight sets</span>
+      <span>Formula One: Hamilton leads McLaren 1-2 at Monaco</span>
+      <span>NBA Finals Game 7 goes to overtime</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CAT BAND ══ -->
+<div class="cat-band">
+  <div class="cat-band-inner">
+    <a href="../index.html"    class="cat-link">Top Stories</a>
+    <a href="World.html"       class="cat-link">World</a>
+    <a href="UK.html"          class="cat-link">UK</a>
+    <a href="Politics.html"    class="cat-link">Politics</a>
+    <a href="Business.html"    class="cat-link">Business</a>
+    <a href="Technology.html"  class="cat-link">Technology</a>
+    <a href="Science.html"     class="cat-link">Science</a>
+    <a href="Health.html"      class="cat-link">Health</a>
+    <a href="Environment.html" class="cat-link">Environment</a>
+    <a href="Arts.html"        class="cat-link">Arts</a>
+    <a href="Sport.html"       class="cat-link active">Sport</a>
+    <a href="Travel.html"      class="cat-link">Travel</a>
+  </div>
+</div>
+
+<!-- ══════════════ MAIN ══════════════ -->
+<main class="wrapper">
+
+  <!-- SPORT BANNER -->
+  <div class="sport-banner fade-up">
+    <div class="sport-banner-left">
+      <div class="sport-banner-icon">⚽</div>
+      <div class="sport-banner-title">Sport</div>
+      <div class="sport-banner-desc">Football, tennis, athletics, motorsport and every sport that matters — live scores, results, analysis and expert opinion from DailyPulse's sports team.</div>
+    </div>
+    <div class="sport-banner-right">
+      <span class="sport-stat">400 articles this week</span>
+      <span class="sport-stat">Live scores & results</span>
+      <span class="sport-stat">14 sports writers</span>
+    </div>
+  </div>
+
+  <!-- SUB-NAV -->
+  <div class="subnav fade-up">
+    <button class="subnav-tab active">All Sport</button>
+    <button class="subnav-tab">Football</button>
+    <button class="subnav-tab">Tennis</button>
+    <button class="subnav-tab">Formula One</button>
+    <button class="subnav-tab">Basketball</button>
+    <button class="subnav-tab">Athletics</button>
+    <button class="subnav-tab">Cricket</button>
+    <button class="subnav-tab">Cycling</button>
+  </div>
+
+  <div class="content-row">
+    <div class="main-col">
+
+      <!-- TOP STORY -->
+      <div class="fade-up">
+        <div class="section-header">
+          <div class="section-title">Top Story</div>
+          <span class="live-badge"><span class="live-dot"></span>Final Tomorrow</span>
+        </div>
+        <div class="hero-story" onclick="openModal('ucl-final')">
+          <div class="hero-story-img">
+            <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=800&h=500&fit=crop" alt="Champions League Final">
+          </div>
+          <div class="hero-story-body">
+            <span class="story-tag gold">Champions League</span>
+            <div class="hero-story-title">Champions League Final Preview: Two Giants, One Night, No Room for Error</div>
+            <div class="hero-story-desc">Saturday's final in Munich pits the tournament's most ruthless attack against its most miserly defence. Analysts call it the most evenly matched final in 20 years.</div>
+            <div class="hero-story-meta">
+              <span>By Marcus Johnson</span>
+              <span>3 hours ago</span>
+              <span class="reading-chip">6 min read</span>
+            </div>
+            <span class="read-more">Read full story →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE SCORES -->
+      <div class="fade-up">
+        <div class="section-header">
+          <div class="section-title">Live &amp; Recent Scores</div>
+          <span class="section-more">All scores →</span>
+        </div>
+        <div class="scores-band">
+          <div class="score-card live-game" onclick="openModal('nba-game7')">
+            <div class="score-sport"><span class="score-live-pip"></span>NBA Finals · Game 7</div>
+            <div class="score-teams">
+              <div class="score-row">
+                <div class="score-team">Celtics</div>
+                <div class="score-num">108</div>
+              </div>
+              <div class="score-row">
+                <div class="score-team">Warriors</div>
+                <div class="score-num">106</div>
+              </div>
+            </div>
+            <hr class="score-divider">
+            <div class="score-status live">OT — 2:34 remaining</div>
+          </div>
+          <div class="score-card finished" onclick="openModal('monaco-f1')">
+            <div class="score-sport">Formula One · Monaco GP</div>
+            <div class="score-teams">
+              <div class="score-row">
+                <div class="score-team">🥇 Hamilton</div>
+                <div class="score-num winner">1st</div>
+              </div>
+              <div class="score-row">
+                <div class="score-team">🥈 Norris</div>
+                <div class="score-num">2nd</div>
+              </div>
+            </div>
+            <hr class="score-divider">
+            <div class="score-status">Full time · McLaren 1-2</div>
+          </div>
+          <div class="score-card finished" onclick="openModal('wimbledon-r1')">
+            <div class="score-sport">Tennis · Wimbledon R1</div>
+            <div class="score-teams">
+              <div class="score-row">
+                <div class="score-team">Kovač [Q]</div>
+                <div class="score-num winner">3</div>
+              </div>
+              <div class="score-row">
+                <div class="score-team">Djokovic [1]</div>
+                <div class="score-num">0</div>
+              </div>
+            </div>
+            <hr class="score-divider">
+            <div class="score-status">Full time · 6-4 6-3 7-5</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPORTS TOPICS -->
+      <div class="fade-up">
+        <div class="section-header"><div class="section-title">Browse by Sport</div></div>
+        <div class="sports-band">
+          <div class="sport-topic-card" onclick="setTopic(this)">
+            <div class="sport-topic-icon">⚽</div>
+            <div class="sport-topic-name">Football</div>
+            <div class="sport-topic-count">148 stories</div>
+          </div>
+          <div class="sport-topic-card" onclick="setTopic(this)">
+            <div class="sport-topic-icon">🎾</div>
+            <div class="sport-topic-name">Tennis</div>
+            <div class="sport-topic-count">52 stories</div>
+          </div>
+          <div class="sport-topic-card" onclick="setTopic(this)">
+            <div class="sport-topic-icon">🏎️</div>
+            <div class="sport-topic-name">Formula One</div>
+            <div class="sport-topic-count">44 stories</div>
+          </div>
+          <div class="sport-topic-card" onclick="setTopic(this)">
+            <div class="sport-topic-icon">🏀</div>
+            <div class="sport-topic-name">Basketball</div>
+            <div class="sport-topic-count">38 stories</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LATEST SPORT NEWS -->
+      <div class="fade-up">
+        <div class="section-header">
+          <div class="section-title">Latest Sport News</div>
+          <span class="section-more" onclick="loadMore()">Load more →</span>
+        </div>
+        <div class="article-grid-3" id="articleGrid">
+          <div class="article-card" onclick="openModal('wimbledon')">
+            <div class="article-card-img">
+              <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&h=300&fit=crop" alt="">
+            </div>
+            <div class="article-card-body">
+              <div class="article-card-cat">Tennis</div>
+              <div class="article-card-title">23-Year-Old Qualifier Shocks World No.1 in Straight Sets at Wimbledon</div>
+              <div class="article-card-desc">Slovenia's Kovač serves 18 aces and 74% first serve to demolish the defending champion.</div>
+              <div class="article-card-meta"><span>5 hours ago</span><span class="reading-chip">4 min</span></div>
+            </div>
+          </div>
+          <div class="article-card" onclick="openModal('monaco-f1')">
+            <div class="article-card-img">
+              <div class="video-badge">▶ Video</div>
+              <img src="https://images.unsplash.com/photo-1558618047-f4e30a6deb6f?w=500&h=300&fit=crop" alt="">
+            </div>
+            <div class="article-card-body">
+              <div class="article-card-cat">Formula One</div>
+              <div class="article-card-title">Hamilton Leads McLaren 1-2 at Monaco in Stunning Street Circuit Victory</div>
+              <div class="article-card-desc">Seven-time champion claims first win for McLaren in his debut Monaco race for the team.</div>
+              <div class="article-card-meta"><span>6 hours ago</span><span class="reading-chip">3 min</span></div>
+            </div>
+          </div>
+          <div class="article-card" onclick="openModal('nba-game7')">
+            <div class="article-card-img">
+              <div class="video-badge">▶ Live</div>
+              <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=500&h=300&fit=crop" alt="">
+            </div>
+            <div class="article-card-body">
+              <div class="article-card-cat">Basketball</div>
+              <div class="article-card-title">NBA Finals Game 7 Goes to Overtime in Epic Championship Showdown</div>
+              <div class="article-card-desc">Celtics lead Warriors 108-106 with 2:34 remaining in overtime — season on the line.</div>
+              <div class="article-card-meta"><span>Live now</span><span class="reading-chip">3 min</span></div>
+            </div>
+          </div>
+          <div class="article-card" onclick="openModal('olympics')">
+            <div class="article-card-img">
+              <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=500&h=300&fit=crop" alt="">
+            </div>
+            <div class="article-card-body">
+              <div class="article-card-cat">Olympics</div>
+              <div class="article-card-title">Olympic Qualifier Scandal: IOC Opens Inquiry into Three National Committees</div>
+              <div class="article-card-desc">Seven athletes pursuing legal challenges after controversial selection decisions bypass ranking criteria.</div>
+              <div class="article-card-meta"><span>7 hours ago</span><span class="reading-chip">4 min</span></div>
+            </div>
+          </div>
+          <div class="article-card" onclick="openModal('tour-crash')">
+            <div class="article-card-img">
+              <img src="https://images.unsplash.com/photo-1571731956672-f2b94d7dd0cb?w=500&h=300&fit=crop" alt="">
+            </div>
+            <div class="article-card-body">
+              <div class="article-card-cat">Cycling</div>
+              <div class="article-card-title">Tour de France Favourite Crashes Out on Stage 8 With Fractured Collarbone</div>
+              <div class="article-card-desc">Pre-race favourite airlifted to hospital after high-speed descent incident changes race dynamics.</div>
+              <div class="article-card-meta"><span>8 hours ago</span><span class="reading-chip">3 min</span></div>
+            </div>
+          </div>
+          <div class="article-card" onclick="openModal('women-football')">
+            <div class="article-card-img">
+              <img src="https://images.unsplash.com/photo-1484482340112-e1e2682b4856?w=500&h=300&fit=crop" alt="">
+            </div>
+            <div class="article-card-body">
+              <div class="article-card-cat">Football</div>
+              <div class="article-card-title">Women's Euros Draw: England Face Spain and Germany in Group of Death</div>
+              <div class="article-card-desc">Lionesses handed toughest possible group as tournament draw throws up three-way title contender clash.</div>
+              <div class="article-card-meta"><span>9 hours ago</span><span class="reading-chip">3 min</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PREMIER LEAGUE TABLE -->
+      <div class="fade-up">
+        <div class="section-header">
+          <div class="section-title">Premier League Table</div>
+          <span class="section-more">Full table →</span>
+        </div>
+        <div class="league-table">
+          <div class="league-table-header">
+            <span class="league-table-title">⚽ Premier League 2025/26</span>
+            <span class="league-table-sub">Top 6 shown · Matchweek 36</span>
+          </div>
+          <div class="table-row header">
+            <div></div><div>Club</div>
+            <div style="text-align:center">P</div>
+            <div style="text-align:center">W</div>
+            <div style="text-align:center">GD</div>
+            <div style="text-align:center">Pts</div>
+          </div>
+          <div class="table-row" onclick="openModal('arsenal')">
+            <div class="table-pos ucl">1</div>
+            <div class="table-team">Arsenal</div>
+            <div class="table-num">36</div><div class="table-num">24</div><div class="table-num">+42</div>
+            <div class="table-pts">76</div>
+          </div>
+          <div class="table-row" onclick="openModal('city')">
+            <div class="table-pos ucl">2</div>
+            <div class="table-team">Man City</div>
+            <div class="table-num">36</div><div class="table-num">23</div><div class="table-num">+39</div>
+            <div class="table-pts">74</div>
+          </div>
+          <div class="table-row" onclick="openModal('liverpool')">
+            <div class="table-pos ucl">3</div>
+            <div class="table-team">Liverpool</div>
+            <div class="table-num">36</div><div class="table-num">22</div><div class="table-num">+35</div>
+            <div class="table-pts">70</div>
+          </div>
+          <div class="table-row" onclick="openModal('chelsea')">
+            <div class="table-pos ucl">4</div>
+            <div class="table-team">Chelsea</div>
+            <div class="table-num">36</div><div class="table-num">19</div><div class="table-num">+18</div>
+            <div class="table-pts">61</div>
+          </div>
+          <div class="table-row" onclick="openModal('spurs')">
+            <div class="table-pos">5</div>
+            <div class="table-team">Tottenham</div>
+            <div class="table-num">36</div><div class="table-num">17</div><div class="table-num">+8</div>
+            <div class="table-pts">55</div>
+          </div>
+          <div class="table-row" onclick="openModal('utd')">
+            <div class="table-pos">6</div>
+            <div class="table-team">Man United</div>
+            <div class="table-num">36</div><div class="table-num">14</div><div class="table-num">-4</div>
+            <div class="table-pts">46</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURED FULL -->
+      <div class="fade-up">
+        <div class="featured-full" onclick="openModal('ucl-deep')">
+          <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=1200&h=400&fit=crop" alt="UCL Final">
+          <div class="featured-full-overlay">
+            <span class="story-tag gold" style="margin-bottom:8px">In Depth</span>
+            <div class="featured-full-title">The Road to Munich: How Two Clubs Rebuilt Themselves Into Champions League Giants</div>
+            <div class="featured-full-desc">A deep-dive into the coaching philosophies, transfer strategies and tactical evolution that brought these two clubs to Saturday's final.</div>
+            <div class="featured-full-meta"><span>By Marcus Johnson</span><span>Investigation</span><span class="reading-chip">12 min read</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MORE STORIES -->
+      <div class="fade-up">
+        <div class="section-header"><div class="section-title">More Sport Stories</div></div>
+        <div class="list-cards-col">
+          <div class="list-card" onclick="openModal('cricket')">
+            <div class="list-card-img"><img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=300&h=200&fit=crop" alt=""></div>
+            <div class="list-card-body">
+              <div class="list-card-tag">Cricket</div>
+              <div class="list-card-title">England vs India Test Series: Stokes Injury Throws Selection Into Chaos</div>
+              <div class="list-card-meta">10 hours ago · 4 min read</div>
+            </div>
+          </div>
+          <div class="list-card" onclick="openModal('boxing')">
+            <div class="list-card-img"><img src="https://images.unsplash.com/photo-1566577134770-3d85bb3a9cc4?w=300&h=200&fit=crop" alt=""></div>
+            <div class="list-card-body">
+              <div class="list-card-tag">Boxing</div>
+              <div class="list-card-title">Undisputed Heavyweight Title Fight Confirmed for September in Las Vegas</div>
+              <div class="list-card-meta">Yesterday · 3 min read</div>
+            </div>
+          </div>
+          <div class="list-card" onclick="openModal('golf')">
+            <div class="list-card-img"><img src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?w=300&h=200&fit=crop" alt=""></div>
+            <div class="list-card-body">
+              <div class="list-card-tag">Golf</div>
+              <div class="list-card-title">US Open Leaderboard: McIlroy and Scheffler Tied at -9 With One Round to Play</div>
+              <div class="list-card-meta">Yesterday · 3 min read</div>
+            </div>
+          </div>
+          <div class="list-card" onclick="openModal('rugby')">
+            <div class="list-card-img"><img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=300&h=200&fit=crop" alt=""></div>
+            <div class="list-card-body">
+              <div class="list-card-tag">Rugby Union</div>
+              <div class="list-card-title">British & Irish Lions Squad Announced: 12 Uncapped Players Named in Historic Selection</div>
+              <div class="list-card-meta">2 days ago · 5 min read</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OPINION -->
+      <div class="fade-up">
+        <div class="section-header">
+          <div class="section-title">Opinion &amp; Analysis</div>
+          <a href="#" class="section-more">All opinion →</a>
+        </div>
+        <div class="opinion-strip">
+          <div class="opinion-card" onclick="openModal('op1')">
+            <div class="opinion-label">Analysis</div>
+            <div class="opinion-title">Why Saturday's Final Is the Most Tactically Fascinating in a Generation</div>
+            <div class="opinion-author">
+              <div class="opinion-avatar" style="background:#0f1f0f">MJ</div>
+              <div><div class="opinion-name">Marcus Johnson</div><div class="opinion-role">Football Correspondent</div></div>
+            </div>
+          </div>
+          <div class="opinion-card" onclick="openModal('op2')">
+            <div class="opinion-label">Opinion</div>
+            <div class="opinion-title">The Olympics Selection Scandal Is Not About One Athlete. It's About What Sport Has Become.</div>
+            <div class="opinion-avatar" style="background:#BB1919;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font-size:11px;font-weight:700;color:#fff">ST</div>
+            <div class="opinion-author">
+              <div class="opinion-avatar" style="background:#BB1919">ST</div>
+              <div><div class="opinion-name">Sophie Turner</div><div class="opinion-role">Olympics Correspondent</div></div>
+            </div>
+          </div>
+          <div class="opinion-card" onclick="openModal('op3')">
+            <div class="opinion-label">In Depth</div>
+            <div class="opinion-title">Hamilton at McLaren: Was the Move a Mistake, a Masterclass, or Too Early to Tell?</div>
+            <div class="opinion-author">
+              <div class="opinion-avatar" style="background:#f59e0b">JH</div>
+              <div><div class="opinion-name">Jack Harris</div><div class="opinion-role">Motorsport Correspondent</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPORT IN NUMBERS -->
+      <div class="fade-up">
+        <div class="data-box">
+          <div class="data-box-title">📊 Sport in Numbers</div>
+          <div class="data-grid">
+            <div><div class="data-item-num">18</div><div class="data-item-label">Aces served by Wimbledon wildcard in shock first-round win</div></div>
+            <div><div class="data-item-num">500M</div><div class="data-item-label">Global TV audience expected for Champions League Final</div></div>
+            <div><div class="data-item-num">14</div><div class="data-item-label">Goals scored by top UCL scorer this tournament — record pace</div></div>
+            <div><div class="data-item-num">€4,000</div><div class="data-item-label">Average secondary market ticket price for Saturday's final</div></div>
+            <div><div class="data-item-num">7</div><div class="data-item-label">Athletes pursuing legal challenges over Olympic selection</div></div>
+            <div><div class="data-item-num">2</div><div class="data-item-label">Points separating Arsenal and Man City at the top of the PL</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /main-col -->
+
+    <!-- ══ SIDEBAR ══ -->
+    <aside class="side-col">
+
+      <!-- Weather -->
+      <div class="sidebar-widget fade-up">
+        <div class="weather-widget">
+          <div class="weather-icon">⛅</div>
+          <div class="weather-city">Phnom Penh, KH</div>
+          <div class="weather-temp">32°</div>
+          <div class="weather-desc">Partly cloudy · Feels like 36°</div>
+          <div class="weather-row">
+            <span>Humidity 78%</span><span>Wind 14 km/h</span><span>UV High</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Most Read -->
+      <div class="sidebar-widget fade-up">
+        <div class="widget-title">Most Read</div>
+        <a class="most-read-item" onclick="openModal('ucl-final')">
+          <div class="most-read-rank">1</div>
+          <div class="most-read-title">Champions League Final Preview: Two Giants, One Night</div>
+        </a>
+        <a class="most-read-item" onclick="openModal('wimbledon')">
+          <div class="most-read-rank">2</div>
+          <div class="most-read-title">Qualifier Shocks World No.1 in Straight Sets at Wimbledon</div>
+        </a>
+        <a class="most-read-item" onclick="openModal('nba-game7')">
+          <div class="most-read-rank">3</div>
+          <div class="most-read-title">NBA Finals Game 7 Goes to Overtime — Live</div>
+        </a>
+        <a class="most-read-item" onclick="openModal('monaco-f1')">
+          <div class="most-read-rank">4</div>
+          <div class="most-read-title">Hamilton Leads McLaren 1-2 at Monaco Grand Prix</div>
+        </a>
+        <a class="most-read-item" onclick="openModal('olympics')">
+          <div class="most-read-rank">5</div>
+          <div class="most-read-title">Olympic Qualifier Scandal: IOC Opens Inquiry</div>
+        </a>
+      </div>
+
+      <!-- Upcoming Fixtures -->
+      <div class="sidebar-widget fade-up">
+        <div class="widget-title">Upcoming Fixtures</div>
+        <div class="fixture-item" onclick="openModal('ucl-final')">
+          <div class="fixture-date">Sat<br>7 Jun</div>
+          <div>
+            <div class="fixture-teams">UCL Final · Munich</div>
+            <div class="fixture-comp">Champions League</div>
+          </div>
+          <div class="fixture-time">20:00</div>
+        </div>
+        <div class="fixture-item" onclick="openModal('arsenal')">
+          <div class="fixture-date">Sun<br>8 Jun</div>
+          <div>
+            <div class="fixture-teams">Arsenal vs Man City</div>
+            <div class="fixture-comp">Premier League · GW37</div>
+          </div>
+          <div class="fixture-time">16:30</div>
+        </div>
+        <div class="fixture-item" onclick="openModal('wimbledon')">
+          <div class="fixture-date">Mon<br>9 Jun</div>
+          <div>
+            <div class="fixture-teams">Wimbledon Day 2</div>
+            <div class="fixture-comp">Grand Slam · All England Club</div>
+          </div>
+          <div class="fixture-time">11:00</div>
+        </div>
+        <div class="fixture-item" onclick="openModal('golf')">
+          <div class="fixture-date">Sun<br>15 Jun</div>
+          <div>
+            <div class="fixture-teams">US Open Final Round</div>
+            <div class="fixture-comp">Golf Major · Pinehurst</div>
+          </div>
+          <div class="fixture-time">18:00</div>
+        </div>
+      </div>
+
+      <!-- Top Scorers -->
+      <div class="sidebar-widget fade-up">
+        <div class="widget-title">UCL Top Scorers</div>
+        <div class="scorer-item">
+          <div class="scorer-rank">1</div>
+          <div><div class="scorer-name">K. Mbappé</div><div class="scorer-club">Real Madrid</div></div>
+          <div class="scorer-goals">14</div>
+        </div>
+        <div class="scorer-item">
+          <div class="scorer-rank">2</div>
+          <div><div class="scorer-name">V. Osimhen</div><div class="scorer-club">PSG</div></div>
+          <div class="scorer-goals">11</div>
+        </div>
+        <div class="scorer-item">
+          <div class="scorer-rank">3</div>
+          <div><div class="scorer-name">H. Kane</div><div class="scorer-club">Bayern Munich</div></div>
+          <div class="scorer-goals">10</div>
+        </div>
+        <div class="scorer-item">
+          <div class="scorer-rank">4</div>
+          <div><div class="scorer-name">E. Haaland</div><div class="scorer-club">Man City</div></div>
+          <div class="scorer-goals">9</div>
+        </div>
+        <div class="scorer-item">
+          <div class="scorer-rank">5</div>
+          <div><div class="scorer-name">L. Díaz</div><div class="scorer-club">Liverpool</div></div>
+          <div class="scorer-goals">8</div>
+        </div>
+      </div>
+
+      <!-- Correspondents -->
+      <div class="sidebar-widget fade-up">
+        <div class="widget-title">Our Sports Team</div>
+        <div class="corr-card">
+          <div class="corr-init" style="background:#0f1f0f">MJ</div>
+          <div>
+            <div class="corr-name">Marcus Johnson</div>
+            <div class="corr-role">Football Correspondent</div>
+            <div class="corr-bio">14 years covering European football and international tournaments.</div>
+          </div>
+        </div>
+        <div class="corr-card">
+          <div class="corr-init" style="background:#BB1919">ST</div>
+          <div>
+            <div class="corr-name">Sophie Turner</div>
+            <div class="corr-role">Tennis & Athletics</div>
+            <div class="corr-bio">Covering Wimbledon, Roland Garros and the Olympic Games.</div>
+          </div>
+        </div>
+        <div class="corr-card">
+          <div class="corr-init" style="background:#f59e0b">JH</div>
+          <div>
+            <div class="corr-name">Jack Harris</div>
+            <div class="corr-role">Motorsport Correspondent</div>
+            <div class="corr-bio">Formula One, Le Mans and the global racing calendar.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="sidebar-widget fade-up">
+        <div class="newsletter-widget">
+          <h3>Sport Briefing</h3>
+          <p>Results, analysis and previews every morning — never miss a story.</p>
+          <input class="newsletter-input" type="email" placeholder="your@email.com" id="emailInput">
+          <button class="btn-red" id="subscribeBtn">Subscribe Free</button>
+        </div>
+      </div>
+
+      <div class="sidebar-widget fade-up">
+        <div class="ad-placeholder">Advertisement</div>
+      </div>
+
+    </aside>
+  </div>
+</main>
+
+<!-- ══ MODAL ══ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-cat"   id="mCat"></div>
+    <h2 class="modal-title"  id="mTitle"></h2>
+    <div class="modal-meta"  id="mMeta"></div>
+    <img class="modal-hero"  id="mImg" src="" alt="">
+    <div class="modal-body"  id="mBody"></div>
+    <div class="modal-share">
+      <button class="share-btn share-x"  onclick="share('x')">𝕏 Twitter</button>
+      <button class="share-btn share-fb" onclick="share('fb')">f Facebook</button>
+      <button class="share-btn share-li" onclick="share('li')">in LinkedIn</button>
+      <button class="share-btn share-cp" id="cpBtn" onclick="share('cp')">🔗 Copy Link</button>
+    </div>
+  </div>
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-main">
+    <div>
+      <div class="footer-logo">DailyPulse</div>
+      <div class="footer-tagline">Independent journalism that informs, challenges, and connects the world since 1995.</div>
+      <div class="footer-socials">
+        <div class="social-btn">𝕏</div><div class="social-btn">f</div>
+        <div class="social-btn">in</div><div class="social-btn">▶</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Sport</h4>
+      <a href="#">Football</a><a href="#">Tennis</a><a href="#">Formula One</a>
+      <a href="#">Basketball</a><a href="#">Cricket</a><a href="#">Athletics</a>
+    </div>
+    <div class="footer-col">
+      <h4>Features</h4>
+      <a href="#">Analysis</a><a href="#">Live Blogs</a>
+      <a href="#">Video</a><a href="#">Podcasts</a><a href="#">Stats</a>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <a href="#">About Us</a><a href="#">Editorial Standards</a>
+      <a href="#">Privacy Policy</a><a href="#">Advertise</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 DailyPulse Ltd. All rights reserved.</span>
+    <span>Terms · Privacy · Cookies · Accessibility</span>
+  </div>
+</footer>
+
+<!-- ══ JS ══ -->
+<script>
+/* datetime */
+function updateTime(){const el=document.getElementById('datetime');if(el)el.textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})}
+updateTime();setInterval(updateTime,60000);
+
+/* hamburger */
+function closeMob(){document.getElementById('mobileMenu').classList.remove('open');document.getElementById('mobOverlay').classList.remove('open');document.getElementById('hamburger').classList.remove('open')}
+document.getElementById('hamburger').addEventListener('click',function(){this.classList.toggle('open');document.getElementById('mobileMenu').classList.toggle('open');document.getElementById('mobOverlay').classList.toggle('open')});
+
+/* back to top */
+window.addEventListener('scroll',()=>{document.getElementById('backToTop').classList.toggle('visible',scrollY>400)},{passive:true});
+
+/* subnav */
+document.querySelectorAll('.subnav-tab').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.subnav-tab').forEach(x=>x.classList.remove('active'));b.classList.add('active')})});
+
+/* sport topics */
+function setTopic(el){document.querySelectorAll('.sport-topic-card').forEach(c=>c.classList.remove('active'));el.classList.add('active')}
+
+/* search */
+function handleSearch(e){if(e.key==='Enter'&&e.target.value.trim()){alert('Searching: "'+e.target.value.trim()+'"');e.target.value=''}}
+
+/* newsletter */
+document.getElementById('subscribeBtn').addEventListener('click',()=>{
+  const i=document.getElementById('emailInput');
+  if(i.value.includes('@')&&i.value.includes('.')){i.value='✓ Subscribed!';i.style.color='#4caf50';i.disabled=true;document.getElementById('subscribeBtn').textContent='Subscribed ✓';document.getElementById('subscribeBtn').style.background='#2a7a2a'}
+  else{i.style.borderColor='#BB1919';i.placeholder='Please enter a valid email';i.value=''}
+});
+
+/* load more */
+const extra=[
+  {id:'swim',cat:'Swimming',title:'World Record Broken Twice in Women\'s 100m Freestyle at Paris Diamond League',desc:'Two athletes dip under 52 seconds in the same evening — a moment analysts call "unprecedented."',img:'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=500&h=300&fit=crop',time:'2 days ago',read:'3 min'},
+  {id:'darts',cat:'Darts',title:'Van Gerwen Wins 13th World Darts Championship Title in Dramatic Final',desc:'Three-time world champion claims record-equalling title after seven-set thriller at Alexandra Palace.',img:'https://images.unsplash.com/photo-1506932248762-69d978912b80?w=500&h=300&fit=crop',time:'2 days ago',read:'3 min'},
+  {id:'atletico',cat:'Football',title:'Atlético Madrid Appoint Former Barcelona Manager as New Head Coach',desc:'Club confirms appointment on a three-year contract as Simeone era comes to an end.',img:'https://images.unsplash.com/photo-1484482340112-e1e2682b4856?w=500&h=300&fit=crop',time:'3 days ago',read:'3 min'},
+];
+let moreLoaded=false;
+function loadMore(){
+  if(moreLoaded)return;
+  const g=document.getElementById('articleGrid');
+  extra.forEach(a=>{
+    const c=document.createElement('div');c.className='article-card';c.onclick=()=>openModal(a.id);
+    c.innerHTML=`<div class="article-card-img"><img src="${a.img}" loading="lazy" alt=""></div><div class="article-card-body"><div class="article-card-cat">${a.cat}</div><div class="article-card-title">${a.title}</div><div class="article-card-desc">${a.desc}</div><div class="article-card-meta"><span>${a.time}</span><span class="reading-chip">${a.read}</span></div></div>`;
+    g.appendChild(c);
+  });
+  moreLoaded=true;
+}
+
+/* ══ MODAL DATA ══ */
+const MODALS={
+  'ucl-final':{cat:'Champions League',title:'Champions League Final Preview: Two Giants, One Night, No Room for Error',meta:['By Marcus Johnson','3 hours ago','6 min read'],img:'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=900&h=400&fit=crop',body:`<p>When the referee's whistle signals kick-off at the Allianz Arena on Saturday evening, two of European football's most storied clubs will contest what statisticians, tacticians and fans have been calling the most perfectly balanced Champions League final in the competition's modern era.</p><h3>The tactical puzzle</h3><p>Both sides have averaged more than two goals per game in European competition this season. One has conceded just four goals in 12 knockout fixtures; the other has the tournament's top scorer with 14 goals in 13 appearances — the best rate since Ronaldo's peak years at Real Madrid.</p><blockquote>"Finals are decided by moments. You can prepare for 95% of what football presents you. It's the other 5% that writes history." — Manager at pre-match press conference</blockquote><h3>The key battles</h3><p>The central midfield contest will likely define the match. Both sides depend on their central midfielders to control tempo; the side that wins this battle will dictate the pace. Kick-off is 20:00 CET Saturday at the Allianz Arena, Munich.</p>`},
+  wimbledon:{cat:'Tennis',title:'23-Year-Old Qualifier Shocks World No.1 in Straight Sets at Wimbledon',meta:['By Sophie Turner','5 hours ago','4 min read'],img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&h=400&fit=crop',body:`<p>Tennis produces upsets. Wimbledon produces them more often than most. But what unfolded on Centre Court on Thursday afternoon was something different — a sustained, technically accomplished demolition of the defending champion by a 23-year-old Slovenian ranked 214th in the world.</p><p>The final score — 6-4, 6-3, 7-5 — tells part of the story. The 18 aces and 74% first-serve percentage tell more. The qualifier, Luka Kovač, had prepared specifically for grass courts for three months.</p><blockquote>"I prepared for three months specifically for grass. I watched every Wimbledon match he played in the last five years. I knew where he wanted to be and I made sure he couldn't get there." — Luka Kovač, post-match</blockquote>`},
+  'nba-game7':{cat:'NBA Finals',title:'NBA Finals Game 7 Goes to Overtime in Epic Championship Showdown',meta:['By Marcus Johnson','Live','3 min read'],img:'https://images.unsplash.com/photo-1546519638-68e109498ffc?w=900&h=400&fit=crop',body:`<p>The Boston Celtics lead the Golden State Warriors 108-106 with 2:34 remaining in overtime in a Game 7 for the ages — the NBA Championship on the line in what has been the most compelling Finals series in over a decade.</p><p>Regulation ended 98-98 after a Warriors three-pointer with 0.4 seconds remaining. Overtime has seen both teams exchange leads four times. Jayson Tatum leads all scorers with 38 points; Stephen Curry has 34 with three three-pointers in overtime alone.</p><p>The winner will be crowned NBA Champion 2026. This article will be updated as the game concludes.</p>`},
+  'monaco-f1':{cat:'Formula One',title:'Hamilton Leads McLaren 1-2 at Monaco in Stunning Street Circuit Victory',meta:['By Jack Harris','6 hours ago','3 min read'],img:'https://images.unsplash.com/photo-1558618047-f4e30a6deb6f?w=900&h=400&fit=crop',body:`<p>Lewis Hamilton claimed his first victory for McLaren and his first Monaco Grand Prix win in eight years in a dominant display that silenced those who had questioned the seven-time champion's decision to leave Mercedes.</p><p>Lando Norris completed a McLaren 1-2 after holding off a late charge from Max Verstappen, who finished third following a dramatic Safety Car restart in the final ten laps. The result moves McLaren to within 18 points of Red Bull in the Constructors' Championship.</p><blockquote>"Monaco always gives you something. Today it gave us everything. This win is for every person at McLaren who believed." — Lewis Hamilton, parc fermé</blockquote>`},
+  olympics:{cat:'Olympics',title:'Olympic Qualifier Scandal: IOC Opens Formal Inquiry Into Three National Committees',meta:['By Sophie Turner','7 hours ago','4 min read'],img:'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=900&h=400&fit=crop',body:`<p>The International Olympic Committee has opened a formal inquiry into the selection decisions of three national Olympic committees after controversial picks bypassed athletes who met published qualification criteria, triggering legal challenges from seven athletes across three disciplines.</p><blockquote>"I ran the time. I won the series. I did everything the selection criteria asked of me. The criteria were then changed after the fact to exclude me. That's not sport — that's politics." — Excluded qualifier</blockquote><p>The most high-profile case involves a 400-metre runner who holds the national record and ranked first in the domestic qualifying series but was passed over in favour of an athlete ranked fourth, reportedly on "commercial considerations."</p>`},
+  'tour-crash':{cat:'Cycling',title:'Tour de France Favourite Crashes Out on Stage 8 With Fractured Collarbone',meta:['By Jack Harris','8 hours ago','3 min read'],img:'https://images.unsplash.com/photo-1571731956672-f2b94d7dd0cb?w=900&h=400&fit=crop',body:`<p>The pre-race favourite for the 2026 Tour de France has been forced to withdraw after fracturing his collarbone in a high-speed descent incident on Stage 8 — a development that has fundamentally altered the general classification battle with three weeks of racing remaining.</p><p>The crash, which involved four riders, occurred on a wet descent in the Massif Central at approximately 65km/h. The favourite was airlifted to a nearby hospital where X-rays confirmed the fracture. His team confirmed he would not start Stage 9.</p>`},
+  'women-football':{cat:'Football',title:'Women\'s Euros Draw: England Face Spain and Germany in Group of Death',meta:['9 hours ago','3 min read'],img:'https://images.unsplash.com/photo-1484482340112-e1e2682b4856?w=900&h=400&fit=crop',body:`<p>England's Lionesses have been drawn alongside Spain and Germany in what analysts immediately dubbed the "group of death" at the UEFA Women's Euro 2027 draw in Geneva — a group that contains three of the last four European champions.</p><p>Spain are the reigning world and European champions. Germany are the most decorated nation in the tournament's history. England finished runners-up at the last Euros and will be bidding to go one better on home soil.</p><p>England manager said the draw presented "the ultimate test" but expressed confidence her squad was ready. "We wanted to face the best. Now we will."</p>`},
+  arsenal:{cat:'Football',title:'Arsenal Top the Premier League Table — But the Title Race Is Not Over',meta:['By Marcus Johnson'],img:'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=900&h=400&fit=crop',body:`<p>Arsenal lead the Premier League table on 76 points with two games remaining, two points ahead of Manchester City in second. With a head-to-head fixture between the two clubs this Sunday, the title race will almost certainly be decided at the Emirates.</p><p>Arsenal's form over the last 12 matches has been the best in the division — nine wins, two draws, one defeat. Their goal difference of +42 is also superior to City's +39, meaning a draw on Sunday could still be enough for Arsenal depending on results elsewhere.</p>`},
+  city:{cat:'Football',title:'Man City Trail Arsenal by Two Points — Sunday\'s Clash Is Effectively a Cup Final',meta:['By Marcus Johnson'],img:'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=900&h=400&fit=crop',body:`<p>Manchester City trail Arsenal by two points at the top of the Premier League with two games remaining. Sunday's fixture at the Emirates — live from 16:30 — is effectively a one-game title decider.</p><p>City have won their last seven Premier League matches and have the most goals in the division this season. Erling Haaland needs two goals to claim the Golden Boot outright. The winner of Sunday's match will be heavy favourites to win the title.</p>`},
+  liverpool:{cat:'Football',title:'Liverpool Consolidate Third Place With Professional Win Over Everton',meta:['By Marcus Johnson'],img:'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=900&h=400&fit=crop',body:`<p>Liverpool secured Champions League qualification for next season with a professional 2-0 win over Everton in the Merseyside derby, goals from Salah and Díaz ensuring a comfortable afternoon for the visitors at Goodison Park.</p>`},
+  chelsea:{cat:'Football',title:'Chelsea Secure Fourth Spot — UCL Football Returns to Stamford Bridge',meta:['By Marcus Johnson'],img:'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=900&h=400&fit=crop',body:`<p>Chelsea finished fourth in the Premier League table, securing Champions League football for next season after a turbulent campaign that saw three managerial changes before the current head coach stabilised results in January.</p>`},
+  spurs:{cat:'Football',title:'Spurs Finish Fifth — Europa League Football Next Season',meta:['By Marcus Johnson'],img:'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=900&h=400&fit=crop',body:`<p>Tottenham Hotspur finished the Premier League season in fifth place, securing Europa League football for next season. It represents an improvement of three places on last season's finish but falls short of the Champions League qualification the club targeted at the start of the campaign.</p>`},
+  utd:{cat:'Football',title:'Manchester United\'s Worst Premier League Season in 40 Years',meta:['By Marcus Johnson'],img:'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=900&h=400&fit=crop',body:`<p>Manchester United finished the Premier League season in sixth place on 46 points — their lowest points total since the inception of the Premier League in 1992. The result triggers a review clause in the manager's contract and is expected to lead to significant squad investment this summer.</p>`},
+  'ucl-deep':{cat:'In Depth',title:'The Road to Munich: How Two Clubs Rebuilt Themselves Into Champions League Giants',meta:['By Marcus Johnson','Investigation','12 min read'],img:'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=900&h=400&fit=crop',body:`<p>Three years ago, neither club in Saturday's Champions League final would have been considered a realistic contender for European football's biggest prize. One had just suffered relegation scare; the other was in the midst of a coaching crisis that had left the squad fractured and the fanbase alienated.</p><h3>The coaching appointments that changed everything</h3><p>Both clubs made transformative managerial appointments within six months of each other. Both chose young coaches with unconventional backgrounds — one had never managed outside the lower leagues before his appointment; the other had spent his career in youth football and was considered a significant gamble at the time.</p><p>Both gambles paid off in ways that exceeded even the most optimistic projections. The tactical philosophies each coach brought — high press, fluid attacking movement, intensity in transitions — proved perfectly suited to the squads they inherited and the signings their clubs subsequently made.</p><blockquote>"The best coaching appointments are the ones that seem obvious in retrospect but felt like a risk at the time. Both clubs took that kind of risk. Both were right." — Tactical analyst</blockquote>`},
+  cricket:{cat:'Cricket',title:'England vs India Test Series: Stokes Injury Throws Selection Into Chaos',meta:['10 hours ago','4 min read'],img:'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=900&h=400&fit=crop',body:`<p>Ben Stokes has been ruled out of the first three Tests of England's home series against India after sustaining a hamstring injury in training, throwing the Ashes-winning captain's summer into doubt and forcing a major rethink in England's selection strategy.</p><p>The injury, confirmed by the ECB on Thursday morning, means England will be without their captain and most influential player for the series opener at Lord's starting June 19th. Harry Brook will captain the side in Stokes' absence.</p>`},
+  boxing:{cat:'Boxing',title:'Undisputed Heavyweight Title Fight Confirmed for September in Las Vegas',meta:['Yesterday','3 min read'],img:'https://images.unsplash.com/photo-1566577134770-3d85bb3a9cc4?w=900&h=400&fit=crop',body:`<p>The long-awaited unification fight for the undisputed heavyweight championship of the world has been confirmed for September 14th at the T-Mobile Arena in Las Vegas, bringing together the four recognised world champions in a bout that promoters are billing as "the biggest heavyweight fight since Lewis vs Tyson."</p><p>Tickets go on sale next week. The purse for the fight is reported to be the largest in boxing history, with both fighters guaranteed a minimum of $80 million.</p>`},
+  golf:{cat:'Golf',title:'US Open: McIlroy and Scheffler Tied at -9 Entering Final Round',meta:['Yesterday','3 min read'],img:'https://images.unsplash.com/photo-1535131749006-b7f58c99034b?w=900&h=400&fit=crop',body:`<p>Rory McIlroy and Scottie Scheffler share the US Open lead at nine under par heading into Sunday's final round at Pinehurst No. 2 — setting up a head-to-head between the world's top two players for the season's second major.</p><p>McIlroy, seeking his first major since 2014 and a career Grand Slam, carded a flawless 65 in the third round to draw level with world number one Scheffler, who has been the most consistent major performer over the past three seasons. A third player sits two shots back in third.</p>`},
+  rugby:{cat:'Rugby Union',title:'British & Irish Lions Squad: 12 Uncapped Players in Historic Selection',meta:['2 days ago','5 min read'],img:'https://images.unsplash.com/photo-1564507592333-c60657eea523?w=900&h=400&fit=crop',body:`<p>The British & Irish Lions head coach has named 12 uncapped Test players in a 38-man touring squad for the series in Australia — the largest inclusion of uncapped players since the 1974 tour of South Africa and a bold statement of intent from a coaching staff willing to back emerging talent over established names.</p><p>The notable omissions are as controversial as the inclusions, with several established internationals left at home in favour of younger players who have shown form in the Six Nations and domestic competitions this season.</p>`},
+  op1:{cat:'Analysis',title:'Why Saturday\'s UCL Final Is the Most Tactically Fascinating in a Generation',meta:['By Marcus Johnson','Football Correspondent'],img:'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=900&h=400&fit=crop',body:`<p>I've been covering the Champions League for 14 years. I've sat in press boxes for finals that were supposed to be contests and turned into processions. I've watched teams arrive at the biggest stage and freeze. I've seen tactical plans disintegrate in the first 20 minutes.</p><p>Saturday's final is different. Not because I say so — because the data says so. The goal difference between these two teams across 13 knockout fixtures this season: one goal. Their head-to-head record across all competitions in the last four years: one win each, four draws. The markets have them separated by the thinnest margin of any final in the modern era.</p><p>What makes it tactically interesting is the genuine tension between two coherent football philosophies. One team presses from the front and suffocates opponents in their own half; the other absorbs pressure and punishes on the counter with lethal efficiency. These approaches will collide on Saturday in ways that will test both coaches' ability to adapt in real time.</p>`},
+  op2:{cat:'Opinion',title:'The Olympics Selection Scandal Is Not About One Athlete. It\'s About What Sport Has Become.',meta:['By Sophie Turner','Olympics Correspondent'],img:'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=900&h=400&fit=crop',body:`<p>The excluded 400-metre runner has a strong legal case. Her lawyers will probably win it. She might still make it to Paris 2028. This is the surface story, and the surface story matters.</p><p>But the deeper story is this: a national Olympic committee openly considered "commercial considerations" — the polite term for social media following and sponsorship value — as a selection criterion for the Olympic Games. And nobody in the governing structure stopped them until athletes went to court.</p><p>This is what happens when sport becomes a content industry. Athletes are no longer primarily valued for what they do on the track; they are valued for what they deliver off it. The selection panel didn't think they were doing anything wrong. That is the most alarming part of this story.</p>`},
+  op3:{cat:'Analysis',title:'Hamilton at McLaren: Was the Move a Mistake, a Masterclass, or Too Early to Tell?',meta:['By Jack Harris','Motorsport Correspondent'],img:'https://images.unsplash.com/photo-1558618047-f4e30a6deb6f?w=900&h=400&fit=crop',body:`<p>When Lewis Hamilton announced he was leaving Mercedes for McLaren last winter, the reaction in Formula One paddock was almost uniformly negative. Mercedes was a known quantity — a team Hamilton had won six of his seven championships with. McLaren, despite its resurgence, was unproven at the very top level in the hybrid era.</p><p>Monaco suggests the critics were wrong. Not just about the race result — one victory proves nothing in a 24-race season — but about the dynamic between driver and team. Hamilton looks energised in a way he hadn't at Mercedes for the last two seasons. The McLaren engineers describe working with him as "transformative." The car, already strong, appears to have been improved by his technical input since January testing.</p><p>It is still early. The championship battle will be decided by consistency, not moments. But Monaco gave us something more valuable than a data point: it gave us the image of Lewis Hamilton celebrating a race win with the kind of joy that suggests he made exactly the right call.</p>`},
+  swim:{cat:'Swimming',title:'World Record Broken Twice in Women\'s 100m Freestyle',meta:['2 days ago','3 min read'],img:'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=900&h=400&fit=crop',body:`<p>Two swimmers broke the women's 100m freestyle world record in the same evening at the Paris Diamond League — an unprecedented occurrence that analysts are attributing to a combination of the new Arena racing suit technology and the unique psychological conditions created by two world-class athletes competing at the same time.</p>`},
+  darts:{cat:'Darts',title:'Van Gerwen Wins 13th World Darts Championship Title',meta:['2 days ago','3 min read'],img:'https://images.unsplash.com/photo-1506932248762-69d978912b80?w=900&h=400&fit=crop',body:`<p>Michael van Gerwen claimed his 13th World Darts Championship title at Alexandra Palace, defeating Luke Littler 7-4 in a final that went to a deciding set before the Dutchman closed it out with a 170 checkout — the maximum finish — to claim the record-equalling title.</p>`},
+  atletico:{cat:'Football',title:'Atlético Madrid Appoint Former Barcelona Manager',meta:['3 days ago','3 min read'],img:'https://images.unsplash.com/photo-1484482340112-e1e2682b4856?w=900&h=400&fit=crop',body:`<p>Atlético Madrid have confirmed the appointment of the former FC Barcelona head coach on a three-year contract, ending Diego Simeone's 13-year reign as one of the most decorated managers in the club's history.</p><p>The new appointment brings a radically different footballing philosophy to the Estadio Metropolitano. Where Simeone built his success on defensive solidity and counter-attacking efficiency, the incoming manager is known for possession-based, positional football that prioritises territorial dominance.</p>`},
+};
+
+function openModal(id){
+  const d=MODALS[id];if(!d)return;
+  document.getElementById('mCat').innerHTML=`<span style="display:inline-block;background:#BB1919;color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px">${d.cat}</span>`;
+  document.getElementById('mTitle').textContent=d.title;
+  document.getElementById('mMeta').innerHTML=d.meta.map(m=>`<span>${m}</span>`).join('');
+  document.getElementById('mImg').src=d.img;
+  document.getElementById('mBody').innerHTML=d.body;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(e){
+  if(e&&e.target!==document.getElementById('modalOverlay'))return;
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow=''}});
+
+function share(p){
+  const url=encodeURIComponent(location.href);
+  if(p==='cp'){navigator.clipboard.writeText(location.href).then(()=>{const b=document.getElementById('cpBtn');b.textContent='✓ Copied!';setTimeout(()=>b.textContent='🔗 Copy Link',2000)});return;}
+  const urls={x:`https://twitter.com/intent/tweet?url=${url}`,fb:`https://www.facebook.com/sharer/?u=${url}`,li:`https://www.linkedin.com/sharing/share-offsite/?url=${url}`};
+  if(urls[p])window.open(urls[p],'_blank','width=600,height=400');
+}
+
+/* fade-up */
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.07});
+document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

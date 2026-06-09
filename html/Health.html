@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Health News | DailyPulse</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'DM Sans',sans-serif;
+    background:#f5f7fa;
+    color:#222;
+    animation:fadePage .8s ease;
+}
+
+@keyframes fadePage{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* HEADER */
+
+header{
+    background:#0f766e;
+    padding:18px 40px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.header-inner{
+    max-width:1300px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:white;
+    text-decoration:none;
+    font-size:34px;
+    font-family:'Playfair Display',serif;
+    font-weight:900;
+}
+
+nav{
+    display:flex;
+    gap:25px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+}
+
+nav a:hover{
+    opacity:.8;
+}
+
+/* PAGE */
+
+.container{
+    width:90%;
+    max-width:1300px;
+    margin:40px auto;
+}
+
+.page-title{
+    font-size:48px;
+    font-family:'Playfair Display',serif;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#666;
+    margin-bottom:20px;
+}
+
+.home-btn{
+    display:inline-block;
+    margin-bottom:35px;
+    background:#0f766e;
+    color:white;
+    text-decoration:none;
+    padding:12px 22px;
+    border-radius:8px;
+}
+
+.home-btn:hover{
+    background:#0c5f58;
+}
+
+/* HERO */
+
+.hero{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:25px;
+    margin-bottom:40px;
+}
+
+.hero-main{
+    position:relative;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.hero-main img{
+    width:100%;
+    height:500px;
+    object-fit:cover;
+    transition:.6s;
+}
+
+.hero-main:hover img{
+    transform:scale(1.05);
+}
+
+.hero-content{
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    padding:30px;
+    color:white;
+    background:linear-gradient(to top,rgba(0,0,0,.9),transparent);
+}
+
+.hero-content h2{
+    font-size:38px;
+    font-family:'Playfair Display',serif;
+    margin-bottom:10px;
+}
+
+.hero-side{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.side-story{
+    background:white;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.side-story:hover{
+    transform:translateY(-5px);
+}
+
+.side-story img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.side-story-content{
+    padding:15px;
+}
+
+/* CONTENT */
+
+.content{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:30px;
+}
+
+.news-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card-content h3{
+    margin-bottom:10px;
+}
+
+.card-content p{
+    color:#666;
+    line-height:1.7;
+}
+
+.read-btn{
+    display:inline-block;
+    margin-top:15px;
+    color:#0f766e;
+    text-decoration:none;
+    font-weight:700;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+}
+
+.widget{
+    background:white;
+    padding:20px;
+    border-radius:16px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.widget h3{
+    margin-bottom:15px;
+}
+
+.most-read li{
+    margin-bottom:15px;
+    list-style:none;
+    border-bottom:1px solid #eee;
+    padding-bottom:10px;
+}
+
+/* NEWSLETTER */
+
+.newsletter{
+    margin-top:50px;
+    background:#0f766e;
+    color:white;
+    padding:50px;
+    text-align:center;
+    border-radius:20px;
+}
+
+.newsletter h2{
+    margin-bottom:15px;
+    font-size:36px;
+}
+
+.newsletter input{
+    padding:14px;
+    width:300px;
+    max-width:90%;
+    border:none;
+    border-radius:8px;
+}
+
+.newsletter button{
+    padding:14px 20px;
+    border:none;
+    border-radius:8px;
+    background:white;
+    color:#0f766e;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+    margin-top:60px;
+    background:#111827;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.hero{
+    grid-template-columns:1fr;
+}
+
+.content{
+    grid-template-columns:1fr;
+}
+
+.hero-main img{
+    height:350px;
+}
+
+.page-title{
+    font-size:36px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-inner">
+
+<a href="../index.html" class="logo">
+DailyPulse
+</a>
+
+<nav>
+<a href="../index.html">Home</a>
+<a href="World.html">World</a>
+<a href="Politics.html">Politics</a>
+<a href="Technology.html">Technology</a>
+<a href="Health.html">Health</a>
+</nav>
+
+</div>
+</header>
+
+<div class="container">
+
+<h1 class="page-title">🏥 Health News</h1>
+
+<p class="subtitle">
+Latest medical research, healthcare innovation, nutrition, fitness and wellness updates.
+</p>
+
+<a href="../index.html" class="home-btn">
+🏠 Back To Home
+</a>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-main">
+
+<img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=1200">
+
+<div class="hero-content">
+
+<h2>
+New Cancer Treatment Shows Promising Results
+</h2>
+
+<p>
+Researchers report breakthrough findings that may improve treatment outcomes worldwide.
+</p>
+
+</div>
+
+</div>
+
+<div class="hero-side">
+
+<div class="side-story">
+<img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=600">
+<div class="side-story-content">
+<h3>WHO Releases Global Health Report</h3>
+</div>
+</div>
+
+<div class="side-story">
+<img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=600">
+<div class="side-story-content">
+<h3>Exercise Linked To Better Mental Health</h3>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<div class="content">
+
+<div>
+
+<h2 style="margin-bottom:25px;">Latest Health News</h2>
+
+<div class="news-grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=600">
+<div class="card-content">
+<h3>Healthy Diet Trends Continue To Grow</h3>
+<p>Experts encourage balanced nutrition and healthier eating habits.</p>
+<a href="#" class="read-btn">Read More →</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?w=600">
+<div class="card-content">
+<h3>AI Helping Doctors Improve Diagnosis</h3>
+<p>Healthcare technology continues to transform patient care.</p>
+<a href="#" class="read-btn">Read More →</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1576765607924-3fefc4c44d62?w=600">
+<div class="card-content">
+<h3>Hospitals Expand Digital Services</h3>
+<p>New systems improve access to healthcare information.</p>
+<a href="#" class="read-btn">Read More →</a>
+</div>
+</div>
+
+</div>
+
+</div>
+
+<aside class="sidebar">
+
+<div class="widget">
+
+<h3>Most Read</h3>
+
+<ul class="most-read">
+<li>New Cancer Treatment Shows Promise</li>
+<li>WHO Health Report Released</li>
+<li>Benefits Of Daily Exercise</li>
+<li>Nutrition Trends For 2026</li>
+<li>AI In Healthcare Expands</li>
+</ul>
+
+</div>
+
+<div class="widget">
+
+<h3>Health Tip</h3>
+
+<p>
+Drink enough water, maintain a balanced diet, and stay active for at least 30 minutes daily.
+</p>
+
+</div>
+
+</aside>
+
+</div>
+
+<section class="newsletter">
+
+<h2>Subscribe To Health Updates</h2>
+
+<p style="margin-bottom:20px;">
+Get the latest health news delivered to your inbox.
+</p>
+
+<input type="email" placeholder="Enter your email">
+<button>Subscribe</button>
+
+</section>
+
+</div>
+
+<footer>
+© 2026 DailyPulse Health News
+</footer>
+
+</body>
+</html>

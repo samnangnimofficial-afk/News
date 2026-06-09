@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DailyPulse – UK News</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ══ VARIABLES & RESET ══ */
+    :root{
+      --red:#BB1919;--red-dark:#8B0000;
+      --blue:#003078;--blue-mid:#1a4a9a;--blue-light:#e8eef8;
+      --black:#0A0A0A;--white:#fff;
+      --off-white:#F7F5F2;--light-gray:#EDEBE8;
+      --mid-gray:#9A9693;--dark-gray:#2C2C2C;
+      --accent:#E8A020;--nav-h:52px;--r:4px;
+      --sh:0 6px 20px rgba(0,0,0,.12);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:var(--off-white);color:var(--black);font-size:15px;line-height:1.55}
+    a{text-decoration:none;color:inherit}
+    img{display:block;width:100%;object-fit:cover}
+    button{font-family:inherit;cursor:pointer}
+
+    /* ══ TOPBAR ══ */
+    .topbar{background:var(--black);color:#aaa;font-size:11px;letter-spacing:.05em;padding:6px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .topbar-right{display:flex;gap:14px;flex-shrink:0}
+    .topbar a{color:#aaa;transition:color .2s}.topbar a:hover{color:#fff}
+
+    /* ══ HEADER ══ */
+    header{background:var(--red);position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+    .header-inner{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:var(--nav-h);gap:12px}
+    .logo{font-family:'Playfair Display',serif;font-weight:900;font-size:24px;color:#fff;letter-spacing:-.03em;display:flex;align-items:center;gap:8px;flex-shrink:0}
+    .logo-icon{background:#fff;color:var(--red);width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900}
+    .desktop-nav{display:flex;gap:2px}
+    .desktop-nav a{color:rgba(255,255,255,.85);font-size:13px;font-weight:500;padding:7px 10px;border-radius:var(--r);transition:all .2s;white-space:nowrap}
+    .desktop-nav a:hover,.desktop-nav a.active{background:rgba(255,255,255,.18);color:#fff}
+    .header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+    .header-search{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:5px 12px 5px 9px;display:flex;align-items:center;gap:5px;color:#fff;transition:background .2s}
+    .header-search:focus-within{background:rgba(255,255,255,.28)}
+    .header-search input{background:none;border:none;outline:none;color:#fff;font-size:13px;width:130px;font-family:inherit}
+    .header-search input::placeholder{color:rgba(255,255,255,.6)}
+    .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px}
+    .hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:all .3s}
+    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .hamburger.open span:nth-child(2){opacity:0}
+    .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+    /* ══ MOBILE DRAWER ══ */
+    .mobile-menu{position:fixed;top:0;left:-280px;width:280px;height:100vh;background:var(--black);z-index:300;transition:left .3s ease;overflow-y:auto}
+    .mobile-menu.open{left:0}
+    .mobile-menu-inner{padding:70px 24px 32px;display:flex;flex-direction:column;gap:4px}
+    .mobile-menu-inner a{color:#ccc;font-size:16px;font-weight:500;padding:12px 14px;border-radius:var(--r);transition:all .2s}
+    .mobile-menu-inner a:hover,.mobile-menu-inner a.active{background:rgba(255,255,255,.08);color:#fff}
+    .mob-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:299;display:none}
+    .mob-overlay.open{display:block}
+
+    /* ══ TICKER ══ */
+    .ticker{background:var(--dark-gray);color:#fff;overflow:hidden;white-space:nowrap;height:34px;display:flex;align-items:center}
+    .ticker-label{background:var(--red);padding:0 14px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;height:100%;display:flex;align-items:center;flex-shrink:0}
+    .ticker-overflow{overflow:hidden;flex:1}
+    .ticker-track{display:inline-flex;animation:ticker 45s linear infinite;gap:60px;padding-left:30px}
+    .ticker-track span{font-size:12px;color:#ddd}
+    .ticker-track span::before{content:'◆ ';color:var(--accent);font-size:8px;vertical-align:middle;margin-right:4px}
+    @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* ══ CAT BAND ══ */
+    .cat-band{background:#fff;border-bottom:1px solid var(--light-gray)}
+    .cat-band-inner{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;overflow-x:auto;scrollbar-width:none}
+    .cat-band-inner::-webkit-scrollbar{display:none}
+    .cat-link{padding:9px 14px;font-size:13px;font-weight:500;color:#555;white-space:nowrap;border-bottom:3px solid transparent;transition:all .2s;flex-shrink:0}
+    .cat-link:hover,.cat-link.active{color:var(--red);border-bottom-color:var(--red)}
+
+    /* ══ WRAPPER ══ */
+    .wrapper{max-width:1200px;margin:0 auto;padding:0 16px}
+
+    /* ══ UK BANNER ══ */
+    .uk-banner{
+      position:relative;overflow:hidden;border-radius:6px;margin:22px 0 0;
+      background:linear-gradient(135deg,var(--blue) 0%,var(--blue-mid) 60%,#0a1f50 100%);
+      padding:36px 44px;display:flex;align-items:center;justify-content:space-between;gap:24px;
+    }
+    .uk-banner::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1486299267070-83823f5448dd?w=1400&h=300&fit=crop') center/cover no-repeat;opacity:.15}
+    /* Union Jack accent lines */
+    .uk-banner::after{content:'';position:absolute;top:0;right:0;width:180px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.06) 50%,transparent 60%),linear-gradient(45deg,transparent 40%,rgba(255,255,255,.04) 50%,transparent 60%);pointer-events:none}
+    .uk-banner-left{position:relative;z-index:1}
+    .uk-banner-icon{font-size:48px;line-height:1;margin-bottom:10px}
+    .uk-banner-title{font-family:'Playfair Display',serif;font-size:44px;font-weight:900;color:#fff;line-height:1.1}
+    .uk-banner-desc{font-size:15px;color:rgba(255,255,255,.78);margin-top:8px;max-width:500px;line-height:1.55}
+    .uk-banner-right{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;align-items:flex-end;flex-shrink:0}
+    .uk-stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:12px;font-weight:600;padding:6px 16px;border-radius:20px;white-space:nowrap}
+
+    /* ══ SUB-NAV TABS ══ */
+    .subnav{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0 4px}
+    .subnav-tab{padding:7px 18px;border-radius:20px;font-size:13px;font-weight:500;border:1.5px solid var(--light-gray);background:#fff;color:#555;transition:all .2s}
+    .subnav-tab:hover{border-color:var(--blue);color:var(--blue)}
+    .subnav-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+    /* ══ CONTENT ROW ══ */
+    .content-row{display:grid;grid-template-columns:1fr 296px;gap:28px;padding:20px 0 40px}
+    .main-col{min-width:0}.side-col{min-width:0}
+
+    /* ══ SECTION HEADER ══ */
+    .section-header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--black);padding-bottom:8px;margin-bottom:18px}
+    .section-title{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;display:flex;align-items:center;gap:9px}
+    .section-title::before{content:'';display:block;width:4px;height:20px;background:var(--red);border-radius:2px}
+    .section-more{font-size:12px;color:var(--red);font-weight:600}
+    .section-more:hover{text-decoration:underline}
+
+    /* ══ TOP STORY ══ */
+    .hero-story{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:6px;overflow:hidden;margin-bottom:24px;cursor:pointer;transition:box-shadow .2s,transform .2s}
+    .hero-story:hover{box-shadow:var(--sh);transform:translateY(-2px)}
+    .hero-story-img{overflow:hidden;min-height:280px}
+    .hero-story-img img{height:100%;min-height:280px;transition:transform .4s}
+    .hero-story:hover .hero-story-img img{transform:scale(1.04)}
+    .hero-story-body{padding:28px 26px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+    .story-tag{display:inline-block;background:var(--red);color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px;width:fit-content}
+    .story-tag.blue{background:var(--blue)}
+    .hero-story-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;line-height:1.3;color:var(--black)}
+    .hero-story-desc{font-size:14px;color:#555;line-height:1.6}
+    .hero-story-meta{font-size:12px;color:var(--mid-gray);display:flex;gap:12px;flex-wrap:wrap}
+    .reading-chip{background:var(--light-gray);color:#666;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:500}
+    .read-more{color:var(--red);font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+
+    /* ══ LIVE BADGE ══ */
+    .live-badge{display:inline-flex;align-items:center;gap:5px;background:var(--red);color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px;width:fit-content}
+    .live-dot{width:6px;height:6px;background:#fff;border-radius:50%;animation:pulse 1.2s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+    /* ══ LIVE UPDATES ══ */
+    .live-updates-box{background:#fff;border-radius:6px;padding:20px;margin-bottom:26px;border-left:4px solid var(--red)}
+    .live-updates-header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+    .live-updates-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700}
+    .live-update-item{padding:12px 0;border-bottom:1px solid var(--light-gray);display:flex;gap:14px;cursor:pointer}
+    .live-update-item:last-child{border-bottom:none}
+    .live-update-item:hover .live-update-title{color:var(--red)}
+    .live-update-time{font-size:11px;font-weight:700;color:var(--red);flex-shrink:0;width:48px;padding-top:2px}
+    .live-update-title{font-size:14px;font-weight:600;line-height:1.4;margin-bottom:3px;transition:color .2s}
+    .live-update-desc{font-size:12px;color:#666;line-height:1.45}
+
+    /* ══ ARTICLE GRIDS ══ */
+    .article-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}
+    .article-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:26px}
+    .article-card{background:#fff;border-radius:6px;overflow:hidden;cursor:pointer;transition:box-shadow .2s,transform .2s;display:flex;flex-direction:column}
+    .article-card:hover{box-shadow:var(--sh);transform:translateY(-2px)}
+    .article-card-img{overflow:hidden;aspect-ratio:16/9;position:relative}
+    .article-card-img img{height:100%;transition:transform .4s}
+    .article-card:hover .article-card-img img{transform:scale(1.04)}
+    .article-card-body{padding:14px;flex:1;display:flex;flex-direction:column;gap:6px}
+    .article-card-category{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+    .article-card-category.blue{color:var(--blue)}
+    .article-card-title{font-family:'Source Serif 4',serif;font-size:15px;font-weight:600;line-height:1.4;color:var(--black)}
+    .article-card-desc{font-size:13px;color:#555;line-height:1.5;flex:1}
+    .article-card-meta{font-size:11px;color:var(--mid-gray);display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+    .video-badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;font-weight:600;padding:3px 9px;border-radius:3px}
+
+    /* ══ FEATURED FULL WIDTH ══ */
+    .featured-full{position:relative;border-radius:6px;overflow:hidden;height:280px;cursor:pointer;margin-bottom:26px}
+    .featured-full img{width:100%;height:100%;transition:transform .4s}
+    .featured-full:hover img{transform:scale(1.03)}
+    .featured-full-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,30,.9) 45%,rgba(0,0,30,.2) 100%);padding:32px 36px;display:flex;flex-direction:column;justify-content:center;gap:10px;max-width:640px}
+    .featured-full-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#fff;line-height:1.3}
+    .featured-full-desc{font-size:14px;color:rgba(255,255,255,.8);line-height:1.5}
+    .featured-full-meta{font-size:12px;color:rgba(255,255,255,.55);display:flex;gap:12px;flex-wrap:wrap}
+
+    /* ══ LIST CARDS ══ */
+    .list-card{display:flex;gap:12px;background:#fff;border-radius:6px;overflow:hidden;cursor:pointer;transition:box-shadow .2s}
+    .list-card:hover{box-shadow:var(--sh)}
+    .list-card-img{width:130px;flex-shrink:0;overflow:hidden}
+    .list-card-img img{height:100%;min-height:90px;transition:transform .3s}
+    .list-card:hover .list-card-img img{transform:scale(1.05)}
+    .list-card-body{padding:14px 14px 14px 0;display:flex;flex-direction:column;justify-content:center;gap:5px}
+    .list-card-tag{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+    .list-card-title{font-family:'Source Serif 4',serif;font-size:14px;font-weight:600;line-height:1.4;color:var(--black)}
+    .list-card-meta{font-size:11px;color:var(--mid-gray)}
+    .list-cards-col{display:flex;flex-direction:column;gap:12px;margin-bottom:26px}
+
+    /* ══ OPINION STRIP ══ */
+    .opinion-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+    .opinion-card{background:#fff;border-radius:6px;padding:18px;cursor:pointer;transition:box-shadow .2s;border-top:3px solid var(--blue)}
+    .opinion-card:hover{box-shadow:var(--sh)}
+    .opinion-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+    .opinion-title{font-family:'Source Serif 4',serif;font-size:15px;font-weight:600;line-height:1.4;margin-bottom:10px;color:var(--black)}
+    .opinion-author{display:flex;align-items:center;gap:8px}
+    .opinion-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+    .opinion-name{font-size:12px;font-weight:600;color:var(--black)}
+    .opinion-role{font-size:11px;color:var(--mid-gray)}
+
+    /* ══ UK REGIONS BAND ══ */
+    .regions-band{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:26px}
+    .region-card{background:#fff;border-radius:6px;padding:16px 12px;text-align:center;cursor:pointer;border:2px solid transparent;transition:all .2s}
+    .region-card:hover,.region-card.active{border-color:var(--blue);box-shadow:var(--sh)}
+    .region-card-icon{font-size:26px;margin-bottom:7px}
+    .region-card-name{font-size:13px;font-weight:700;color:var(--black);margin-bottom:2px}
+    .region-card-count{font-size:11px;color:var(--mid-gray)}
+
+    /* ══ POLLING WIDGET ══ */
+    .poll-box{background:#fff;border-radius:6px;padding:20px;margin-bottom:26px;border-top:4px solid var(--blue)}
+    .poll-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;margin-bottom:4px;color:var(--black)}
+    .poll-subtitle{font-size:12px;color:var(--mid-gray);margin-bottom:16px}
+    .poll-row{margin-bottom:12px}
+    .poll-label{display:flex;justify-content:space-between;font-size:13px;font-weight:500;margin-bottom:5px}
+    .poll-bar-bg{background:var(--light-gray);border-radius:4px;height:10px;overflow:hidden}
+    .poll-bar-fill{height:100%;border-radius:4px;transition:width 1.2s ease}
+    .poll-source{font-size:11px;color:var(--mid-gray);margin-top:12px;padding-top:10px;border-top:1px solid var(--light-gray)}
+
+    /* ══ DATA BOX ══ */
+    .data-box{background:var(--blue);border-radius:6px;padding:22px;margin-bottom:26px;color:#fff}
+    .data-box-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+    .data-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .data-item-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--accent);line-height:1}
+    .data-item-label{font-size:11px;color:rgba(255,255,255,.75);margin-top:4px;line-height:1.4}
+
+    /* ══ SIDEBAR WIDGETS ══ */
+    .sidebar-widget{margin-bottom:26px}
+    .widget-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;border-left:3px solid var(--red);padding-left:10px;margin-bottom:14px}
+    .weather-widget{background:linear-gradient(135deg,#1a3a5c 0%,#2d6ea8 100%);border-radius:6px;padding:16px;color:#fff}
+    .weather-icon{font-size:30px;margin-bottom:5px}
+    .weather-city{font-size:12px;opacity:.7;margin-bottom:3px}
+    .weather-temp{font-family:'Playfair Display',serif;font-size:44px;font-weight:700;line-height:1}
+    .weather-desc{font-size:13px;opacity:.85;margin-bottom:12px}
+    .weather-row{display:flex;justify-content:space-between;font-size:11px;opacity:.7;flex-wrap:wrap;gap:4px}
+    .most-read-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--light-gray);cursor:pointer;text-decoration:none;color:inherit}
+    .most-read-item:last-child{border-bottom:none}
+    .most-read-item:hover .most-read-title{color:var(--red)}
+    .most-read-rank{font-family:'Playfair Display',serif;font-weight:900;font-size:20px;color:var(--red);line-height:1;flex-shrink:0;width:24px;text-align:center}
+    .most-read-title{font-size:13px;font-weight:500;line-height:1.4;transition:color .2s}
+
+    /* Timeline */
+    .timeline{padding-left:16px;border-left:2px solid var(--light-gray)}
+    .timeline-item{position:relative;padding-left:16px;padding-bottom:18px}
+    .timeline-item::before{content:'';position:absolute;left:-20px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+    .timeline-item:last-child{padding-bottom:0}
+    .timeline-date{font-size:10px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+    .timeline-title{font-size:13px;font-weight:600;color:var(--black);line-height:1.4;margin-bottom:3px;cursor:pointer;transition:color .2s}
+    .timeline-title:hover{color:var(--red)}
+    .timeline-desc{font-size:12px;color:#666;line-height:1.4}
+
+    /* Correspondent */
+    .correspondent-card{background:#fff;border-radius:6px;padding:14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+    .corr-initials{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#fff;flex-shrink:0}
+    .corr-name{font-size:14px;font-weight:700;color:var(--black);margin-bottom:2px}
+    .corr-role{font-size:11px;color:var(--blue);font-weight:600;margin-bottom:4px}
+    .corr-bio{font-size:12px;color:#666;line-height:1.4}
+
+    /* Newsletter */
+    .newsletter-widget{background:var(--black);border-radius:6px;padding:16px;color:#fff}
+    .newsletter-widget h3{font-family:'Playfair Display',serif;font-size:16px;margin-bottom:7px}
+    .newsletter-widget p{font-size:12px;color:#aaa;margin-bottom:12px}
+    .newsletter-input{width:100%;padding:8px 11px;border:1px solid #444;border-radius:var(--r);background:#1a1a1a;color:#fff;font-size:13px;margin-bottom:8px;outline:none;font-family:inherit;transition:border-color .2s}
+    .newsletter-input:focus{border-color:var(--red)}
+    .btn-red{background:var(--red);color:#fff;border:none;padding:9px 16px;border-radius:var(--r);font-size:13px;font-weight:600;width:100%;font-family:inherit;transition:background .2s}
+    .btn-red:hover{background:var(--red-dark)}
+    .ad-placeholder{background:var(--light-gray);border-radius:var(--r);height:250px;display:flex;align-items:center;justify-content:center;color:var(--mid-gray);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px dashed #ccc}
+
+    /* ══ MODAL ══ */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:500;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
+    .modal-overlay.open{display:flex;animation:fadeIn .2s ease}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    .modal{background:#fff;max-width:720px;width:100%;border-radius:8px;overflow-y:auto;max-height:92vh;padding:28px 24px;position:relative;animation:slideUp .25s ease}
+    @keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+    .modal-close{position:absolute;top:14px;right:14px;background:var(--light-gray);border:none;width:30px;height:30px;border-radius:50%;font-size:13px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+    .modal-close:hover{background:#ddd}
+    .modal-hero{width:100%;max-height:300px;object-fit:cover;border-radius:4px;margin:12px 0 16px}
+    .modal-cat{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+    .modal-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;line-height:1.25;margin-bottom:10px}
+    .modal-meta{font-size:12px;color:var(--mid-gray);margin-bottom:16px;display:flex;gap:14px;flex-wrap:wrap}
+    .modal-body{font-family:'Source Serif 4',serif;font-size:16px;line-height:1.75;color:#222}
+    .modal-body p{margin-bottom:14px}
+    .modal-body h3{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;margin:22px 0 10px;color:var(--black)}
+    .modal-body blockquote{background:var(--off-white);border-left:4px solid var(--blue);padding:14px 18px;margin:18px 0;border-radius:0 4px 4px 0;font-style:italic;font-size:17px;color:#333;line-height:1.6}
+    .modal-share{display:flex;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--light-gray);flex-wrap:wrap}
+    .share-btn{padding:7px 14px;border-radius:var(--r);font-size:12px;font-weight:600;border:none;color:#fff;cursor:pointer;transition:opacity .2s}
+    .share-btn:hover{opacity:.85}
+    .share-x{background:#0f1419}.share-fb{background:#1877f2}.share-li{background:#0a66c2}.share-cp{background:var(--dark-gray)}
+
+    /* ══ BACK TO TOP ══ */
+    .back-to-top{position:fixed;bottom:28px;right:24px;width:44px;height:44px;background:var(--red);color:#fff;border:none;border-radius:50%;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:400;display:flex;align-items:center;justify-content:center}
+    .back-to-top.visible{opacity:1;pointer-events:auto}
+    .back-to-top:hover{transform:translateY(-3px)}
+
+    /* ══ FOOTER ══ */
+    footer{background:var(--black);color:#888;margin-top:40px}
+    .footer-main{max-width:1200px;margin:0 auto;padding:32px 16px 24px;display:grid;grid-template-columns:200px 1fr 1fr 1fr;gap:28px}
+    .footer-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:#fff;margin-bottom:9px}
+    .footer-tagline{font-size:12px;line-height:1.6;margin-bottom:14px}
+    .footer-socials{display:flex;gap:8px}
+    .social-btn{width:32px;height:32px;background:#222;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;transition:background .2s;cursor:pointer}
+    .social-btn:hover{background:var(--red);color:#fff}
+    .footer-col h4{color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+    .footer-col a{display:block;font-size:12px;color:#777;margin-bottom:7px;transition:color .2s}
+    .footer-col a:hover{color:#fff}
+    .footer-bottom{border-top:1px solid #222;max-width:1200px;margin:0 auto;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-size:11px;flex-wrap:wrap;gap:6px}
+
+    /* ══ FADE UP ══ */
+    .fade-up{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+    .fade-up.visible{opacity:1;transform:translateY(0)}
+
+    /* ══ RESPONSIVE ══ */
+    @media(max-width:960px){
+      .desktop-nav{display:none}.hamburger{display:flex}
+      .header-search input{width:80px}
+      .content-row{grid-template-columns:1fr 250px;gap:20px}
+      .article-grid-3{grid-template-columns:repeat(2,1fr)}
+      .regions-band{grid-template-columns:repeat(3,1fr)}
+      .opinion-strip{grid-template-columns:repeat(2,1fr)}
+      .data-grid{grid-template-columns:repeat(3,1fr)}
+      .footer-main{grid-template-columns:1fr 1fr}
+      .uk-banner-title{font-size:34px}
+      .uk-banner-right{display:none}
+    }
+    @media(max-width:680px){
+      #datetime{display:none}
+      .content-row{grid-template-columns:1fr}
+      .article-grid-3{grid-template-columns:repeat(2,1fr)}
+      .article-grid-2{grid-template-columns:1fr}
+      .hero-story{grid-template-columns:1fr}
+      .hero-story-img{min-height:200px}
+      .featured-full{height:210px}
+      .featured-full-overlay{max-width:100%;padding:20px}
+      .featured-full-title{font-size:20px}
+      .opinion-strip{grid-template-columns:1fr}
+      .regions-band{grid-template-columns:repeat(3,1fr)}
+      .uk-banner{padding:24px 20px}
+      .uk-banner-title{font-size:26px}
+      .footer-main{grid-template-columns:1fr 1fr;gap:20px}
+    }
+    @media(max-width:420px){
+      .article-grid-3{grid-template-columns:1fr}
+      .regions-band{grid-template-columns:repeat(2,1fr)}
+      .data-grid{grid-template-columns:repeat(2,1fr)}
+      .uk-banner-title{font-size:22px}
+      .hero-story-title{font-size:20px}
+      .footer-main{grid-template-columns:1fr}
+      .opinion-strip{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ TOPBAR ══ -->
+<div class="topbar">
+  <span id="datetime"></span>
+  <div class="topbar-right">
+    <a href="login.html">Sign In</a>
+    <a href="login.html">Subscribe</a>
+  </div>
+</div>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo" style="color:#fff">
+      <div class="logo-icon">DP</div>
+      <span style="font-family:'Playfair Display',serif">DailyPulse</span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="../index.html">Home</a>
+      <a href="World.html">World</a>
+      <a href="UK.html" class="active">UK</a>
+      <a href="Politics.html">Politics</a>
+      <a href="Tech.html">Tech</a>
+      <a href="Business.html">Business</a>
+      <a href="Science.html">Science</a>
+      <a href="Sport.html">Sport</a>
+    </nav>
+    <div class="header-actions">
+      <div class="header-search">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search…" id="searchInput" onkeydown="handleSearch(event)">
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE DRAWER -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-inner">
+    <a href="../index.html">Home</a>
+    <a href="World.html">World</a>
+    <a href="UK.html" class="active">UK</a>
+    <a href="Politics.html">Politics</a>
+    <a href="Tech.html">Tech</a>
+    <a href="Business.html">Business</a>
+    <a href="Science.html">Science</a>
+    <a href="Sport.html">Sport</a>
+  </div>
+</div>
+<div class="mob-overlay" id="mobOverlay" onclick="closeMob()"></div>
+
+<!-- ══ TICKER ══ -->
+<div class="ticker">
+  <div class="ticker-label">Breaking</div>
+  <div class="ticker-overflow">
+    <div class="ticker-track">
+      <span>PM faces confidence vote after budget fallout</span>
+      <span>NHS waiting lists hit record 8 million patients</span>
+      <span>Scottish independence poll hits 54% support</span>
+      <span>Bank of England holds interest rates at 4.5%</span>
+      <span>London transport strike called off after deal reached</span>
+      <span>Historic flooding hits York for third time in decade</span>
+      <span>PM faces confidence vote after budget fallout</span>
+      <span>NHS waiting lists hit record 8 million patients</span>
+      <span>Scottish independence poll hits 54% support</span>
+      <span>Bank of England holds interest rates at 4.5%</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CAT BAND ══ -->
+<div class="cat-band">
+  <div class="cat-band-inner">
+    <a href="../index.html"     class="cat-link">Top Stories</a>
+    <a href="World.html"        class="cat-link">World</a>
+    <a href="UK.html"           class="cat-link active">UK</a>
+    <a href="Politics.html"     class="cat-link">Politics</a>
+    <a href="Business.html"     class="cat-link">Business</a>
+    <a href="Tech.html"         class="cat-link">Technology</a>
+    <a href="Science.html"      class="cat-link">Science</a>
+    <a href="Health.html"       class="cat-link">Health</a>
+    <a href="Environment.html"  class="cat-link">Environment</a>
+    <a href="Arts.html"         class="cat-link">Arts</a>
+    <a href="Sport.html"        class="cat-link">Sport</a>
+    <a href="Travel.html"       class="cat-link">Travel</a>
+  </div>
+</div>
+
+<!-- ══════════════════ MAIN ══════════════════ -->
+<main class="wrapper">
+
+  <!-- UK BANNER -->
+  <div class="uk-banner fade-up">
+    <div class="uk-banner-left">
+      <div class="uk-banner-icon">🇬🇧</div>
+      <div class="uk-banner-title">UK</div>
+      <div class="uk-banner-desc">The latest news from across the United Kingdom — politics, society, economy and culture, reported by our network of regional and national correspondents.</div>
+    </div>
+    <div class="uk-banner-right">
+      <span class="uk-stat">180 articles this week</span>
+      <span class="uk-stat">Updated every hour</span>
+      <span class="uk-stat">8 UK correspondents</span>
+    </div>
+  </div>
+
+  <!-- SUB-NAV TABS -->
+  <div class="subnav fade-up" id="subNav">
+    <button class="subnav-tab active" data-tab="all">All UK</button>
+    <button class="subnav-tab" data-tab="politics">Politics</button>
+    <button class="subnav-tab" data-tab="economy">Economy</button>
+    <button class="subnav-tab" data-tab="health">Health &amp; Social</button>
+    <button class="subnav-tab" data-tab="scotland">Scotland</button>
+    <button class="subnav-tab" data-tab="wales">Wales</button>
+    <button class="subnav-tab" data-tab="ni">N. Ireland</button>
+    <button class="subnav-tab" data-tab="london">London</button>
+  </div>
+
+  <!-- ════ CONTENT ROW ════ -->
+  <div class="content-row">
+    <div class="main-col">
+
+      <!-- TOP STORY -->
+      <div class="fade-up">
+        <div class="section-header">
+          <div class="section-title">Top Story</div>
+          <span class="live-badge"><span class="live-dot"></span>Live Updates</span>
+        </div>
+        <div class="hero-story" onclick="openModal('confidence')">
+          <div class="hero-story-img">
+            <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&h=500&fit=crop" alt="Downing Street">
+          </div>
+          <div class="hero-story-body">
+            <span class="story-tag">UK Politics</span>
+            <div class="hero-story-title">Prime Minister Faces Confidence Vote After Devastating Budget Fallout</div>
+            <div class="hero-story-desc">Opposition parties unite as economic data reveals the worst quarterly performance in five years — seven cabinet ministers have remained silent.</div>
+            <div class="hero-story-meta">
+              <span>By Rebecca Walsh</span><span>3 hours ago</span>
+              <span class="reading-chip">4 min read</span>
+            </div>
+            <span class="read-more">Read full story →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE UPDATES -->
+      <div class="fade-up">
+        <div class="live-updates-box">
+          <div class="live-updates-header">
+            <span class="live-badge"><span class="live-dot"></span>Live</span>
+            <span class="live-updates-title">Confidence Vote — Live Updates</span>
+          </div>
+          <div class="live-update-item" onclick="openModal('live1')">
+            <div class="live-update-time">15:10</div>
+            <div>
+              <div class="live-update-title">Whips confirm government has the votes to survive</div>
+              <div class="live-update-desc">Chief whip says 312 MPs have confirmed support — a majority of 14 above what is needed.</div>
+            </div>
+          </div>
+          <div class="live-update-item" onclick="openModal('live2')">
+            <div class="live-update-time">13:45</div>
+            <div>
+              <div class="live-update-title">Chancellor defends budget in emergency Commons statement</div>
+              <div class="live-update-desc">"The fundamentals of the economy remain sound." Opposition benches respond with jeers.</div>
+            </div>
+          </div>
+          <div class="live-update-item" onclick="openModal('live3')">
+            <div class="live-update-time">11:20</div>
+            <div>
+              <div class="live-update-title">Two junior ministers resign citing "loss of confidence"</div>
+              <div class="live-update-desc">The resignations, announced via social media, deepened the sense of crisis in Westminster.</div>
+            </div>
+          </div>
+          <div class="live-update-item" onclick="openModal('live4')">
+            <div class="live-update-time">09:05</div>
+            <div>
+              <div class="live-update-title">GDP figures released: -0.6% — worst since 2022</div>
+              <div class="live-update-desc">ONS data triggers immediate calls for emergency debate. Markets fell on the announcement.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UK REGIONS -->
+      <div class="fade-up">
+        <div class="section-header">
+          <div class="section-title">News by Region</div>
+        </div>
+        <div class="regions-band">
+          <div class="region-card" onclick="setRegion(this,'england')">
+            <div class="region-card-icon">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+            <div class="region-card-name">England</div>
+            <div class="region-card-count">92 stories</div>
+          </div>
+          <div class="region-card" onclick="setRegion(this,'scotland')">
+            <div class="region-card-icon">🏴󠁧󠁢󠁳󠁣󠁴󠁿</div>
+            <div class="region-card-name">Scotland</div>
+            <div class="region-card-count">34 stories</div>
+          </div>
+          <div class="region-card" onclick="setRegion(this,'wales')">
+            <div class="region-card-icon">🏴󠁧󠁢󠁷󠁬󠁳󠁿</div>
+            <div class="region-card-name">Wales</div>
+            <div class="region-card-count">22 stories</div>
+          </div>
+          <div class="region-card" onclick="setRegion(this,'ni')">
+            <div class="region-card-icon">🍀</div>
+            <div class="region-card-name">N. Ireland</div>
+            <div class="region-card-count">18 stories</div>
+          </div>
+          <div class="region-card" onclick="setRegion(this,'london')">
+            <div class="region-card-icon">🏙️</div>
+            <div class="region-card-name">London</div>
+            <div class="region-card-count">44 stories</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LATEST UK NEWS -->
+      <div class="fade-up">
+        <div class="section-header">
+          <div class="section-title">Latest UK News</div>
+          <span class="section-more" style="cursor:pointer" onclick="loadMore()">Load more →</span>
+        </div>
+        <div class="article-grid-3" id="articleGrid">
+          <div class="article-card" onclick="openModal('nhs')">
+            <div class="article-card-img">
+              <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=500&h=300&fit=crop" alt="">
+            </div>
+            <div class="article-card-body">
+              <div class="article-card-category">Health</div>
+              <div class="article-card-title">NHS Waiting Lists Hit Record 8 Million Despite Extra Funding</div>
+              <div class="article-card-desc">Elective care backlog tops 8 million for first time in NHS history despite £3.5bn injection.</div>
+              <div class="article-card-meta"><span>4 hours ago</span><span class="reading-chip">5 min</span></div>
+            </div>
+          </div>
+          <div class="article-card" onclick="openModal('economy')">
+            <div class="article-card-img">
+              <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=500&h=300&fit=crop" alt="">
+            </div>
+            <div class="article-card-body">
+              <div class="article-card-category">Economy</div>
+              <div class="article-card-title">UK Economy Contracts 0.6% in Sharpest Fall Since Post-Pandemic Slump</div>
+              <div class="article-card-desc">ONS data shows retail sales, manufacturing and construction all fell in Q2.</div>
+              <div class="article-card-meta"><span>5 hours ago</span><span class="reading-chip">3 min</span></div>
+            </div>
+          </div>
+          <div class="article-card" onclick="openModal('scotland')">
+            <div class="article-card-img">
+              <img src="https://images.unsplash.com/photo-1535025183041-0991a977e25b?w=500&h=300&fit=crop" alt="">
+            </div>
+            <div class="article-card-body">
+              <div class="article-card-category">Scotland</div>
+              <div class="article-card-title">Scottish Independence Backed by 54% in New Poll — Four-Year High</div>
+              <div class="article-card-desc">Survey comes ahead of SNP conference where leadership will address the findings.</div>
+              <div class="article-card-meta"><span>6 hours ago</span><span class="reading-chip">4 min</span></div>
+            </div>
+          </div>
+          <div class="article-card" onclick="openModal('flooding')">
+            <div class="article-card-img">
+              <div class="video-badge">▶ Video</div>
+              <img src="https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=500&h=300&fit=crop" alt="">
+            </div>
+            <div class="article-card-body">
+              <div class="article-card-category">UK News</div>
+              <div class="article-card-title">Historic Flooding Hits York for Third Time in a Decade</div>
+              <div class="article-card-desc">Hundreds evacuated as River Ouse bursts its banks amid record June rainfall.</div>
+              <div class="article-card-meta"><span>7 hours ago</span><span class="reading-chip">3 min</span></div>
+            </div>
+          </div>
+          <div class="article-card" onclick="openModal('london')">
+            <div class="article-card-img">
+              <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=500&h=300&fit=crop" alt="">
+            </div>
+            <div class="article-card-body">
+              <div class="article-card-category">London</div>
+              <div class="article-card-title">London Congestion Zone Extended to All Outer Boroughs From September</div>
+              <div class="article-card-desc">Mayor announces phased rollout as revenue earmarked for bus and Tube improvements.</div>
+              <div class="article-card-meta"><span>8 hours ago</span><span class="reading-chip">3 min</span></div>
+            </div>
+          </div>
+          <div class="article-card" onclick="openModal('boe')">
+            <div class="article-card-img">
+              <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=500&h=300&fit=crop" alt="">
+            </div>
+            <div class="article-card-body">
+              <div class="article-card-category">Economy</div>
+              <div class="article-card-title">Bank of England Holds Rates at 4.5% as Inflation Falls to 2.1%</div>
+              <div class="article-card-desc">MPC vote was 7-2 to hold; two members voted for an immediate cut.</div>
+              <div class="article-card-meta"><span>Yesterday</span><span class="reading-chip">4 min</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURED FULL WIDTH -->
+      <div class="fade-up">
+        <div class="featured-full" onclick="openModal('housing')">
+          <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1200&h=400&fit=crop" alt="Housing">
+          <div class="featured-full-overlay">
+            <span class="story-tag blue" style="margin-bottom:8px">Investigation</span>
+            <div class="featured-full-title">Britain's Housing Crisis: How a Generation Was Locked Out of Owning a Home</div>
+            <div class="featured-full-desc">A year-long investigation into planning failures, land banking and the political choices that made homeownership unattainable for millions.</div>
+            <div class="featured-full-meta"><span>By Jack Harris</span><span>Investigation</span><span class="reading-chip">14 min read</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OPINION & ANALYSIS -->
+      <div class="fade-up">
+        <div class="section-header">
+          <div class="section-title">Opinion &amp; Analysis</div>
+          <a href="#" class="section-more">All opinion →</a>
+        </div>
+        <div class="opinion-strip">
+          <div class="opinion-card" onclick="openModal('op1')">
+            <div class="opinion-label">Analysis</div>
+            <div class="opinion-title">Can the Government Survive the Confidence Vote — and Does It Even Matter?</div>
+            <div class="opinion-author">
+              <div class="opinion-avatar" style="background:#BB1919">RW</div>
+              <div><div class="opinion-name">Rebecca Walsh</div><div class="opinion-role">Political Editor</div></div>
+            </div>
+          </div>
+          <div class="opinion-card" onclick="openModal('op2')">
+            <div class="opinion-label">Opinion</div>
+            <div class="opinion-title">The NHS Is Not in Crisis. It Is in Managed Decline. There Is a Difference.</div>
+            <div class="opinion-author">
+              <div class="opinion-avatar" style="background:#003078">HP</div>
+              <div><div class="opinion-name">Dr. Helen Park</div><div class="opinion-role">Health Correspondent</div></div>
+            </div>
+          </div>
+          <div class="opinion-card" onclick="openModal('op3')">
+            <div class="opinion-label">In Depth</div>
+            <div class="opinion-title">Scotland at the Crossroads: What 54% for Independence Actually Means</div>
+            <div class="opinion-author">
+              <div class="opinion-avatar" style="background:#1a5c2a">FM</div>
+              <div><div class="opinion-name">Fiona MacDonald</div><div class="opinion-role">Scotland Editor</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- POLLING TRACKER -->
+      <div class="fade-up">
+        <div class="poll-box">
+          <div class="poll-title">Voting Intention Tracker</div>
+          <div class="poll-subtitle">Latest polling average · Updated daily · Source: DailyPulse polling aggregate</div>
+          <div class="poll-row">
+            <div class="poll-label"><span>Labour</span><span>38%</span></div>
+            <div class="poll-bar-bg"><div class="poll-bar-fill" style="width:38%;background:#cc0000"></div></div>
+          </div>
+          <div class="poll-row">
+            <div class="poll-label"><span>Conservative</span><span>26%</span></div>
+            <div class="poll-bar-bg"><div class="poll-bar-fill" style="width:26%;background:#003078"></div></div>
+          </div>
+          <div class="poll-row">
+            <div class="poll-label"><span>Liberal Democrats</span><span>16%</span></div>
+            <div class="poll-bar-bg"><div class="poll-bar-fill" style="width:16%;background:#FAA61A"></div></div>
+          </div>
+          <div class="poll-row">
+            <div class="poll-label"><span>Reform UK</span><span>12%</span></div>
+            <div class="poll-bar-bg"><div class="poll-bar-fill" style="width:12%;background:#12B6CF"></div></div>
+          </div>
+          <div class="poll-row">
+            <div class="poll-label"><span>SNP</span><span>4%</span></div>
+            <div class="poll-bar-bg"><div class="poll-bar-fill" style="width:4%;background:#FDF38E;filter:brightness(.8)"></div></div>
+          </div>
+          <div class="poll-source">Polling average based on 6 surveys conducted in the last 14 days. DailyPulse does not commission polls.</div>
+        </div>
+      </div>
+
+      <!-- MORE STORIES LIST -->
+      <div class="fade-up">
+        <div class="section-header"><div class="section-title">More UK Stories</div></div>
+        <div class="list-cards-col">
+          <div class="list-card" onclick="openModal('wales')">
+            <div class="list-card-img"><img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=300&h=200&fit=crop" alt=""></div>
+            <div class="list-card-body">
+              <div class="list-card-tag">Wales</div>
+              <div class="list-card-title">Wales Launches Universal Free School Meals for All Primary Pupils</div>
+              <div class="list-card-meta">9 hours ago · 3 min read</div>
+            </div>
+          </div>
+          <div class="list-card" onclick="openModal('energy')">
+            <div class="list-card-img"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=300&h=200&fit=crop" alt=""></div>
+            <div class="list-card-body">
+              <div class="list-card-tag">Energy</div>
+              <div class="list-card-title">UK Offshore Wind Output Hits Record High on Blustery June Day</div>
+              <div class="list-card-meta">10 hours ago · 2 min read</div>
+            </div>
+          </div>
+          <div class="list-card" onclick="openModal('ni')">
+            <div class="list-card-img"><img src="https://tinyurl.com/5fmfvhwy" alt=""></div>
+            <div class="list-card-body">
+              <div class="list-card-tag">Northern Ireland</div>
+              <div class="list-card-title">Stormont Assembly Passes Landmark Integrated Education Bill</div>
+              <div class="list-card-meta">Yesterday · 4 min read</div>
+            </div>
+          </div>
+          <div class="list-card" onclick="openModal('transport')">
+            <div class="list-card-img"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=300&h=200&fit=crop" alt=""></div>
+            <div class="list-card-body">
+              <div class="list-card-tag">Transport</div>
+              <div class="list-card-title">HS2 Phase 2 Funding Confirmed After Months of Uncertainty</div>
+              <div class="list-card-meta">Yesterday · 5 min read</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UK IN NUMBERS -->
+      <div class="fade-up">
+        <div class="data-box">
+          <div class="data-box-title">📊 UK in Numbers</div>
+          <div class="data-grid">
+            <div><div class="data-item-num">-0.6%</div><div class="data-item-label">GDP growth in Q2 2026 — worst in four years</div></div>
+            <div><div class="data-item-num">8M</div><div class="data-item-label">NHS patients on elective waiting lists — record high</div></div>
+            <div><div class="data-item-num">54%</div><div class="data-item-label">Scots who support independence in latest poll</div></div>
+            <div><div class="data-item-num">2.1%</div><div class="data-item-label">UK inflation — lowest since October 2020</div></div>
+            <div><div class="data-item-num">4.5%</div><div class="data-item-label">Bank of England base rate, held for third month</div></div>
+            <div><div class="data-item-num">26</div><div class="data-item-label">Government majority in the House of Commons</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /main-col -->
+
+    <!-- ══ SIDEBAR ══ -->
+    <aside class="side-col">
+
+      <div class="sidebar-widget fade-up">
+        <div class="weather-widget">
+          <div class="weather-icon">🌧️</div>
+          <div class="weather-city">London, UK</div>
+          <div class="weather-temp">16°</div>
+          <div class="weather-desc">Light rain · Feels like 14°</div>
+          <div class="weather-row">
+            <span>Humidity 82%</span><span>Wind 22 km/h</span><span>SW</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-widget fade-up">
+        <div class="widget-title">Most Read</div>
+        <a class="most-read-item" onclick="openModal('confidence')">
+          <div class="most-read-rank">1</div>
+          <div class="most-read-title">PM Faces Confidence Vote After Devastating Budget Fallout</div>
+        </a>
+        <a class="most-read-item" onclick="openModal('nhs')">
+          <div class="most-read-rank">2</div>
+          <div class="most-read-title">NHS Waiting Lists Hit Record 8 Million Patients</div>
+        </a>
+        <a class="most-read-item" onclick="openModal('scotland')">
+          <div class="most-read-rank">3</div>
+          <div class="most-read-title">Scottish Independence Backed by 54% in New Poll</div>
+        </a>
+        <a class="most-read-item" onclick="openModal('housing')">
+          <div class="most-read-rank">4</div>
+          <div class="most-read-title">Britain's Housing Crisis: How a Generation Was Locked Out</div>
+        </a>
+        <a class="most-read-item" onclick="openModal('flooding')">
+          <div class="most-read-rank">5</div>
+          <div class="most-read-title">Historic Flooding Hits York for Third Time in a Decade</div>
+        </a>
+      </div>
+
+      <div class="sidebar-widget fade-up">
+        <div class="widget-title">Our Correspondents</div>
+        <div class="correspondent-card">
+          <div class="corr-initials" style="background:#BB1919">RW</div>
+          <div>
+            <div class="corr-name">Rebecca Walsh</div>
+            <div class="corr-role">Political Editor</div>
+            <div class="corr-bio">Covering Westminster and Whitehall for 14 years.</div>
+          </div>
+        </div>
+        <div class="correspondent-card">
+          <div class="corr-initials" style="background:#003078">FM</div>
+          <div>
+            <div class="corr-name">Fiona MacDonald</div>
+            <div class="corr-role">Scotland Editor</div>
+            <div class="corr-bio">Based in Edinburgh, covering Scottish politics and society.</div>
+          </div>
+        </div>
+        <div class="correspondent-card">
+          <div class="corr-initials" style="background:#1a5c2a">JH</div>
+          <div>
+            <div class="corr-name">Jack Harris</div>
+            <div class="corr-role">London Correspondent</div>
+            <div class="corr-bio">Reporting on housing, transport and capital politics.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-widget fade-up">
+        <div class="widget-title">This Week in Westminster</div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">Fri 6 Jun</div>
+            <div class="timeline-title" onclick="openModal('confidence')">Confidence vote tabled by opposition</div>
+            <div class="timeline-desc">Three parties join forces to challenge PM.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Thu 5 Jun</div>
+            <div class="timeline-title" onclick="openModal('economy')">GDP data: -0.6% for Q2</div>
+            <div class="timeline-desc">Worst economic performance since the pandemic era.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Wed 4 Jun</div>
+            <div class="timeline-title" onclick="openModal('boe')">Bank of England holds rates</div>
+            <div class="timeline-desc">MPC votes 7-2 to keep base rate at 4.5%.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Tue 3 Jun</div>
+            <div class="timeline-title" onclick="openModal('scotland')">New independence poll published</div>
+            <div class="timeline-desc">54% support — highest in four years.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Mon 2 Jun</div>
+            <div class="timeline-title" onclick="openModal('nhs')">NHS waiting list figure released</div>
+            <div class="timeline-desc">Record 8 million elective patients waiting.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-widget fade-up">
+        <div class="newsletter-widget">
+          <h3>UK Daily Briefing</h3>
+          <p>All the UK news that matters, every morning at 7am.</p>
+          <input class="newsletter-input" type="email" placeholder="your@email.com" id="emailInput">
+          <button class="btn-red" id="subscribeBtn">Subscribe Free</button>
+        </div>
+      </div>
+
+      <div class="sidebar-widget fade-up">
+        <div class="ad-placeholder">Advertisement</div>
+      </div>
+
+    </aside>
+  </div><!-- /content-row -->
+</main>
+
+<!-- ══════════════ MODAL ══════════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-cat"   id="mCat"></div>
+    <h2 class="modal-title" id="mTitle"></h2>
+    <div class="modal-meta"  id="mMeta"></div>
+    <img class="modal-hero"  id="mImg" src="" alt="">
+    <div class="modal-body"  id="mBody"></div>
+    <div class="modal-share">
+      <button class="share-btn share-x"  onclick="share('x')">𝕏 Twitter</button>
+      <button class="share-btn share-fb" onclick="share('fb')">f Facebook</button>
+      <button class="share-btn share-li" onclick="share('li')">in LinkedIn</button>
+      <button class="share-btn share-cp" id="cpBtn" onclick="share('cp')">🔗 Copy Link</button>
+    </div>
+  </div>
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-main">
+    <div>
+      <div class="footer-logo">DailyPulse</div>
+      <div class="footer-tagline">Independent journalism that informs, challenges, and connects the world since 1995.</div>
+      <div class="footer-socials">
+        <div class="social-btn">𝕏</div><div class="social-btn">f</div>
+        <div class="social-btn">in</div><div class="social-btn">▶</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>UK Sections</h4>
+      <a href="#">England</a><a href="#">Scotland</a><a href="#">Wales</a>
+      <a href="#">Northern Ireland</a><a href="#">London</a>
+    </div>
+    <div class="footer-col">
+      <h4>Topics</h4>
+      <a href="#">Politics</a><a href="#">Economy</a>
+      <a href="#">Health</a><a href="#">Housing</a><a href="#">Transport</a>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <a href="#">About Us</a><a href="#">Editorial Standards</a>
+      <a href="#">Privacy Policy</a><a href="#">Advertise</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 DailyPulse Ltd. All rights reserved.</span>
+    <span>Terms · Privacy · Cookies · Accessibility</span>
+  </div>
+</footer>
+
+<!-- ══════════════ JS ══════════════ -->
+<script>
+/* datetime */
+function updateTime(){const el=document.getElementById('datetime');if(el)el.textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})}
+updateTime();setInterval(updateTime,60000);
+
+/* hamburger */
+function closeMob(){document.getElementById('mobileMenu').classList.remove('open');document.getElementById('mobOverlay').classList.remove('open');document.getElementById('hamburger').classList.remove('open')}
+document.getElementById('hamburger').addEventListener('click',function(){this.classList.toggle('open');document.getElementById('mobileMenu').classList.toggle('open');document.getElementById('mobOverlay').classList.toggle('open')});
+
+/* back to top */
+window.addEventListener('scroll',()=>{document.getElementById('backToTop').classList.toggle('visible',scrollY>400)},{passive:true});
+
+/* subnav tabs */
+document.querySelectorAll('.subnav-tab').forEach(btn=>{
+  btn.addEventListener('click',()=>{document.querySelectorAll('.subnav-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active')});
+});
+
+/* region cards */
+function setRegion(el,r){document.querySelectorAll('.region-card').forEach(c=>c.classList.remove('active'));el.classList.add('active')}
+
+/* search */
+function handleSearch(e){if(e.key==='Enter'&&e.target.value.trim()){alert('Searching: "'+e.target.value.trim()+'"');e.target.value=''}}
+
+/* newsletter */
+document.getElementById('subscribeBtn').addEventListener('click',()=>{
+  const i=document.getElementById('emailInput');
+  if(i.value.includes('@')&&i.value.includes('.')){i.value='✓ Subscribed!';i.style.color='#4caf50';i.disabled=true;document.getElementById('subscribeBtn').textContent='Subscribed ✓';document.getElementById('subscribeBtn').style.background='#2a7a2a'}
+  else{i.style.borderColor='#BB1919';i.placeholder='Please enter a valid email';i.value=''}
+});
+
+/* poll bars animate on scroll */
+const pollObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.poll-bar-fill').forEach(b=>{const w=b.style.width;b.style.width='0';setTimeout(()=>b.style.width=w,100)});pollObs.disconnect()}})},{threshold:.3});
+const pollBox=document.querySelector('.poll-box');if(pollBox)pollObs.observe(pollBox);
+
+/* load more */
+const extra=[
+  {id:'crime',cat:'UK News',title:'Violent Crime Falls for Third Year Running, Home Office Data Shows',desc:'New statistics reveal a 12% drop in knife crime in England and Wales.',img:'https://images.unsplash.com/photo-1590059390047-3b1c1d354e43?w=500&h=300&fit=crop',time:'2 days ago',read:'3 min'},
+  {id:'education',cat:'Education',title:'Teacher Shortage Crisis: 40% of Schools Now Running Without Full Staff',desc:'Union survey reveals widespread vacancies hitting mathematics, sciences and languages hardest.',img:'https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=500&h=300&fit=crop',time:'2 days ago',read:'5 min'},
+  {id:'railways',cat:'Transport',title:'Britain\'s Railways Report Best On-Time Performance in 15 Years',desc:'New timetabling and rolling stock investment credited with record 87% punctuality rate.',img:'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=500&h=300&fit=crop',time:'3 days ago',read:'3 min'},
+];
+let moreLoaded=false;
+function loadMore(){
+  if(moreLoaded)return;
+  const g=document.getElementById('articleGrid');
+  extra.forEach(a=>{
+    const c=document.createElement('div');c.className='article-card';c.onclick=()=>openModal(a.id);
+    c.innerHTML=`<div class="article-card-img"><img src="${a.img}" loading="lazy" alt=""></div><div class="article-card-body"><div class="article-card-category">${a.cat}</div><div class="article-card-title">${a.title}</div><div class="article-card-desc">${a.desc}</div><div class="article-card-meta"><span>${a.time}</span><span class="reading-chip">${a.read}</span></div></div>`;
+    g.appendChild(c);
+  });
+  moreLoaded=true;
+}
+
+/* ══ MODAL DATA ══ */
+const MODALS={
+  confidence:{cat:'UK Politics',title:'Prime Minister Faces Confidence Vote After Devastating Budget Fallout',meta:['By Rebecca Walsh','3 hours ago','4 min read'],img:'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900&h=400&fit=crop',body:`<p>The Prime Minister is facing the most serious political crisis of this parliamentary term after opposition parties united to table a formal motion of no confidence, following a week in which economic data painted a starkly negative picture of the government's stewardship.</p><h3>The parliamentary arithmetic</h3><p>Government whips worked through the night to secure support. The PM holds a working majority of 26 seats — enough to survive if discipline holds, but uncomfortably thin given the mood among backbenchers.</p><blockquote>"The numbers are there to survive the vote. What I'm less certain about is whether surviving the vote is the same as moving forward." — Senior MP, speaking anonymously</blockquote><p>Seven cabinet ministers declined to make public statements of support in the 48 hours following the motion's tabling. Political analysts described the silence as "deafening."</p><h3>The economic backdrop</h3><p>The confidence vote was triggered primarily by the budget's reception: business leaders criticised National Insurance changes, public sector unions rejected the pay settlement, and independent forecasters revised growth projections downward twice in three months.</p>`},
+  live1:{cat:'Live Update',title:'Whips Confirm Government Has the Votes to Survive',meta:['Live update','15:10'],img:'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900&h=400&fit=crop',body:`<p>The government's chief whip has confirmed to parliamentary colleagues that 312 MPs have committed to supporting the government — a majority of 14 above what is needed to survive the no-confidence motion.</p><p>The announcement came after an intensive three-day whipping operation involving personal calls from the Prime Minister to every MP whose vote was considered uncertain. Political observers noted that surviving the vote would not end the broader crisis, with a large cohort of backbenchers believed to be hostile to the current leadership regardless of the formal outcome.</p>`},
+  live2:{cat:'Parliament',title:'Chancellor Defends Budget in Emergency Commons Statement',meta:['Live update','13:45'],img:'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&h=400&fit=crop',body:`<p>The Chancellor made an emergency statement to the House of Commons defending the government's economic record, arguing that the latest GDP contraction was a "one-quarter event" driven by external factors including supply chain disruptions and weaker global demand.</p><blockquote>"The fundamentals of the economy remain sound. Employment is near historic highs. Inflation is falling. We will not be deflected by short-term data fluctuations."</blockquote><p>The opposition's shadow Chancellor responded by pointing to three consecutive quarters of declining business investment and called the budget "the most self-defeating fiscal event in a generation."</p>`},
+  live3:{cat:'Breaking',title:'Two Junior Ministers Resign Citing Loss of Confidence',meta:['Live update','11:20'],img:'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900&h=400&fit=crop',body:`<p>Two junior ministers resigned from the government Thursday morning via statements posted on social media, citing "a loss of confidence in the current direction of leadership."</p><p>The resignations — from a Parliamentary Private Secretary at the Home Office and an Assistant Government Whip — were not individually significant but deepened the sense of crisis in Westminster. Political commentators noted that public resignations of this kind were often a signal of broader private dissatisfaction within the parliamentary party.</p>`},
+  live4:{cat:'Economy',title:'GDP Figures: -0.6% — Worst Since 2022',meta:['Live update','09:05'],img:'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&h=400&fit=crop',body:`<p>The Office for National Statistics published GDP data showing the UK economy contracted by 0.6% in Q2 2026 — the sharpest single-quarter contraction since the post-pandemic adjustment period in 2022 and significantly worse than the 0.1% contraction forecast by analysts.</p><p>Retail sales fell 1.8%, manufacturing output dropped 2.1%, and construction activity contracted for the fifth consecutive quarter. Services sector growth was insufficient to offset the declines in the goods economy.</p><p>Sterling fell 0.8% against the dollar on the news before partially recovering. Gilt yields rose as investors priced in a higher probability of emergency fiscal measures.</p>`},
+  nhs:{cat:'Health',title:'NHS Waiting Lists Hit Record 8 Million Despite Extra Funding',meta:['By Dr. Helen Park','4 hours ago','5 min read'],img:'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=900&h=400&fit=crop',body:`<p>The NHS elective care backlog has topped 8 million patients for the first time in the health service's history, despite a £3.5 billion injection of additional funding announced last autumn — figures that have intensified calls for structural reform of the healthcare system.</p><h3>What the numbers mean</h3><p>The 8 million figure represents people who have been referred by their GP and are awaiting a first specialist appointment or treatment. The median wait is now 14 weeks; for some specialisms including ophthalmology and orthopaedics, median waits exceed 9 months.</p><blockquote>"We have funded activity. We have not funded reform. More money going into a broken system does not fix the system — it just pays more for the same dysfunction." — NHS Confederation chief executive</blockquote><p>Health economists argue the backlog is a symptom of a system that has been underinvested relative to comparable countries for over a decade, with the UK spending approximately 10.2% of GDP on healthcare versus a European average of 11.8%.</p>`},
+  economy:{cat:'Economy',title:'UK Economy Contracts 0.6% in Sharpest Fall Since Post-Pandemic Slump',meta:['By Tom Bradley','5 hours ago','3 min read'],img:'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&h=400&fit=crop',body:`<p>The UK economy shrank by 0.6% in the second quarter of 2026, according to ONS data released Thursday — the sharpest contraction since 2022 and significantly worse than analyst forecasts of a 0.1% decline.</p><p>All three main sectors contributed to the fall. Retail sales dropped 1.8% as consumer confidence reached a three-year low. Manufacturing output fell 2.1% amid weaker export demand and higher input costs. Construction contracted for the fifth consecutive quarter.</p><p>The data adds urgency to the government's political difficulties, with the confidence vote coming just hours after the figures were published. The Treasury insisted the contraction was "temporary" and pointed to "robust" employment data as evidence of underlying resilience.</p>`},
+  scotland:{cat:'Scotland',title:'Scottish Independence Backed by 54% in New Poll — Four-Year High',meta:['By Fiona MacDonald','6 hours ago','4 min read'],img:'https://images.unsplash.com/photo-1535025183041-0991a977e25b?w=900&h=400&fit=crop',body:`<p>A new poll has found 54% of Scottish adults support independence from the United Kingdom — the highest figure recorded since the 2014 referendum and the third consecutive survey to put the Yes vote above 50%.</p><h3>What's driving the shift</h3><p>The polling company behind the survey attributed the increase to a combination of factors: dissatisfaction with the UK government's economic management, a perception that Scotland was being disproportionately affected by spending cuts, and a growing sense that constitutional change was inevitable regardless of timing.</p><blockquote>"What we're seeing isn't a sudden surge — it's a gradual consolidation. Yes voters are firming up their position and soft No voters are moving." — Polling company director</blockquote><p>The SNP's new leader, speaking ahead of the party's annual conference, said the result demonstrated "an irreversible shift in Scottish public opinion" and called for a new Section 30 order to enable a legally binding referendum.</p>`},
+  flooding:{cat:'UK News',title:'Historic Flooding Hits York for Third Time in a Decade',meta:['By Sophie Turner','7 hours ago','3 min read'],img:'https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=900&h=400&fit=crop',body:`<p>Hundreds of residents in York have been evacuated from their homes after the River Ouse burst its banks following record June rainfall — the third major flooding event to hit the city in ten years and the worst in terms of water levels since 2015.</p><p>The Environment Agency issued severe flood warnings for 23 properties in the Skeldergate and Clementhorpe areas, with emergency services working through the night to assist residents. The Army was called in to assist with sandbag deployment along key flood barriers.</p><p>Climate scientists have linked the increasing frequency of extreme flooding events in northern England to a warming atmosphere that holds more moisture and produces heavier rainfall during storm events. The city council has been lobbying for improved flood defences for three years; funding has been repeatedly delayed.</p>`},
+  london:{cat:'London',title:'London Congestion Zone Extended to All Outer Boroughs From September',meta:['By Jack Harris','8 hours ago','3 min read'],img:'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=900&h=400&fit=crop',body:`<p>London's Mayor has announced that the Congestion Charge zone will be extended to cover all 32 outer London boroughs from September 1st, in the most significant expansion of the scheme since its introduction in 2003.</p><p>The phased extension — which will see new outer ring cameras activated over a six-month period — is expected to reduce traffic volumes by 15% across the capital and raise an estimated £800 million annually in additional revenue, earmarked for bus service improvements and Tube line upgrades.</p><p>Business groups in outer boroughs expressed concern about the impact on retail and hospitality. The Mayor's office pointed to studies from the inner zone's operation showing that congestion charging had increased high street footfall by making walking and cycling more attractive.</p>`},
+  boe:{cat:'Economy',title:'Bank of England Holds Rates at 4.5% as Inflation Falls to 2.1%',meta:['By Linda Chen','Yesterday','4 min read'],img:'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&h=400&fit=crop',body:`<p>The Bank of England's Monetary Policy Committee voted 7-2 to hold the base rate at 4.5% at its June meeting, resisting calls for an immediate cut despite inflation falling to 2.1% — just above the 2% target.</p><p>The two dissenting members voted for an immediate 25 basis point reduction, arguing that inflation was on a "sustained path" to target and that the risk of holding too long was beginning to outweigh the risk of cutting too soon.</p><p>The majority maintained that further evidence of sustained disinflation was required before adjusting policy, particularly given uncertainty around services inflation, which remains elevated at 4.3%. Markets now price a first cut in August as the most likely outcome.</p>`},
+  housing:{cat:'Investigation',title:'Britain\'s Housing Crisis: How a Generation Was Locked Out of Owning a Home',meta:['By Jack Harris','Investigation','14 min read'],img:'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=900&h=400&fit=crop',body:`<p>Britain has a housing crisis. This is not a new observation. What is perhaps less understood is the degree to which this crisis was not an accident — it was a policy outcome, produced by specific decisions made by successive governments over four decades, and sustained by a political economy that rewards landowners and penalises renters and first-time buyers.</p><h3>The planning system</h3><p>At the heart of the crisis is a planning system that has systematically restricted the supply of new homes in the places people most want to live. England built approximately 150,000 homes per year in the 2010s, against a government target of 300,000 and an estimated demand of 340,000. The shortfall is not primarily explained by a lack of land — it is explained by a planning system that gives existing homeowners effective veto power over new development in their neighbourhoods.</p><blockquote>"Every planning inquiry is dominated by people who already own homes in the area. They have a direct financial interest in restricting supply. Our planning system has no mechanism to represent the interests of the people who would benefit from new homes being built." — Housing economist</blockquote><h3>Land banking</h3><p>Britain's largest housebuilders hold land banks with planning permission for over 1.2 million homes that have not been built. The incentive structure of the industry rewards holding land as it appreciates rather than developing it quickly. Reforms proposed by three successive housing secretaries have failed to pass into law, blocked by backbench opposition from MPs in constituencies with strong homeowner majorities.</p>`},
+  op1:{cat:'Analysis',title:'Can the Government Survive the Confidence Vote — and Does It Even Matter?',meta:['By Rebecca Walsh','Political Editor'],img:'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900&h=400&fit=crop',body:`<p>The arithmetic says yes, the government will survive Thursday's confidence vote. The chief whip has counted the numbers. The parliamentary party will hold. The motion will fail.</p><p>And then what?</p><p>A government that survives a confidence vote by 14 votes, with seven silent cabinet ministers, in the context of a GDP contraction and a 12-point polling deficit, has not solved its problems. It has merely not immediately collapsed.</p><p>The question that Westminster is not quite asking — because it is too uncomfortable — is whether a government that is this politically weak can actually govern. Can it pass its legislative programme? Can it make difficult decisions on public spending? Can it command the authority to respond to an external crisis?</p><p>History suggests that governments in this condition tend not to recover. They survive, and they limp, and they are eventually defeated — either at an election or through the accumulation of further crises. The confidence vote is a milestone, not a resolution.</p>`},
+  op2:{cat:'Opinion',title:'The NHS Is Not in Crisis. It Is in Managed Decline. There Is a Difference.',meta:['By Dr. Helen Park','Health Correspondent'],img:'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=900&h=400&fit=crop',body:`<p>I want to push back against a word. That word is "crisis."</p><p>When we describe the NHS as being in crisis, we imply that something has gone suddenly wrong — that there has been an acute event, a shock, an emergency that normal conditions will eventually resolve. This framing is comforting. It suggests the problem is temporary.</p><p>The NHS is not in crisis. It is in managed decline. The distinction matters enormously, because managed decline does not resolve itself when the crisis passes. It continues, incrementally, until the thing being declined reaches a different equilibrium — a smaller, worse, less equal healthcare system.</p><p>The 8 million waiting list is not a crisis figure. It is the inevitable arithmetic of a system that has been consistently underfunded relative to its peer countries for fifteen years, into which we have simultaneously loaded the demographic weight of an ageing population and the epidemiological weight of a obesity and chronic disease surge.</p>`},
+  op3:{cat:'In Depth',title:'Scotland at the Crossroads: What 54% for Independence Actually Means',meta:['By Fiona MacDonald','Scotland Editor'],img:'https://images.unsplash.com/photo-1535025183041-0991a977e25b?w=900&h=400&fit=crop',body:`<p>In the six months I have spent reporting from Scotland ahead of the SNP conference, I have spoken to hundreds of people about independence. What strikes me most is not the politics — it is the tone.</p><p>The Yes voters I meet are not angry. They are patient. They are certain. They speak about independence not as a question of whether but of when. This psychological shift — from aspiration to expectation — is perhaps the most significant change in Scottish public opinion since 2014.</p><p>The 54% figure in the latest poll matters, but not primarily as a number. It matters because it represents the third consecutive poll above 50%, which shifts the narrative from "Scotland might want independence" to "Scotland probably wants independence."</p><p>The constitutional and legal obstacles remain formidable. Westminster has not changed its position on a Section 30 order. The courts have ruled that the Scottish Parliament cannot hold a legally binding referendum without Westminster consent. But political landscapes shift. What seems impossible at 48% looks different at 54% and different again at 58%.</p>`},
+  wales:{cat:'Wales',title:'Wales Launches Universal Free School Meals for All Primary Pupils',meta:['9 hours ago','3 min read'],img:'https://images.unsplash.com/photo-1564507592333-c60657eea523?w=900&h=400&fit=crop',body:`<p>Wales has become the first nation in the United Kingdom to offer universal free school meals to all primary school pupils, with the policy rolling out to every state primary school from the start of the September term.</p><p>The Welsh Government estimates the policy will benefit 275,000 children and cost approximately £90 million annually. Ministers described it as "the most significant investment in child wellbeing that Wales has made in a generation."</p><p>Research from the pilot programme, which ran in selected schools for two years, showed improved concentration and academic performance among pupils who received the meals, with the most pronounced effects among children from lower-income households.</p>`},
+  energy:{cat:'Energy',title:'UK Offshore Wind Output Hits Record High on Blustery June Day',meta:['10 hours ago','2 min read'],img:'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=900&h=400&fit=crop',body:`<p>UK offshore wind farms generated a record 18.2 gigawatts of power on Thursday, meeting 42% of national electricity demand — the highest single-day percentage ever recorded and a milestone that energy analysts say would have seemed implausible a decade ago.</p><p>The record was driven by strong westerly winds across the North Sea, activating the UK's 15 gigawatts of installed offshore capacity at near-maximum output. The combination of wind, solar and nuclear meant gas generation was pushed below 5% of the mix for the first time on a non-bank-holiday weekday.</p>`},
+  ni:{cat:'Northern Ireland',title:'Stormont Assembly Passes Landmark Integrated Education Bill',meta:['Yesterday','4 min read'],img:'https://images.unsplash.com/photo-1590059390047-3b1c1d354e43?w=900&h=400&fit=crop',body:`<p>The Northern Ireland Assembly has passed a landmark bill requiring all new state schools to adopt an integrated education model, in a historic cross-community vote that supporters describe as "the most significant education reform since the Good Friday Agreement."</p><p>The Integrated Education Act 2026, which passed 65 votes to 23, does not immediately change existing schools but establishes integrated education as the default model for any new school established with public funding from September 2027. It also creates a new body to support existing schools that wish to transition to integrated status.</p>`},
+  transport:{cat:'Transport',title:'HS2 Phase 2 Funding Confirmed After Months of Uncertainty',meta:['Yesterday','5 min read'],img:'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=900&h=400&fit=crop',body:`<p>The Treasury has confirmed full funding for HS2 Phase 2 — the Birmingham to Manchester section of the high-speed rail network — ending months of uncertainty that had raised fears of a further truncation of the project.</p><p>The announcement confirmed £18.4 billion in capital funding over the next 10 years, with a revised construction timeline that puts the Birmingham to Crewe section opening in 2033 and the full Manchester connection in 2038.</p><p>Rail industry bodies welcomed the certainty but expressed frustration that the funding confirmation came three years after the original target date, leading to higher costs through contractor delays and material price inflation.</p>`},
+  crime:{cat:'UK News',title:'Violent Crime Falls for Third Year Running, Home Office Data Shows',meta:['2 days ago','3 min read'],img:'https://images.unsplash.com/photo-1590059390047-3b1c1d354e43?w=900&h=400&fit=crop',body:`<p>Violent crime in England and Wales fell for the third consecutive year in 2025, according to Home Office statistics, with knife crime down 12% and homicides at their lowest level since 2014.</p><p>The data represents a significant turnaround from the surge in violent crime recorded between 2014 and 2020, and comes after sustained investment in violence reduction units, diversionary programmes and targeted policing strategies in high-risk urban areas.</p>`},
+  education:{cat:'Education',title:'Teacher Shortage Crisis: 40% of Schools Now Running Without Full Staff',meta:['2 days ago','5 min read'],img:'https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=900&h=400&fit=crop',body:`<p>A survey by the National Education Union has found that 40% of schools in England are operating with at least one unfilled teaching post, with shortages most acute in mathematics, sciences and modern foreign languages.</p><p>The union attributed the crisis to a combination of factors: real-terms pay reductions over the past decade, increasing workload driven by assessment and administrative requirements, and a competitive graduate job market that offers more attractive starting salaries in other sectors.</p><p>The government's response — a 5.5% pay award for teachers announced last month — was welcomed by unions as a step forward but described as "insufficient to repair the damage of ten years of below-inflation settlements."</p>`},
+  railways:{cat:'Transport',title:'Britain\'s Railways Report Best On-Time Performance in 15 Years',meta:['3 days ago','3 min read'],img:'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=900&h=400&fit=crop',body:`<p>Britain's rail network recorded its best punctuality performance in 15 years in May 2026, with 87.3% of trains arriving within five minutes of scheduled time — a figure attributed to new timetabling software, targeted track maintenance and the gradual introduction of new rolling stock on key intercity routes.</p><p>The improvement is particularly notable given that it follows four years of serious disruption caused by industrial action, infrastructure failures and the lingering effects of post-pandemic service reductions.</p>`},
+};
+
+function openModal(id){
+  const d=MODALS[id];if(!d)return;
+  document.getElementById('mCat').innerHTML=`<span style="display:inline-block;background:#BB1919;color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px">${d.cat}</span>`;
+  document.getElementById('mTitle').textContent=d.title;
+  document.getElementById('mMeta').innerHTML=d.meta.map(m=>`<span>${m}</span>`).join('');
+  document.getElementById('mImg').src=d.img;
+  document.getElementById('mBody').innerHTML=d.body;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(e){
+  if(e&&e.target!==document.getElementById('modalOverlay'))return;
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow=''}});
+
+function share(p){
+  const url=encodeURIComponent(location.href);
+  if(p==='cp'){navigator.clipboard.writeText(location.href).then(()=>{const b=document.getElementById('cpBtn');b.textContent='✓ Copied!';setTimeout(()=>b.textContent='🔗 Copy Link',2000)});return;}
+  const urls={x:`https://twitter.com/intent/tweet?url=${url}`,fb:`https://www.facebook.com/sharer/?u=${url}`,li:`https://www.linkedin.com/sharing/share-offsite/?url=${url}`};
+  if(urls[p])window.open(urls[p],'_blank','width=600,height=400');
+}
+
+/* fade-up */
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.07});
+document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

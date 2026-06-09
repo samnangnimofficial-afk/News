@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DailyPulse – World News</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ══════════════════════════════════════
+       VARIABLES & RESET
+    ══════════════════════════════════════ */
+    :root{
+      --red:#BB1919; --red-dark:#8B0000;
+      --black:#0A0A0A; --white:#FFF;
+      --off-white:#F7F5F2; --light-gray:#EDEBE8;
+      --mid-gray:#9A9693; --dark-gray:#2C2C2C;
+      --accent:#E8A020; --nav-h:52px; --r:4px;
+      --sh:0 6px 20px rgba(0,0,0,.12);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:var(--off-white);color:var(--black);font-size:15px;line-height:1.55}
+    a{text-decoration:none;color:inherit}
+    img{display:block;width:100%;object-fit:cover}
+    button{font-family:inherit;cursor:pointer}
+
+    /* ══════════════════════════════════════
+       TOPBAR
+    ══════════════════════════════════════ */
+    .topbar{background:var(--black);color:#aaa;font-size:11px;letter-spacing:.05em;padding:6px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .topbar-right{display:flex;gap:14px;flex-shrink:0}
+    .topbar a{color:#aaa;transition:color .2s}
+    .topbar a:hover{color:#fff}
+
+    /* ══════════════════════════════════════
+       HEADER
+    ══════════════════════════════════════ */
+    header{background:var(--red);position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+    .header-inner{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:var(--nav-h);gap:12px}
+    .logo{font-family:'Playfair Display',serif;font-weight:900;font-size:24px;color:#fff;letter-spacing:-.03em;display:flex;align-items:center;gap:8px;flex-shrink:0}
+    .logo-icon{background:#fff;color:var(--red);width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900}
+    .desktop-nav{display:flex;gap:2px}
+    .desktop-nav a{color:rgba(255,255,255,.85);font-size:13px;font-weight:500;padding:7px 10px;border-radius:var(--r);transition:all .2s;white-space:nowrap}
+    .desktop-nav a:hover,.desktop-nav a.active{background:rgba(255,255,255,.18);color:#fff}
+    .header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+    .header-search{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:5px 12px 5px 9px;display:flex;align-items:center;gap:5px;color:#fff;transition:background .2s}
+    .header-search:focus-within{background:rgba(255,255,255,.28)}
+    .header-search input{background:none;border:none;outline:none;color:#fff;font-size:13px;width:130px;font-family:inherit}
+    .header-search input::placeholder{color:rgba(255,255,255,.6)}
+    /* hamburger */
+    .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px}
+    .hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:all .3s}
+    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .hamburger.open span:nth-child(2){opacity:0}
+    .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+    /* ══════════════════════════════════════
+       MOBILE DRAWER
+    ══════════════════════════════════════ */
+    .mobile-menu{position:fixed;top:0;left:-280px;width:280px;height:100vh;background:var(--black);z-index:300;transition:left .3s ease;overflow-y:auto}
+    .mobile-menu.open{left:0}
+    .mobile-menu-inner{padding:70px 24px 32px;display:flex;flex-direction:column;gap:4px}
+    .mobile-menu-inner a{color:#ccc;font-size:16px;font-weight:500;padding:12px 14px;border-radius:var(--r);transition:all .2s}
+    .mobile-menu-inner a:hover,.mobile-menu-inner a.active{background:rgba(255,255,255,.08);color:#fff}
+    .mob-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:299;display:none}
+    .mob-overlay.open{display:block}
+
+    /* ══════════════════════════════════════
+       TICKER
+    ══════════════════════════════════════ */
+    .ticker{background:var(--dark-gray);color:#fff;overflow:hidden;white-space:nowrap;height:34px;display:flex;align-items:center}
+    .ticker-label{background:var(--red);padding:0 14px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;height:100%;display:flex;align-items:center;flex-shrink:0}
+    .ticker-overflow{overflow:hidden;flex:1}
+    .ticker-track{display:inline-flex;animation:ticker 45s linear infinite;gap:60px;padding-left:30px}
+    .ticker-track span{font-size:12px;color:#ddd}
+    .ticker-track span::before{content:'◆ ';color:var(--accent);font-size:8px;vertical-align:middle;margin-right:4px}
+    @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* ══════════════════════════════════════
+       CAT BAND
+    ══════════════════════════════════════ */
+    .cat-band{background:#fff;border-bottom:1px solid var(--light-gray)}
+    .cat-band-inner{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;overflow-x:auto;scrollbar-width:none}
+    .cat-band-inner::-webkit-scrollbar{display:none}
+    .cat-link{padding:9px 14px;font-size:13px;font-weight:500;color:#555;white-space:nowrap;border-bottom:3px solid transparent;transition:all .2s;flex-shrink:0}
+    .cat-link:hover,.cat-link.active{color:var(--red);border-bottom-color:var(--red)}
+
+    /* ══════════════════════════════════════
+       WRAPPER
+    ══════════════════════════════════════ */
+    .wrapper{max-width:1200px;margin:0 auto;padding:0 16px}
+
+    /* ══════════════════════════════════════
+       WORLD HERO BANNER
+    ══════════════════════════════════════ */
+    .world-banner{
+      position:relative;overflow:hidden;border-radius:6px;margin:22px 0 0;
+      background:linear-gradient(135deg,#0d1f3c 0%,#1a3a6e 60%,#0d2a4a 100%);
+      padding:36px 44px;display:flex;align-items:center;justify-content:space-between;gap:24px;
+    }
+    .world-banner::before{
+      content:'';position:absolute;inset:0;
+      background:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1400&h=300&fit=crop') center/cover no-repeat;
+      opacity:.18;
+    }
+    .world-banner-left{position:relative;z-index:1}
+    .world-banner-icon{font-size:48px;line-height:1;margin-bottom:10px}
+    .world-banner-title{font-family:'Playfair Display',serif;font-size:44px;font-weight:900;color:#fff;line-height:1.1}
+    .world-banner-desc{font-size:15px;color:rgba(255,255,255,.78);margin-top:8px;max-width:480px;line-height:1.55}
+    .world-banner-right{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;align-items:flex-end;flex-shrink:0}
+    .world-stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:12px;font-weight:600;padding:6px 16px;border-radius:20px;white-space:nowrap}
+
+    /* ══════════════════════════════════════
+       REGION TABS
+    ══════════════════════════════════════ */
+    .region-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:18px 0 4px}
+    .region-tab{padding:7px 18px;border-radius:20px;font-size:13px;font-weight:500;border:1.5px solid var(--light-gray);background:#fff;color:#555;transition:all .2s}
+    .region-tab:hover{border-color:var(--red);color:var(--red)}
+    .region-tab.active{background:var(--red);border-color:var(--red);color:#fff}
+
+    /* ══════════════════════════════════════
+       CONTENT LAYOUT
+    ══════════════════════════════════════ */
+    .content-row{display:grid;grid-template-columns:1fr 296px;gap:28px;padding:20px 0 40px}
+    .main-col{min-width:0}
+    .side-col{min-width:0}
+
+    /* ══════════════════════════════════════
+       SECTION HEADER
+    ══════════════════════════════════════ */
+    .section-header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--black);padding-bottom:8px;margin-bottom:18px}
+    .section-title{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;display:flex;align-items:center;gap:9px}
+    .section-title::before{content:'';display:block;width:4px;height:20px;background:var(--red);border-radius:2px}
+    .section-more{font-size:12px;color:var(--red);font-weight:600}
+    .section-more:hover{text-decoration:underline}
+
+    /* ══════════════════════════════════════
+       HERO STORY (top of World)
+    ══════════════════════════════════════ */
+    .hero-story{
+      display:grid;grid-template-columns:1fr 1fr;
+      background:#fff;border-radius:6px;overflow:hidden;
+      margin-bottom:24px;cursor:pointer;
+      transition:box-shadow .2s,transform .2s;
+    }
+    .hero-story:hover{box-shadow:var(--sh);transform:translateY(-2px)}
+    .hero-story-img{overflow:hidden;min-height:280px}
+    .hero-story-img img{height:100%;min-height:280px;transition:transform .4s}
+    .hero-story:hover .hero-story-img img{transform:scale(1.04)}
+    .hero-story-body{padding:28px 26px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+    .story-tag{display:inline-block;background:var(--red);color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px;width:fit-content}
+    .hero-story-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;line-height:1.3;color:var(--black)}
+    .hero-story-desc{font-size:14px;color:#555;line-height:1.6}
+    .hero-story-meta{font-size:12px;color:var(--mid-gray);display:flex;gap:12px;flex-wrap:wrap}
+    .reading-chip{background:var(--light-gray);color:#666;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:500}
+    .read-more{color:var(--red);font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+
+    /* ══════════════════════════════════════
+       ARTICLE GRID 3-COL
+    ══════════════════════════════════════ */
+    .article-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}
+    .article-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:26px}
+
+    .article-card{background:#fff;border-radius:6px;overflow:hidden;cursor:pointer;transition:box-shadow .2s,transform .2s;display:flex;flex-direction:column}
+    .article-card:hover{box-shadow:var(--sh);transform:translateY(-2px)}
+    .article-card-img{overflow:hidden;aspect-ratio:16/9;position:relative}
+    .article-card-img img{height:100%;transition:transform .4s}
+    .article-card:hover .article-card-img img{transform:scale(1.04)}
+    .article-card-body{padding:14px;flex:1;display:flex;flex-direction:column;gap:6px}
+    .article-card-category{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+    .article-card-title{font-family:'Source Serif 4',serif;font-size:15px;font-weight:600;line-height:1.4;color:var(--black)}
+    .article-card-desc{font-size:13px;color:#555;line-height:1.5;flex:1}
+    .article-card-meta{font-size:11px;color:var(--mid-gray);display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+    .video-badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;font-weight:600;padding:3px 9px;border-radius:3px}
+    .live-badge{display:inline-flex;align-items:center;gap:5px;background:var(--red);color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px;width:fit-content}
+    .live-dot{width:6px;height:6px;background:#fff;border-radius:50%;animation:pulse 1.2s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+    /* ══════════════════════════════════════
+       FEATURED FULL-WIDTH CARD
+    ══════════════════════════════════════ */
+    .featured-full{position:relative;border-radius:6px;overflow:hidden;height:280px;cursor:pointer;margin-bottom:26px}
+    .featured-full img{width:100%;height:100%;transition:transform .4s}
+    .featured-full:hover img{transform:scale(1.03)}
+    .featured-full-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.88) 50%,rgba(0,0,0,.2) 100%);padding:32px 36px;display:flex;flex-direction:column;justify-content:center;gap:10px;max-width:600px}
+    .featured-full-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#fff;line-height:1.3}
+    .featured-full-desc{font-size:14px;color:rgba(255,255,255,.8);line-height:1.5}
+    .featured-full-meta{font-size:12px;color:rgba(255,255,255,.55);display:flex;gap:12px;flex-wrap:wrap}
+
+    /* ══════════════════════════════════════
+       LIST CARD (horiz)
+    ══════════════════════════════════════ */
+    .list-card{display:flex;gap:12px;background:#fff;border-radius:6px;overflow:hidden;cursor:pointer;transition:box-shadow .2s}
+    .list-card:hover{box-shadow:var(--sh)}
+    .list-card-img{width:130px;flex-shrink:0;overflow:hidden}
+    .list-card-img img{height:100%;min-height:90px;transition:transform .3s}
+    .list-card:hover .list-card-img img{transform:scale(1.05)}
+    .list-card-body{padding:14px 14px 14px 0;display:flex;flex-direction:column;justify-content:center;gap:6px}
+    .list-card-tag{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+    .list-card-title{font-family:'Source Serif 4',serif;font-size:14px;font-weight:600;line-height:1.4;color:var(--black)}
+    .list-card-meta{font-size:11px;color:var(--mid-gray)}
+    .list-cards-col{display:flex;flex-direction:column;gap:12px;margin-bottom:26px}
+
+    /* ══════════════════════════════════════
+       REGION MAP BAND
+    ══════════════════════════════════════ */
+    .region-band{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:28px}
+    .region-card{background:#fff;border-radius:6px;padding:18px 14px;text-align:center;cursor:pointer;border:2px solid transparent;transition:all .2s}
+    .region-card:hover,.region-card.active{border-color:var(--red);box-shadow:var(--sh)}
+    .region-card-icon{font-size:28px;margin-bottom:8px}
+    .region-card-name{font-size:13px;font-weight:700;color:var(--black);margin-bottom:3px}
+    .region-card-count{font-size:11px;color:var(--mid-gray)}
+
+    /* ══════════════════════════════════════
+       LIVE UPDATES BOX
+    ══════════════════════════════════════ */
+    .live-updates-box{background:#fff;border-radius:6px;padding:20px;margin-bottom:26px;border-left:4px solid var(--red)}
+    .live-updates-header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+    .live-updates-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700}
+    .live-update-item{padding:12px 0;border-bottom:1px solid var(--light-gray);display:flex;gap:14px;cursor:pointer}
+    .live-update-item:last-child{border-bottom:none}
+    .live-update-item:hover .live-update-title{color:var(--red)}
+    .live-update-time{font-size:11px;font-weight:700;color:var(--red);flex-shrink:0;width:48px;padding-top:2px}
+    .live-update-body{}
+    .live-update-title{font-size:14px;font-weight:600;line-height:1.4;margin-bottom:3px;transition:color .2s}
+    .live-update-desc{font-size:12px;color:#666;line-height:1.45}
+
+    /* ══════════════════════════════════════
+       OPINION / ANALYSIS STRIP
+    ══════════════════════════════════════ */
+    .opinion-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+    .opinion-card{background:#fff;border-radius:6px;padding:18px;cursor:pointer;transition:box-shadow .2s;border-top:3px solid var(--red)}
+    .opinion-card:hover{box-shadow:var(--sh)}
+    .opinion-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+    .opinion-title{font-family:'Source Serif 4',serif;font-size:15px;font-weight:600;line-height:1.4;margin-bottom:10px;color:var(--black)}
+    .opinion-author{display:flex;align-items:center;gap:8px}
+    .opinion-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+    .opinion-author-name{font-size:12px;font-weight:600;color:var(--black)}
+    .opinion-author-role{font-size:11px;color:var(--mid-gray)}
+
+    /* ══════════════════════════════════════
+       DATA / NUMBERS BOX
+    ══════════════════════════════════════ */
+    .data-box{background:var(--black);border-radius:6px;padding:22px;margin-bottom:26px;color:#fff}
+    .data-box-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+    .data-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .data-item-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--accent);line-height:1}
+    .data-item-label{font-size:11px;color:#aaa;margin-top:4px;line-height:1.4}
+
+    /* ══════════════════════════════════════
+       SIDEBAR WIDGETS
+    ══════════════════════════════════════ */
+    .sidebar-widget{margin-bottom:26px}
+    .widget-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;border-left:3px solid var(--red);padding-left:10px;margin-bottom:14px}
+
+    .weather-widget{background:linear-gradient(135deg,#1a3a5c 0%,#2d6ea8 100%);border-radius:6px;padding:16px;color:#fff}
+    .weather-icon{font-size:30px;margin-bottom:5px}
+    .weather-city{font-size:12px;opacity:.7;margin-bottom:3px}
+    .weather-temp{font-family:'Playfair Display',serif;font-size:44px;font-weight:700;line-height:1}
+    .weather-desc{font-size:13px;opacity:.85;margin-bottom:12px}
+    .weather-row{display:flex;justify-content:space-between;font-size:11px;opacity:.7;flex-wrap:wrap;gap:4px}
+
+    /* Most read */
+    .most-read-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--light-gray);cursor:pointer;text-decoration:none;color:inherit}
+    .most-read-item:last-child{border-bottom:none}
+    .most-read-item:hover .most-read-title{color:var(--red)}
+    .most-read-rank{font-family:'Playfair Display',serif;font-weight:900;font-size:20px;color:var(--red);line-height:1;flex-shrink:0;width:24px;text-align:center}
+    .most-read-title{font-size:13px;font-weight:500;line-height:1.4;transition:color .2s}
+
+    /* Correspondent card */
+    .correspondent-card{background:#fff;border-radius:6px;padding:16px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+    .corr-avatar{width:44px;height:44px;border-radius:50%;flex-shrink:0;overflow:hidden}
+    .corr-avatar img{width:100%;height:100%}
+    .corr-initials{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:#fff;flex-shrink:0}
+    .corr-name{font-size:14px;font-weight:700;color:var(--black);margin-bottom:2px}
+    .corr-role{font-size:11px;color:var(--red);font-weight:600;margin-bottom:4px}
+    .corr-bio{font-size:12px;color:#666;line-height:1.4}
+
+    /* Newsletter */
+    .newsletter-widget{background:var(--black);border-radius:6px;padding:16px;color:#fff}
+    .newsletter-widget h3{font-family:'Playfair Display',serif;font-size:16px;margin-bottom:7px}
+    .newsletter-widget p{font-size:12px;color:#aaa;margin-bottom:12px}
+    .newsletter-input{width:100%;padding:8px 11px;border:1px solid #444;border-radius:var(--r);background:#1a1a1a;color:#fff;font-size:13px;margin-bottom:8px;outline:none;font-family:inherit;transition:border-color .2s}
+    .newsletter-input:focus{border-color:var(--red)}
+    .btn-red{background:var(--red);color:#fff;border:none;padding:9px 16px;border-radius:var(--r);font-size:13px;font-weight:600;width:100%;font-family:inherit;transition:background .2s}
+    .btn-red:hover{background:var(--red-dark)}
+
+    /* Ad */
+    .ad-placeholder{background:var(--light-gray);border-radius:var(--r);height:250px;display:flex;align-items:center;justify-content:center;color:var(--mid-gray);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px dashed #ccc}
+
+    /* Timeline */
+    .timeline{padding-left:16px;border-left:2px solid var(--light-gray)}
+    .timeline-item{position:relative;padding-left:16px;padding-bottom:18px}
+    .timeline-item::before{content:'';position:absolute;left:-20px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+    .timeline-item:last-child{padding-bottom:0}
+    .timeline-date{font-size:10px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+    .timeline-title{font-size:13px;font-weight:600;color:var(--black);line-height:1.4;margin-bottom:3px;cursor:pointer;transition:color .2s}
+    .timeline-title:hover{color:var(--red)}
+    .timeline-desc{font-size:12px;color:#666;line-height:1.4}
+
+    /* ══════════════════════════════════════
+       ARTICLE MODAL
+    ══════════════════════════════════════ */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:500;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
+    .modal-overlay.open{display:flex;animation:fadeIn .2s ease}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    .modal{background:#fff;max-width:720px;width:100%;border-radius:8px;overflow-y:auto;max-height:92vh;padding:28px 24px;position:relative;animation:slideUp .25s ease}
+    @keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+    .modal-close{position:absolute;top:14px;right:14px;background:var(--light-gray);border:none;width:30px;height:30px;border-radius:50%;font-size:13px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+    .modal-close:hover{background:#ddd}
+    .modal-hero{width:100%;max-height:300px;object-fit:cover;border-radius:4px;margin:12px 0 16px}
+    .modal-category{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+    .modal-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;line-height:1.25;margin-bottom:10px}
+    .modal-meta{font-size:12px;color:var(--mid-gray);margin-bottom:16px;display:flex;gap:14px;flex-wrap:wrap}
+    .modal-body{font-family:'Source Serif 4',serif;font-size:16px;line-height:1.75;color:#222}
+    .modal-body p{margin-bottom:14px}
+    .modal-body h3{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;margin:22px 0 10px;color:var(--black)}
+    .modal-body blockquote{background:var(--off-white);border-left:4px solid var(--red);padding:14px 18px;margin:18px 0;border-radius:0 4px 4px 0;font-style:italic;font-size:17px;color:#333;line-height:1.6}
+
+    /* Share in modal */
+    .modal-share{display:flex;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--light-gray);flex-wrap:wrap}
+    .share-btn{padding:7px 14px;border-radius:var(--r);font-size:12px;font-weight:600;border:none;color:#fff;cursor:pointer;transition:opacity .2s}
+    .share-btn:hover{opacity:.85}
+    .share-x{background:#0f1419}.share-fb{background:#1877f2}.share-li{background:#0a66c2}.share-cp{background:var(--dark-gray)}
+
+    /* ══════════════════════════════════════
+       BACK TO TOP
+    ══════════════════════════════════════ */
+    .back-to-top{position:fixed;bottom:28px;right:24px;width:44px;height:44px;background:var(--red);color:#fff;border:none;border-radius:50%;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:400;display:flex;align-items:center;justify-content:center}
+    .back-to-top.visible{opacity:1;pointer-events:auto}
+    .back-to-top:hover{transform:translateY(-3px)}
+
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    footer{background:var(--black);color:#888;margin-top:40px}
+    .footer-main{max-width:1200px;margin:0 auto;padding:32px 16px 24px;display:grid;grid-template-columns:200px 1fr 1fr 1fr;gap:28px}
+    .footer-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:#fff;margin-bottom:9px}
+    .footer-tagline{font-size:12px;line-height:1.6;margin-bottom:14px}
+    .footer-socials{display:flex;gap:8px}
+    .social-btn{width:32px;height:32px;background:#222;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;transition:background .2s;cursor:pointer}
+    .social-btn:hover{background:var(--red);color:#fff}
+    .footer-col h4{color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+    .footer-col a{display:block;font-size:12px;color:#777;margin-bottom:7px;transition:color .2s}
+    .footer-col a:hover{color:#fff}
+    .footer-bottom{border-top:1px solid #222;max-width:1200px;margin:0 auto;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-size:11px;flex-wrap:wrap;gap:6px}
+
+    /* ══════════════════════════════════════
+       FADE IN ANIMATION
+    ══════════════════════════════════════ */
+    .fade-up{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+    .fade-up.visible{opacity:1;transform:translateY(0)}
+
+    /* ══════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════ */
+    @media(max-width:960px){
+      .desktop-nav{display:none}
+      .hamburger{display:flex}
+      .header-search input{width:80px}
+      .content-row{grid-template-columns:1fr 250px;gap:20px}
+      .article-grid-3{grid-template-columns:repeat(2,1fr)}
+      .region-band{grid-template-columns:repeat(3,1fr)}
+      .opinion-strip{grid-template-columns:repeat(2,1fr)}
+      .data-grid{grid-template-columns:repeat(3,1fr)}
+      .footer-main{grid-template-columns:1fr 1fr}
+      .world-banner-title{font-size:34px}
+      .world-banner-right{display:none}
+    }
+    @media(max-width:680px){
+      #datetime{display:none}
+      .content-row{grid-template-columns:1fr}
+      .article-grid-3{grid-template-columns:repeat(2,1fr)}
+      .article-grid-2{grid-template-columns:1fr}
+      .hero-story{grid-template-columns:1fr}
+      .hero-story-img{min-height:200px}
+      .featured-full{height:200px}
+      .featured-full-overlay{max-width:100%;padding:20px}
+      .featured-full-title{font-size:20px}
+      .opinion-strip{grid-template-columns:1fr}
+      .region-band{grid-template-columns:repeat(3,1fr)}
+      .world-banner{padding:24px 20px}
+      .world-banner-title{font-size:26px}
+      .footer-main{grid-template-columns:1fr 1fr;gap:20px}
+    }
+    @media(max-width:420px){
+      .article-grid-3{grid-template-columns:1fr}
+      .region-band{grid-template-columns:repeat(2,1fr)}
+      .data-grid{grid-template-columns:repeat(2,1fr)}
+      .world-banner-title{font-size:22px}
+      .hero-story-title{font-size:20px}
+      .footer-main{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── TOPBAR ── -->
+<div class="topbar">
+  <span id="datetime"></span>
+  <div class="topbar-right">
+    <a href="login.html">Sign In</a>
+    <a href="login.html">Subscribe</a>
+  </div>
+</div>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo" style="color:#fff">
+      <div class="logo-icon">DP</div>
+      <span style="font-family:'Playfair Display',serif">DailyPulse</span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="../index.html">Home</a>
+      <a href="World.html" class="active">World</a>
+      <a href="Politics.html">Politics</a>
+      <a href="Tech.html">Tech</a>
+      <a href="Business.html">Business</a>
+      <a href="Science.html">Science</a>
+      <a href="Culture.html">Culture</a>
+      <a href="Sport.html">Sport</a>
+    </nav>
+    <div class="header-actions">
+      <div class="header-search">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search…" id="searchInput" onkeydown="handleSearch(event)">
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE DRAWER -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-inner">
+    <a href="../index.html">Home</a>
+    <a href="World.html" class="active">World</a>
+    <a href="Politics.html">Politics</a>
+    <a href="Tech.html">Tech</a>
+    <a href="Business.html">Business</a>
+    <a href="Science.html">Science</a>
+    <a href="Culture.html">Culture</a>
+    <a href="Sport.html">Sport</a>
+  </div>
+</div>
+<div class="mob-overlay" id="mobOverlay" onclick="closeMob()"></div>
+
+<!-- ── TICKER ── -->
+<div class="ticker">
+  <div class="ticker-label">Breaking</div>
+  <div class="ticker-overflow">
+    <div class="ticker-track">
+      <span>G7 Summit reaches landmark climate agreement</span>
+      <span>Taiwan Strait tensions rise after naval exercises</span>
+      <span>Peace talks resume in Geneva with new framework</span>
+      <span>UN warns of record global displacement crisis</span>
+      <span>India overtakes Japan as third largest economy</span>
+      <span>Arctic ice shelf collapse stuns scientists</span>
+      <span>G7 Summit reaches landmark climate agreement</span>
+      <span>Taiwan Strait tensions rise after naval exercises</span>
+      <span>Peace talks resume in Geneva with new framework</span>
+      <span>UN warns of record global displacement crisis</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── CATEGORY BAND ── -->
+<div class="cat-band">
+  <div class="cat-band-inner">
+    <a href="../index.html"          class="cat-link">Top Stories</a>
+    <a href="World.html"             class="cat-link active">World</a>
+    <a href="UK.html"                class="cat-link">UK</a>
+    <a href="Politics.html"          class="cat-link">Politics</a>
+    <a href="Business.html"          class="cat-link">Business</a>
+    <a href="Tech.html"              class="cat-link">Technology</a>
+    <a href="Science.html"           class="cat-link">Science</a>
+    <a href="Health.html"            class="cat-link">Health</a>
+    <a href="Environment.html"       class="cat-link">Environment</a>
+    <a href="Arts.html"              class="cat-link">Arts</a>
+    <a href="Sport.html"             class="cat-link">Sport</a>
+    <a href="Travel.html"            class="cat-link">Travel</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     MAIN
+══════════════════════════════════ -->
+<main class="wrapper">
+
+  <!-- WORLD BANNER -->
+  <div class="world-banner fade-up">
+    <div class="world-banner-left">
+      <div class="world-banner-icon">🌍</div>
+      <div class="world-banner-title">Business</div>
+      <div class="world-banner-desc">Global news, international affairs and the events reshaping our world — reported by DailyPulse correspondents across six continents.</div>
+    </div>
+    <div class="world-banner-right">
+      <span class="world-stat">245 articles this week</span>
+      <span class="world-stat">Updated every 30 minutes</span>
+      <span class="world-stat">12 global correspondents</span>
+    </div>
+  </div>
+
+  <!-- REGION TABS -->
+  <div class="region-tabs fade-up" id="regionTabs">
+    <button class="region-tab active" data-region="all">All Regions</button>
+    <button class="region-tab" data-region="europe">Europe</button>
+    <button class="region-tab" data-region="asia">Asia Pacific</button>
+    <button class="region-tab" data-region="middleeast">Middle East</button>
+    <button class="region-tab" data-region="americas">Americas</button>
+    <button class="region-tab" data-region="africa">Africa</button>
+    <button class="region-tab" data-region="climate">Climate</button>
+  </div>
+
+  <!-- CONTENT ROW -->
+  <div class="content-row">
+    <div class="main-col">
+
+      <!-- ── TOP STORY ── -->
+      <div class="fade-up">
+        <div class="section-header">
+          <div class="section-title">Top Story</div>
+          <span class="live-badge"><span class="live-dot"></span>Live Updates</span>
+        </div>
+        <div class="hero-story" onclick="openModal('g7')">
+          <div class="hero-story-img">
+            <img src="https://tinyurl.com/4wu36k79" alt="G7 Summit">
+          </div>
+          <div class="hero-story-body">
+            <span class="story-tag">World</span>
+            <div class="hero-story-title">G7 Leaders Agree on Historic $500bn Climate Funding Package</div>
+            <div class="hero-story-desc">World leaders commit to the most ambitious multilateral climate deal in a decade — but campaigners warn implementation is the real test.</div>
+            <div class="hero-story-meta">
+              <span>By Sarah Mitchell</span>
+              <span>2 hours ago</span>
+              <span class="reading-chip">5 min read</span>
+            </div>
+            <span class="read-more">Read full story →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── LIVE UPDATES ── -->
+      <div class="fade-up">
+        <div class="live-updates-box">
+          <div class="live-updates-header">
+            <span class="live-badge"><span class="live-dot"></span>Live</span>
+            <span class="live-updates-title">G7 Summit — Live Updates</span>
+          </div>
+          <div class="live-update-item" onclick="openModal('g7-update1')">
+            <div class="live-update-time">14:52</div>
+            <div class="live-update-body">
+              <div class="live-update-title">Leaders sign the formal agreement at ceremony</div>
+              <div class="live-update-desc">All seven heads of government added their signatures. The accord will be submitted to UNFCCC within 30 days.</div>
+            </div>
+          </div>
+          <div class="live-update-item" onclick="openModal('g7-update2')">
+            <div class="live-update-time">13:30</div>
+            <div class="live-update-body">
+              <div class="live-update-title">Clean energy stocks surge 4.2% on deal news</div>
+              <div class="live-update-desc">Solar and wind manufacturers lead market gains across Europe, Asia and the United States.</div>
+            </div>
+          </div>
+          <div class="live-update-item" onclick="openModal('g7-update3')">
+            <div class="live-update-time">11:15</div>
+            <div class="live-update-body">
+              <div class="live-update-title">Climate groups: "Most significant deal in ten years"</div>
+              <div class="live-update-desc">Environmental organisations broadly welcomed the commitment while calling for strict accountability mechanisms.</div>
+            </div>
+          </div>
+          <div class="live-update-item" onclick="openModal('g7-update4')">
+            <div class="live-update-time">09:40</div>
+            <div class="live-update-body">
+              <div class="live-update-title">Draft text confirmed: $500bn to flow over 8 years</div>
+              <div class="live-update-desc">Leaked draft shows phased disbursement structure with 65% directed to developing nations.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── REGION HIGHLIGHT BAND ── -->
+      <div class="fade-up">
+        <div class="section-header">
+          <div class="section-title">Browse by Region</div>
+        </div>
+        <div class="region-band">
+          <div class="region-card" onclick="filterRegion('europe')">
+            <div class="region-card-icon">🇪🇺</div>
+            <div class="region-card-name">Europe</div>
+            <div class="region-card-count">42 stories</div>
+          </div>
+          <div class="region-card" onclick="filterRegion('asia')">
+            <div class="region-card-icon">🌏</div>
+            <div class="region-card-name">Asia Pacific</div>
+            <div class="region-card-count">38 stories</div>
+          </div>
+          <div class="region-card" onclick="filterRegion('middleeast')">
+            <div class="region-card-icon">🕌</div>
+            <div class="region-card-name">Middle East</div>
+            <div class="region-card-count">29 stories</div>
+          </div>
+          <div class="region-card" onclick="filterRegion('americas')">
+            <div class="region-card-icon">🌎</div>
+            <div class="region-card-name">Americas</div>
+            <div class="region-card-count">31 stories</div>
+          </div>
+          <div class="region-card" onclick="filterRegion('africa')">
+            <div class="region-card-icon">🌍</div>
+            <div class="region-card-name">Africa</div>
+            <div class="region-card-count">22 stories</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── LATEST WORLD NEWS ── -->
+      <div class="fade-up" id="latestGrid">
+        <div class="section-header">
+          <div class="section-title">Latest World News</div>
+          <span class="section-more" style="cursor:pointer" onclick="loadMore()">Load more →</span>
+        </div>
+        <div class="article-grid-3" id="articleGrid">
+          <div class="article-card" onclick="openModal('taiwan')">
+            <div class="article-card-img">
+              <img src="https://tinyurl.com/hau7aef5" alt="">
+            </div>
+            <div class="article-card-body">
+              <div class="article-card-category">Asia Pacific</div>
+              <div class="article-card-title">Taiwan Strait Tensions Rise After Three-Day Naval Exercises</div>
+              <div class="article-card-desc">Beijing and Washington exchange warnings as 47 PLA aircraft enter Taiwan's ADIZ.</div>
+              <div class="article-card-meta"><span>4 hours ago</span><span class="reading-chip">5 min</span></div>
+            </div>
+          </div>
+          <div class="article-card" onclick="openModal('peace')">
+            <div class="article-card-img">
+              <img src="https://tinyurl.com/2hkfetbv" alt="">
+            </div>
+            <div class="article-card-body">
+              <div class="article-card-category">Middle East</div>
+              <div class="article-card-title">Peace Talks Resume in Geneva With New Framework on the Table</div>
+              <div class="article-card-desc">Humanitarian corridor agreement reached in first positive signal in months.</div>
+              <div class="article-card-meta"><span>6 hours ago</span><span class="reading-chip">4 min</span></div>
+            </div>
+          </div>
+          <div class="article-card" onclick="openModal('kenya')">
+            <div class="article-card-img">
+              <img src="https://tinyurl.com/yky9nnrt" alt="">
+            </div>
+            <div class="article-card-body">
+              <div class="article-card-category">Africa</div>
+              <div class="article-card-title">Solar Revolution Powers Rural Kenya's Remarkable Economic Boom</div>
+              <div class="article-card-desc">2.4 million households now off-grid solar powered — incomes up 23%.</div>
+              <div class="article-card-meta"><span>8 hours ago</span><span class="reading-chip">6 min</span></div>
+            </div>
+          </div>
+          <div class="article-card" onclick="openModal('india')">
+            <div class="article-card-img">
+              <img src="https://tinyurl.com/5fmfvhwy" alt="">
+            </div>
+            <div class="article-card-body">
+              <div class="article-card-category">Asia Pacific</div>
+              <div class="article-card-title">India Overtakes Japan to Become World's Third Largest Economy</div>
+              <div class="article-card-desc">IMF confirms milestone as tech exports and domestic consumption surge.</div>
+              <div class="article-card-meta"><span>Yesterday</span><span class="reading-chip">3 min</span></div>
+            </div>
+          </div>
+          <div class="article-card" onclick="openModal('arctic')">
+            <div class="article-card-img">
+              <div class="video-badge">▶ Video</div>
+              <img src="https://images.unsplash.com/photo-1488085061387-422e29b40080?w=500&h=300&fit=crop" alt="">
+            </div>
+            <div class="article-card-body">
+              <div class="article-card-category">Climate</div>
+              <div class="article-card-title">Delaware-Sized Arctic Ice Shelf Collapses in Record Time</div>
+              <div class="article-card-desc">Scientists call it "ahead of worst-case projections" for polar melt timelines.</div>
+              <div class="article-card-meta"><span>Yesterday</span><span class="reading-chip">5 min</span></div>
+            </div>
+          </div>
+          <div class="article-card" onclick="openModal('europe')">
+            <div class="article-card-img">
+              <img src="https://cdn.phototourl.com/free/2026-06-06-a711f73a-45d2-4526-9097-2a3eb7b4b22b.jpg" alt="">
+            </div>
+            <div class="article-card-body">
+              <div class="article-card-category">Europe</div>
+              <div class="article-card-title">European Leaders Summit to Address Mounting Migration Crisis</div>
+              <div class="article-card-desc">27 heads of government gather in Brussels for emergency border talks.</div>
+              <div class="article-card-meta"><span>2 days ago</span><span class="reading-chip">4 min</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── FEATURED FULL WIDTH ── -->
+      <div class="fade-up">
+        <div class="featured-full" onclick="openModal('displacement')">
+          <img src="https://images.unsplash.com/photo-1601933470096-0e34634ffcde?w=1200&h=400&fit=crop" alt="Displacement">
+          <div class="featured-full-overlay">
+            <span class="story-tag" style="margin-bottom:8px">UN Report</span>
+            <div class="featured-full-title">Record 120 Million People Forcibly Displaced — The Crisis the World Is Ignoring</div>
+            <div class="featured-full-desc">The highest figure ever recorded. A special report on what it means and what can be done.</div>
+            <div class="featured-full-meta"><span>By Priya Sharma</span><span>Exclusive Investigation</span><span class="reading-chip">10 min read</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ANALYSIS & OPINION ── -->
+      <div class="fade-up">
+        <div class="section-header">
+          <div class="section-title">Analysis & Opinion</div>
+          <a href="#" class="section-more">All analysis →</a>
+        </div>
+        <div class="opinion-strip">
+          <div class="opinion-card" onclick="openModal('op1')">
+            <div class="opinion-label">Analysis</div>
+            <div class="opinion-title">Why the G7 Deal Without China and India May Ultimately Fall Short</div>
+            <div class="opinion-author">
+              <div class="opinion-avatar" style="background:#1a4a8a">JC</div>
+              <div><div class="opinion-author-name">James Colton</div><div class="opinion-author-role">World Affairs Editor</div></div>
+            </div>
+          </div>
+          <div class="opinion-card" onclick="openModal('op2')">
+            <div class="opinion-label">Opinion</div>
+            <div class="opinion-title">The Taiwan Strait Is the Most Dangerous Place on Earth Right Now</div>
+            <div class="opinion-author">
+              <div class="opinion-avatar" style="background:#BB1919">SM</div>
+              <div><div class="opinion-author-name">Sarah Mitchell</div><div class="opinion-author-role">Senior Correspondent</div></div>
+            </div>
+          </div>
+          <div class="opinion-card" onclick="openModal('op3')">
+            <div class="opinion-label">In Depth</div>
+            <div class="opinion-title">The Age of Displacement: How Climate Is Rewriting Migration Patterns</div>
+            <div class="opinion-author">
+              <div class="opinion-avatar" style="background:#1a5c2a">EC</div>
+              <div><div class="opinion-author-name">Emma Clarke</div><div class="opinion-author-role">Investigations Editor</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── MORE STORIES LIST ── -->
+      <div class="fade-up">
+        <div class="section-header">
+          <div class="section-title">More World Stories</div>
+        </div>
+        <div class="list-cards-col">
+          <div class="list-card" onclick="openModal('un')">
+            <div class="list-card-img"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=300&h=200&fit=crop" alt=""></div>
+            <div class="list-card-body">
+              <div class="list-card-tag">Americas</div>
+              <div class="list-card-title">Solar Overtakes Coal in North America for First Time Since Records Began</div>
+              <div class="list-card-meta">10 hours ago · 3 min read</div>
+            </div>
+          </div>
+          <div class="list-card" onclick="openModal('china')">
+            <div class="list-card-img"><img src="https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=300&h=200&fit=crop" alt=""></div>
+            <div class="list-card-body">
+              <div class="list-card-tag">Asia Pacific</div>
+              <div class="list-card-title">China's Economy Grows 4.8% — Below Target but Above Analyst Forecasts</div>
+              <div class="list-card-meta">12 hours ago · 4 min read</div>
+            </div>
+          </div>
+          <div class="list-card" onclick="openModal('africa2')">
+            <div class="list-card-img"><img src="https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=300&h=200&fit=crop" alt=""></div>
+            <div class="list-card-body">
+              <div class="list-card-tag">Africa</div>
+              <div class="list-card-title">Rwanda Named Africa's Fastest-Growing Tourism Destination for Third Year Running</div>
+              <div class="list-card-meta">Yesterday · 5 min read</div>
+            </div>
+          </div>
+          <div class="list-card" onclick="openModal('nato')">
+            <div class="list-card-img"><img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=300&h=200&fit=crop" alt=""></div>
+            <div class="list-card-body">
+              <div class="list-card-tag">Europe</div>
+              <div class="list-card-title">NATO Members Agree to Raise Defence Spending Target to 2.5% of GDP</div>
+              <div class="list-card-meta">Yesterday · 4 min read</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── KEY NUMBERS ── -->
+      <div class="fade-up">
+        <div class="data-box">
+          <div class="data-box-title">📊 World in Numbers</div>
+          <div class="data-grid">
+            <div><div class="data-item-num">120M</div><div class="data-item-label">People forcibly displaced globally — a new record</div></div>
+            <div><div class="data-item-num">$500B</div><div class="data-item-label">G7 climate fund pledged at this week's summit</div></div>
+            <div><div class="data-item-num">4.8%</div><div class="data-item-label">China's latest GDP growth figure</div></div>
+            <div><div class="data-item-num">47</div><div class="data-item-label">PLA aircraft entered Taiwan's ADIZ over three days</div></div>
+            <div><div class="data-item-num">2.4M</div><div class="data-item-label">Kenyan households now powered by off-grid solar</div></div>
+            <div><div class="data-item-num">34%</div><div class="data-item-label">Drop in Amazon deforestation year-on-year</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /main-col -->
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="side-col">
+
+      <!-- Weather -->
+      <div class="sidebar-widget fade-up">
+        <div class="weather-widget">
+          <div class="weather-icon">⛅</div>
+          <div class="weather-city">Phnom Penh, KH</div>
+          <div class="weather-temp">32°</div>
+          <div class="weather-desc">Partly cloudy · Feels like 36°</div>
+          <div class="weather-row">
+            <span>Humidity 78%</span><span>Wind 14 km/h</span><span>UV High</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Most Read -->
+      <div class="sidebar-widget fade-up">
+        <div class="widget-title">Most Read</div>
+        <a class="most-read-item" onclick="openModal('g7')">
+          <div class="most-read-rank">1</div>
+          <div class="most-read-title">G7 Leaders Agree on Historic $500bn Climate Funding Package</div>
+        </a>
+        <a class="most-read-item" onclick="openModal('taiwan')">
+          <div class="most-read-rank">2</div>
+          <div class="most-read-title">Taiwan Strait Tensions Rise After Naval Exercises</div>
+        </a>
+        <a class="most-read-item" onclick="openModal('india')">
+          <div class="most-read-rank">3</div>
+          <div class="most-read-title">India Overtakes Japan to Become World's Third Largest Economy</div>
+        </a>
+        <a class="most-read-item" onclick="openModal('displacement')">
+          <div class="most-read-rank">4</div>
+          <div class="most-read-title">Record 120 Million People Forcibly Displaced Worldwide</div>
+        </a>
+        <a class="most-read-item" onclick="openModal('arctic')">
+          <div class="most-read-rank">5</div>
+          <div class="most-read-title">Delaware-Sized Arctic Ice Shelf Collapse Stuns Scientists</div>
+        </a>
+      </div>
+
+      <!-- Our Correspondents -->
+      <div class="sidebar-widget fade-up">
+        <div class="widget-title">Our Correspondents</div>
+        <div class="correspondent-card">
+          <div class="corr-initials" style="background:#BB1919">SM</div>
+          <div>
+            <div class="corr-name">Sarah Mitchell</div>
+            <div class="corr-role">Senior World Correspondent</div>
+            <div class="corr-bio">Covering global diplomacy and climate policy from Brussels and New York.</div>
+          </div>
+        </div>
+        <div class="correspondent-card">
+          <div class="corr-initials" style="background:#1a4a8a">JC</div>
+          <div>
+            <div class="corr-name">James Colton</div>
+            <div class="corr-role">Asia Pacific Correspondent</div>
+            <div class="corr-bio">Reporting from Tokyo on geopolitics, trade and regional security.</div>
+          </div>
+        </div>
+        <div class="correspondent-card">
+          <div class="corr-initials" style="background:#1a5c2a">AD</div>
+          <div>
+            <div class="corr-name">Amara Diallo</div>
+            <div class="corr-role">Africa Correspondent</div>
+            <div class="corr-bio">Based in Nairobi, covering development, conflict and climate across the continent.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="sidebar-widget fade-up">
+        <div class="widget-title">This Week in World News</div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">Friday 6 Jun</div>
+            <div class="timeline-title" onclick="openModal('g7')">G7 climate deal signed in Italian Alps</div>
+            <div class="timeline-desc">$500bn package agreed after 3 days of talks.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Thursday 5 Jun</div>
+            <div class="timeline-title" onclick="openModal('taiwan')">Taiwan Strait exercises end</div>
+            <div class="timeline-desc">47 PLA aircraft recorded in 3-day operation.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Wednesday 4 Jun</div>
+            <div class="timeline-title" onclick="openModal('peace')">Geneva peace talks resumed</div>
+            <div class="timeline-desc">New framework proposed by Norwegian mediators.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Tuesday 3 Jun</div>
+            <div class="timeline-title" onclick="openModal('displacement')">UN releases displacement report</div>
+            <div class="timeline-desc">Record 120 million people forcibly displaced.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Monday 2 Jun</div>
+            <div class="timeline-title" onclick="openModal('india')">IMF confirms India milestone</div>
+            <div class="timeline-desc">India now world's third largest economy.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="sidebar-widget fade-up">
+        <div class="newsletter-widget">
+          <h3>World Briefing</h3>
+          <p>Daily global news digest delivered every morning.</p>
+          <input class="newsletter-input" type="email" placeholder="your@email.com" id="emailInput">
+          <button class="btn-red" id="subscribeBtn">Subscribe Free</button>
+        </div>
+      </div>
+
+      <div class="sidebar-widget fade-up">
+        <div class="ad-placeholder">Advertisement</div>
+      </div>
+
+    </aside>
+  </div><!-- /content-row -->
+</main>
+
+<!-- ══════════════════════════════════
+     ARTICLE MODAL
+══════════════════════════════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-category" id="mCat"></div>
+    <h2 class="modal-title" id="mTitle"></h2>
+    <div class="modal-meta" id="mMeta"></div>
+    <img class="modal-hero" id="mImg" src="" alt="">
+    <div class="modal-body" id="mBody"></div>
+    <div class="modal-share">
+      <button class="share-btn share-x"  onclick="share('x')">𝕏 Twitter</button>
+      <button class="share-btn share-fb" onclick="share('fb')">f Facebook</button>
+      <button class="share-btn share-li" onclick="share('li')">in LinkedIn</button>
+      <button class="share-btn share-cp" id="cpBtn" onclick="share('cp')">🔗 Copy Link</button>
+    </div>
+  </div>
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-main">
+    <div>
+      <div class="footer-logo">DailyPulse</div>
+      <div class="footer-tagline">Independent journalism that informs, challenges, and connects the world since 1995.</div>
+      <div class="footer-socials">
+        <div class="social-btn">𝕏</div><div class="social-btn">f</div>
+        <div class="social-btn">in</div><div class="social-btn">▶</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>World</h4>
+      <a href="#">Europe</a><a href="#">Asia Pacific</a><a href="#">Middle East</a>
+      <a href="#">Americas</a><a href="#">Africa</a><a href="#">Climate</a>
+    </div>
+    <div class="footer-col">
+      <h4>Features</h4>
+      <a href="#">Analysis</a><a href="#">Investigations</a>
+      <a href="#">Correspondents</a><a href="#">Video</a><a href="#">Podcasts</a>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <a href="#">About Us</a><a href="#">Editorial Standards</a>
+      <a href="#">Privacy Policy</a><a href="#">Advertise</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 DailyPulse Ltd. All rights reserved.</span>
+    <span>Terms · Privacy · Cookies · Accessibility</span>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════ -->
+<script>
+/* ── DateTime ── */
+function updateTime(){
+  const el=document.getElementById('datetime');
+  if(el) el.textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+updateTime(); setInterval(updateTime,60000);
+
+/* ── Hamburger ── */
+function closeMob(){document.getElementById('mobileMenu').classList.remove('open');document.getElementById('mobOverlay').classList.remove('open');document.getElementById('hamburger').classList.remove('open')}
+document.getElementById('hamburger').addEventListener('click',function(){this.classList.toggle('open');document.getElementById('mobileMenu').classList.toggle('open');document.getElementById('mobOverlay').classList.toggle('open')});
+
+/* ── Back to top ── */
+window.addEventListener('scroll',()=>{document.getElementById('backToTop').classList.toggle('visible',scrollY>400)},{passive:true});
+
+/* ── Newsletter ── */
+document.getElementById('subscribeBtn').addEventListener('click',()=>{
+  const i=document.getElementById('emailInput');
+  if(i.value.includes('@')&&i.value.includes('.')){i.value='✓ Subscribed!';i.style.color='#4caf50';i.disabled=true;document.getElementById('subscribeBtn').textContent='Subscribed ✓';document.getElementById('subscribeBtn').style.background='#2a7a2a';}
+  else{i.style.borderColor='#BB1919';i.placeholder='Please enter a valid email';i.value='';}
+});
+
+/* ── Search ── */
+function handleSearch(e){if(e.key==='Enter'&&e.target.value.trim()){alert('Searching: "'+e.target.value.trim()+'"');e.target.value='';}}
+
+/* ── Region Tabs ── */
+document.querySelectorAll('.region-tab').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.region-tab').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+function filterRegion(r){
+  document.querySelectorAll('.region-tab').forEach(b=>{b.classList.toggle('active',b.dataset.region===r)});
+}
+
+/* ── Region cards highlight ── */
+document.querySelectorAll('.region-card').forEach(c=>{
+  c.addEventListener('click',()=>{document.querySelectorAll('.region-card').forEach(x=>x.classList.remove('active'));c.classList.add('active');});
+});
+
+/* ── Load more ── */
+const extraCards=[
+  {id:'south-china',cat:'Asia Pacific',title:'South China Sea Dispute: New Arbitration Ruling Expected by October',desc:'International tribunal to rule on competing territorial claims.',img:'https://images.unsplash.com/photo-1503756234508-e32369269dde?w=500&h=300&fit=crop',time:'3 days ago',read:'4 min'},
+  {id:'brazil',cat:'Americas',title:'Brazil\'s Congress Passes Landmark Indigenous Land Rights Bill',desc:'Legislation protects 40 million hectares of Amazon territory from development.',img:'https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=500&h=300&fit=crop',time:'3 days ago',read:'5 min'},
+  {id:'saudi',cat:'Middle East',title:'Saudi Arabia Announces $1 Trillion Economic Diversification Plan',desc:'Vision 2040 unveiled with heavy investment in tech, tourism and green energy.',img:'https://images.unsplash.com/photo-1560178404-c2b0c7f8c8e8?w=500&h=300&fit=crop',time:'4 days ago',read:'4 min'},
+];
+let moreLoaded=false;
+function loadMore(){
+  if(moreLoaded)return;
+  const grid=document.getElementById('articleGrid');
+  extraCards.forEach(a=>{
+    const card=document.createElement('div');
+    card.className='article-card';
+    card.onclick=()=>openModal(a.id);
+    card.innerHTML=`<div class="article-card-img"><img src="${a.img}" loading="lazy" alt=""></div><div class="article-card-body"><div class="article-card-category">${a.cat}</div><div class="article-card-title">${a.title}</div><div class="article-card-desc">${a.desc}</div><div class="article-card-meta"><span>${a.time}</span><span class="reading-chip">${a.read}</span></div></div>`;
+    grid.appendChild(card);
+  });
+  moreLoaded=true;
+}
+
+/* ══════════════════════════════
+   ARTICLE MODAL DATA
+══════════════════════════════ */
+const MODAL_DATA={
+  g7:{cat:'World',title:'G7 Leaders Agree on Historic $500bn Climate Funding Package at Summit',meta:['By Sarah Mitchell','2 hours ago','5 min read'],img:'https://tinyurl.com/4wu36k79',body:`<p>World leaders at the G7 summit have reached a landmark agreement to commit $500 billion toward green energy transition — the most ambitious multilateral climate deal in a decade.</p><h3>What the deal means</h3><p>The agreement, brokered after three days of intense negotiations in the Italian Alps, channels funds into renewable energy infrastructure across developing nations. Signatories include the United States, Germany, France, Japan, Canada, Italy, and the United Kingdom.</p><blockquote>"This is the moment we chose ambition over inaction. The science is clear — this is the decade that will define the future of our planet."</blockquote><h3>Market reaction</h3><p>Clean energy stocks rallied on the news, with the iShares Global Clean Energy ETF rising 4.2% in after-hours trading. Leaders will sign the formal agreement at a ceremony before departing the summit.</p>`},
+  'g7-update1':{cat:'Live Update',title:'Leaders Sign Formal Agreement at Ceremony',meta:['Live update','14:52'],img:'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900&h=400&fit=crop',body:`<p>All seven heads of government added their signatures to the climate accord at a formal ceremony this afternoon. The document will be submitted to the UNFCCC within 30 days for official registration.</p><p>The signing was accompanied by brief statements from each leader. The German Chancellor described the deal as "a threshold crossed." The US President called it "a promise kept to future generations."</p>`},
+  'g7-update2':{cat:'Markets',title:'Clean Energy Stocks Surge 4.2% on G7 Deal News',meta:['Live update','13:30'],img:'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&h=400&fit=crop',body:`<p>Solar and wind energy manufacturers led gains across global markets following confirmation of the G7 climate deal. The iShares Global Clean Energy ETF rose 4.2%, with individual solar manufacturers posting double-digit gains in Asian trading overnight.</p><p>Oil majors fell modestly, though analysts noted the transition timeline spans two decades and would not fundamentally alter near-term fossil fuel economics.</p>`},
+  'g7-update3':{cat:'Reaction',title:'Climate Groups: Most Significant Deal in Ten Years',meta:['Live update','11:15'],img:'https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=900&h=400&fit=crop',body:`<p>Environmental organisations broadly welcomed the G7 commitment, with several describing it as the most significant multilateral climate agreement since the Paris Accord. Greenpeace, WWF, and the Climate Action Network all issued supportive statements within hours of the announcement.</p><p>All groups called for strict accountability mechanisms and transparent reporting, pointing to past pledges that had not been fully honoured.</p>`},
+  'g7-update4':{cat:'Exclusive',title:'Draft Text Confirmed: $500bn to Flow Over 8 Years',meta:['Live update','09:40'],img:'https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=900&h=400&fit=crop',body:`<p>A leaked draft of the climate accord confirmed the $500 billion will be disbursed in phases over eight years, with 65% directed to developing nations. A new multilateral Green Transition Fund will be established under the World Bank to manage disbursement.</p><p>The phased structure was designed to ensure accountability — funding tranches will be contingent on verified implementation milestones rather than released upfront.</p>`},
+  taiwan:{cat:'Asia Pacific',title:'Taiwan Strait Tensions Rise After Three-Day Naval Exercises',meta:['By James Colton','4 hours ago','5 min read'],img:'https://images.unsplash.com/photo-1607453998774-d533f65dac99?w=900&h=400&fit=crop',body:`<p>China's People's Liberation Army concluded three days of large-scale naval and air exercises in the Taiwan Strait, triggering sharp responses from Washington and its regional allies.</p><h3>The exercises</h3><p>Code-named "United Sword-2026B," the operation involved destroyer formations, submarine activity, and 47 PLA aircraft entering Taiwan's Air Defence Identification Zone over three days — an unprecedented figure.</p><blockquote>"The United States will continue to fly, sail, and operate wherever international law allows. We will not be deterred by coercive military posturing." — Pentagon spokesperson</blockquote><h3>Regional response</h3><p>Japan summoned the Chinese ambassador. South Korea called for restraint. Taiwan's president convened an emergency National Security Council meeting. The Taipei stock market fell 2.1% before partially recovering.</p>`},
+  peace:{cat:'Middle East',title:'Peace Talks Resume in Geneva With Promising New Framework',meta:['By Emma Clarke','6 hours ago','4 min read'],img:'https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=900&h=400&fit=crop',body:`<p>Peace negotiators returned to Geneva on Thursday for the first substantive talks in six weeks, with a revised framework that mediators say offers the most realistic pathway to a durable agreement in three years.</p><blockquote>"We've moved from an either/or framework to a both/and framework. That shift removes the most significant structural obstacle." — Lead Norwegian mediator</blockquote><p>A humanitarian corridor agreement — allowing aid convoys unrestricted access to civilian populations — was reached in the preliminary session, the first concrete agreement between parties since February.</p>`},
+  kenya:{cat:'Africa',title:'Solar Revolution Powers Rural Kenya\'s Remarkable Economic Boom',meta:['By Amara Diallo','8 hours ago','6 min read'],img:'https://images.unsplash.com/photo-1580894732444-8ecded7900cd?w=900&h=400&fit=crop',body:`<p>Kenya has become the unlikely global leader in off-grid solar adoption, with 2.4 million rural households now powered by solar systems — lifting incomes by an average of 23%.</p><h3>The numbers</h3><p>School attendance increased 18% where children could study after dark. Maternal mortality fell where clinics gained reliable power for refrigerating vaccines. The economic effects are measurable and extraordinary.</p><blockquote>"When you give a family light after dark, you don't just give them light. You give them time. And time is the foundation of everything else." — Dr. Wanjiru Kamau, University of Nairobi</blockquote>`},
+  india:{cat:'Asia Pacific',title:'India Overtakes Japan to Become World\'s Third Largest Economy',meta:['By Rajesh Kumar','Yesterday','3 min read'],img:'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=900&h=400&fit=crop',body:`<p>IMF data has confirmed that India has overtaken Japan to become the world's third largest economy, driven by a surge in technology exports and strong domestic consumption that has kept growth above 7% for three consecutive years.</p><p>The milestone was widely anticipated but arrived six months ahead of most economist forecasts, driven by a stronger-than-expected Q1 2026 performance. India's GDP now stands at approximately $4.3 trillion, ahead of Japan's $4.1 trillion.</p>`},
+  arctic:{cat:'Climate',title:'Delaware-Sized Arctic Ice Shelf Collapse Stuns Scientists',meta:['By Dr. Yuki Tanaka','Yesterday','5 min read'],img:'https://images.unsplash.com/photo-1488085061387-422e29b40080?w=900&h=400&fit=crop',body:`<p>A section of Arctic ice shelf roughly the size of Delaware has broken free from the main ice mass in an event that scientists say arrived "years ahead of worst-case projections."</p><p>The collapse, detected by satellite imagery on Wednesday, is the largest single calving event recorded since monitoring began. Researchers at the Alfred Wegener Institute described the speed of the event as "alarming" and called for an urgent review of sea level rise projections.</p><blockquote>"We built models based on what we thought was possible. This event tells us we were too conservative." — Dr. Lars Hansen, Arctic Climate Institute</blockquote>`},
+  europe:{cat:'Europe',title:'European Leaders Summit to Address Mounting Migration Crisis',meta:['By Claire Dupont','2 days ago','4 min read'],img:'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=900&h=400&fit=crop',body:`<p>All 27 European Union heads of government gathered in Brussels for an emergency summit on migration policy, with divisions between member states remaining acute despite three days of talks.</p><p>Northern states pushed for stronger external border enforcement; southern states demanded greater burden-sharing for asylum processing. A compromise framework was under discussion Thursday evening but had not been finalised at time of publication.</p>`},
+  displacement:{cat:'Investigation',title:'Record 120 Million People Forcibly Displaced — The Crisis the World Is Ignoring',meta:['By Priya Sharma','Exclusive','10 min read'],img:'https://images.unsplash.com/photo-1601933470096-0e34634ffcde?w=900&h=400&fit=crop',body:`<p>The United Nations High Commissioner for Refugees has confirmed that the number of people forcibly displaced globally has passed 120 million for the first time — a figure that represents 1 in every 66 people on earth.</p><h3>Who they are</h3><p>Of the 120 million, approximately 43 million are classified as refugees — people who have crossed an international border. The remainder are internally displaced: people who have fled their homes but remain within their own country's borders, largely invisible to international systems and funding mechanisms.</p><blockquote>"We keep breaking records nobody wants to break. Every year the number goes up. Every year the political will to address the root causes goes down." — UNHCR Deputy High Commissioner</blockquote><h3>What drives displacement</h3><p>The report identifies three dominant drivers: armed conflict (responsible for 58% of new displacement in 2025), climate-related disasters (24%), and political persecution (18%). Climate displacement in particular is accelerating, driven by flooding, drought, and the increasingly uninhabitable conditions in parts of South Asia, sub-Saharan Africa, and the Pacific Islands.</p>`},
+  op1:{cat:'Analysis',title:'Why the G7 Deal Without China and India May Ultimately Fall Short',meta:['By James Colton','World Affairs Editor'],img:'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900&h=400&fit=crop',body:`<p>The G7 climate deal is a genuine achievement. $500 billion is real money, and the political signal it sends — that the world's richest democracies are willing to pay for the transition — matters beyond the numbers.</p><p>But there is a question that the summit's celebratory atmosphere has somewhat obscured: what does a climate deal accomplish when it does not include the world's two largest emitters?</p><h3>The missing 40%</h3><p>China and India together account for approximately 40% of global CO₂ emissions. The G7 nations — the deal's signatories — account for roughly 25%. Even perfect implementation of the G7 commitment would be overwhelmed by continued emissions growth in non-signatory nations.</p><p>Supporters of the deal argue that G7 leadership will create pressure on China and India to follow. The historical record on this proposition is mixed at best.</p>`},
+  op2:{cat:'Opinion',title:'The Taiwan Strait Is the Most Dangerous Place on Earth Right Now',meta:['By Sarah Mitchell','Senior Correspondent'],img:'https://images.unsplash.com/photo-1607453998774-d533f65dac99?w=900&h=400&fit=crop',body:`<p>When I say the Taiwan Strait is the most dangerous place on earth, I am not being dramatic. I am reading the risk assessments of every serious strategic analyst I know, and I am telling you what they tell each other in private.</p><p>The ingredients for accidental escalation are all present: two militaries conducting operations in close proximity, a compressed decision timeline, and domestic political pressures on both sides that reward toughness and punish restraint.</p><p>What keeps me up at night is not the prospect of a deliberate war. It is the prospect of a misidentified aircraft, a miscommunicated warning, a system error on a Tuesday afternoon that neither side planned for and both sides feel compelled to respond to.</p>`},
+  op3:{cat:'In Depth',title:'The Age of Displacement: How Climate Is Rewriting Migration Patterns',meta:['By Emma Clarke','Investigations Editor'],img:'https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=900&h=400&fit=crop',body:`<p>For most of human history, people moved to find food, work, or safety from violence. Climate migration is different. It is slower, less visible, and — in many respects — harder to respond to politically, because it rarely produces the dramatic images that drive humanitarian action.</p><h3>The slow emergency</h3><p>In Bangladesh, 30 million people live on land that will be partially or wholly submerged within 30 years. They are not fleeing yet. But the decisions being made in coastal villages right now — whether to plant crops, invest in a home, send children to school in the city — are climate migration decisions, even if they are not described that way.</p><p>The political and legal frameworks we have built to manage migration were not designed for this. The 1951 Refugee Convention does not recognise climate as grounds for protection. No major treaty does.</p>`},
+  un:{cat:'Americas',title:'Solar Overtakes Coal in North America for First Time',meta:['10 hours ago','3 min read'],img:'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=900&h=400&fit=crop',body:`<p>Solar energy generation exceeded coal-fired power for the first time in North American history on Wednesday, according to data from the North American Electric Reliability Corporation — a milestone that energy analysts say would have seemed impossible a decade ago.</p><p>The crossover, driven by a record June solar output across the southwestern United States and Canada's growing utility-scale solar capacity, lasted approximately 14 hours before evening demand patterns shifted the balance. But the trend, analysts say, is unmistakable and accelerating.</p>`},
+  china:{cat:'Asia Pacific',title:'China\'s Economy Grows 4.8% — Below Target but Above Forecasts',meta:['12 hours ago','4 min read'],img:'https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=900&h=400&fit=crop',body:`<p>China's economy grew 4.8% in the latest quarter, below the government's official 5% target but ahead of the 4.5% consensus forecast among international economists. The data reflected a mixed picture: strong manufacturing exports offset continued weakness in the domestic property sector.</p><p>The People's Bank of China signalled it would maintain accommodative monetary policy through the remainder of the year, leaving room for a modest rate cut if growth momentum falters in Q3.</p>`},
+  africa2:{cat:'Africa',title:'Rwanda Named Africa\'s Fastest-Growing Tourism Destination',meta:['Yesterday','5 min read'],img:'https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=900&h=400&fit=crop',body:`<p>Rwanda has been named Africa's fastest-growing tourism destination for the third consecutive year, with visitor numbers rising 34% in 2025 and tourism revenue now accounting for 12% of GDP — a figure the government aims to double by 2030.</p><p>The country's reputation for safety, infrastructure quality, and its world-class gorilla trekking experiences have attracted high-spending visitors willing to pay premium prices. Average spend per visitor now exceeds any other African destination.</p>`},
+  nato:{cat:'Europe',title:'NATO Members Agree to Raise Defence Spending Target to 2.5% of GDP',meta:['Yesterday','4 min read'],img:'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=900&h=400&fit=crop',body:`<p>NATO member states have agreed to raise the alliance's defence spending target from 2% to 2.5% of GDP, the most significant change to the benchmark since it was established in 2006. The decision, reached at an extraordinary ministerial meeting in Brussels, reflects sustained pressure from the United States and a changed security environment in Europe.</p><p>Seventeen of 32 member states currently meet the existing 2% target. The higher threshold will be phased in over five years, with a review mechanism to assess progress annually.</p>`},
+};
+
+function openModal(id){
+  const d=MODAL_DATA[id];
+  if(!d)return;
+  document.getElementById('mCat').innerHTML=`<span style="display:inline-block;background:#BB1919;color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px">${d.cat}</span>`;
+  document.getElementById('mTitle').textContent=d.title;
+  document.getElementById('mMeta').innerHTML=d.meta.map(m=>`<span>${m}</span>`).join('');
+  document.getElementById('mImg').src=d.img;
+  document.getElementById('mBody').innerHTML=d.body;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(e){
+  if(e&&e.target!==document.getElementById('modalOverlay')&&e)return;
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow=''}});
+
+function share(p){
+  const url=encodeURIComponent(location.href);
+  const urls={x:`https://twitter.com/intent/tweet?url=${url}`,fb:`https://www.facebook.com/sharer/?u=${url}`,li:`https://www.linkedin.com/sharing/share-offsite/?url=${url}`};
+  if(p==='cp'){navigator.clipboard.writeText(location.href).then(()=>{const b=document.getElementById('cpBtn');b.textContent='✓ Copied!';setTimeout(()=>b.textContent='🔗 Copy Link',2000)});return;}
+  if(urls[p])window.open(urls[p],'_blank','width=600,height=400');
+}
+
+/* ── Scroll fade-in ── */
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.07});
+document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Politics – DailyPulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:wght@300;400;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#BB1919;--red-dark:#8B0000;--black:#0A0A0A;--off-white:#F7F5F2;--light-gray:#EDEBE8;--mid-gray:#9A9693;--dark-gray:#2C2C2C;--accent:#E8A020;--nav-height:52px;--radius:4px;--shadow-sm:0 2px 8px rgba(0,0,0,.08);--shadow-md:0 6px 20px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--off-white);color:var(--black);font-size:15px;line-height:1.5;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%;object-fit:cover}
+
+/* TOPBAR */
+.topbar{background:var(--black);color:#aaa;font-size:11px;letter-spacing:.06em;padding:6px 20px;display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:#aaa;transition:color .2s}.topbar a:hover{color:#fff}
+.topbar-right{display:flex;gap:16px}
+
+/* HEADER */
+header{background:var(--red);padding:0 20px;position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+.header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:var(--nav-height);gap:12px}
+.logo{font-family:'Playfair Display',serif;font-weight:900;font-size:26px;color:#fff;letter-spacing:-.03em;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.logo-icon{background:#fff;color:var(--red);width:34px;height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900}
+nav{display:flex;gap:2px}
+nav a{color:rgba(255,255,255,.85);font-size:13px;font-weight:500;padding:8px 10px;border-radius:var(--radius);transition:all .2s;white-space:nowrap}
+nav a:hover,nav a.active{background:rgba(255,255,255,.18);color:#fff}
+.header-search{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:6px 14px 6px 10px;display:flex;align-items:center;gap:6px;color:#fff;font-size:13px;flex-shrink:0;transition:background .2s}
+.header-search:focus-within{background:rgba(255,255,255,.25)}
+.header-search input{background:none;border:none;outline:none;color:#fff;font-size:13px;width:140px;font-family:inherit}
+.header-search input::placeholder{color:rgba(255,255,255,.6)}
+.hamburger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;background:none;border:none;cursor:pointer;padding:8px;flex-shrink:0;order:-1}
+.hamburger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:transform .3s,opacity .3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.search-toggle{display:none;background:none;border:none;cursor:pointer;color:#fff;padding:8px;flex-shrink:0}
+.mobile-search{display:none;background:var(--red-dark);padding:10px 16px;border-top:1px solid rgba(255,255,255,.15)}
+.mobile-search.open{display:block;animation:slideDown .2s ease}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.mobile-search-inner{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:8px 14px;color:#fff}
+.mobile-search-inner input{flex:1;background:none;border:none;outline:none;color:#fff;font-size:14px;font-family:inherit}
+.mobile-search-inner input::placeholder{color:rgba(255,255,255,.6)}
+.mobile-search-inner button{background:none;border:none;color:rgba(255,255,255,.7);cursor:pointer;font-size:14px}
+
+/* NAV DRAWER */
+.nav-drawer{position:fixed;top:0;left:0;width:280px;height:100vh;background:var(--black);z-index:300;transform:translateX(-100%);transition:transform .3s ease;overflow-y:auto;padding-top:calc(var(--nav-height) + 16px)}
+.nav-drawer.open{transform:translateX(0)}
+.nav-drawer-inner{padding:16px}
+.nav-drawer-inner a{display:block;color:rgba(255,255,255,.85);font-size:16px;font-weight:500;padding:12px 16px;border-radius:var(--radius);transition:background .2s}
+.nav-drawer-inner a:hover,.nav-drawer-inner a.active{background:rgba(255,255,255,.1);color:#fff}
+.nav-drawer-divider{border-top:1px solid #333;margin:12px 0}
+.nav-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:250;display:none;backdrop-filter:blur(2px)}
+.nav-overlay.open{display:block}
+
+/* SECTION BANNER */
+.section-banner{background:linear-gradient(135deg,#0A0A0A 0%,#1a1a2e 60%,#16213e 100%);color:#fff;padding:52px 20px;border-bottom:4px solid var(--red)}
+.section-banner-inner{max-width:1200px;margin:0 auto}
+.section-eyebrow{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.section-banner-title{font-family:'Playfair Display',serif;font-size:56px;font-weight:900;line-height:1;margin-bottom:14px;letter-spacing:-.02em}
+.section-banner-desc{font-size:16px;color:rgba(255,255,255,.68);max-width:520px;line-height:1.65}
+
+/* SUB-NAV */
+.sub-nav{background:#fff;border-bottom:1px solid var(--light-gray);position:sticky;top:var(--nav-height);z-index:100}
+.sub-nav-inner{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;overflow-x:auto;scrollbar-width:none;gap:4px;-webkit-overflow-scrolling:touch}
+.sub-nav-inner::-webkit-scrollbar{display:none}
+.sub-nav-btn{padding:11px 16px;font-size:13px;font-weight:500;color:#555;white-space:nowrap;border:none;background:none;border-bottom:3px solid transparent;cursor:pointer;transition:all .2s;font-family:inherit}
+.sub-nav-btn:hover{color:var(--red)}
+.sub-nav-btn.active{color:var(--red);border-bottom-color:var(--red)}
+
+/* WRAPPER / LAYOUT */
+.wrapper{max-width:1200px;margin:0 auto;padding:0 16px}
+.page-grid{display:grid;grid-template-columns:1fr 300px;gap:32px;padding:28px 0 60px}
+.main-col{min-width:0}
+.side-col{min-width:0}
+
+/* SECTION HEADER */
+.sec-header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--black);padding-bottom:8px;margin-bottom:18px}
+.sec-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;display:flex;align-items:center;gap:10px}
+.sec-title::before{content:'';display:block;width:4px;height:22px;background:var(--red);border-radius:2px}
+.sec-more{font-size:12px;color:var(--red);font-weight:600}.sec-more:hover{text-decoration:underline}
+.sec-note{font-size:11px;color:var(--mid-gray)}
+.results-label{font-size:12px;color:var(--mid-gray)}
+
+/* LEAD CARD */
+.lead-card{background:#fff;border-radius:var(--radius);overflow:hidden;display:grid;grid-template-columns:1fr 420px;margin-bottom:32px;cursor:pointer;transition:box-shadow .2s}
+.lead-card:hover{box-shadow:var(--shadow-md)}
+.lead-img{position:relative;overflow:hidden}
+.lead-img img{height:100%;transition:transform .4s}
+.lead-card:hover .lead-img img{transform:scale(1.03)}
+.live-badge{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:5px;background:var(--red);color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px}
+.live-dot{width:6px;height:6px;background:#fff;border-radius:50%;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.lead-body{padding:28px;display:flex;flex-direction:column;justify-content:center}
+.pill{display:inline-block;background:var(--red);color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px;margin-bottom:12px;width:fit-content}
+.pill-sm{font-size:9px;padding:2px 6px;margin-bottom:8px}
+.lead-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;line-height:1.3;margin-bottom:12px;color:var(--black)}
+.lead-desc{font-size:14px;color:#555;line-height:1.65;margin-bottom:16px}
+.lead-meta{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mid-gray);flex-wrap:wrap}
+.author-avatar{width:32px;height:32px;border-radius:50%;flex-shrink:0;object-fit:cover}
+.reading-chip{background:var(--light-gray);color:#666;font-size:10px;padding:2px 7px;border-radius:10px;font-weight:500}
+
+/* STORIES GRID */
+.stories-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:24px}
+.story-card{background:#fff;border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:box-shadow .2s,transform .2s}
+.story-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.story-card.hidden{display:none}
+.story-img{overflow:hidden;aspect-ratio:16/9}
+.story-img img{height:100%;transition:transform .4s}
+.story-card:hover .story-img img{transform:scale(1.04)}
+.story-body{padding:14px}
+.story-title{font-family:'Source Serif 4',serif;font-size:14px;font-weight:600;line-height:1.4;margin-bottom:7px;color:var(--black)}
+.story-desc{font-size:12px;color:#666;line-height:1.5;margin-bottom:10px}
+.story-meta{font-size:11px;color:var(--mid-gray);display:flex;gap:10px;flex-wrap:wrap}
+
+/* LOAD MORE */
+.load-more-wrap{display:flex;justify-content:center;padding:8px 0 28px}
+.load-more-btn{padding:12px 36px;background:#fff;border:2px solid var(--black);border-radius:3px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:.04em;transition:all .2s}
+.load-more-btn:hover{background:var(--black);color:#fff}
+.load-more-btn:disabled{opacity:.4;pointer-events:none}
+
+/* OPINION ROW */
+.opinion-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px}
+.opinion-card{background:#fff;border-radius:var(--radius);padding:16px;display:flex;gap:12px;cursor:pointer;transition:box-shadow .2s}
+.opinion-card:hover{box-shadow:var(--shadow-md)}
+.opinion-author-img{width:52px;height:52px;border-radius:50%;flex-shrink:0;object-fit:cover}
+.opinion-tag{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
+.opinion-title{font-family:'Source Serif 4',serif;font-size:13px;font-weight:600;line-height:1.4;margin-bottom:6px;color:var(--black)}
+.opinion-byline{font-size:11px;color:var(--mid-gray)}
+
+/* POLL TRACKER */
+.poll-tracker{background:#fff;border-radius:var(--radius);padding:24px;margin-bottom:32px}
+.poll-grid{display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
+.poll-party{display:grid;grid-template-columns:110px 1fr 40px 50px;align-items:center;gap:12px}
+.poll-name{font-size:13px;font-weight:600}
+.poll-bar-wrap{background:var(--light-gray);border-radius:4px;height:10px;overflow:hidden}
+.poll-bar{height:100%;border-radius:4px;transition:width 1s ease}
+.poll-pct{font-size:13px;font-weight:700;text-align:right}
+.poll-change{font-size:11px;font-weight:600;text-align:right}
+.poll-change.up{color:#2a7a2a}.poll-change.down{color:var(--red)}.poll-change.neutral{color:var(--mid-gray)}
+.poll-note{font-size:11px;color:var(--mid-gray);border-top:1px solid var(--light-gray);padding-top:10px;margin-top:4px}
+
+/* SIDEBAR */
+.sidebar-widget{margin-bottom:28px}
+.widget-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;border-left:3px solid var(--red);padding-left:10px;margin-bottom:14px}
+
+/* CALENDAR */
+.cal-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--light-gray)}
+.cal-item:last-child{border-bottom:none}
+.cal-item.today .cal-date{background:var(--red)}
+.cal-item.today .cal-day,.cal-item.today .cal-month{color:#fff}
+.cal-date{display:flex;flex-direction:column;align-items:center;justify-content:center;width:44px;height:44px;background:var(--light-gray);border-radius:6px;flex-shrink:0}
+.cal-day{font-family:'Playfair Display',serif;font-size:18px;font-weight:900;line-height:1;color:var(--black)}
+.cal-month{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mid-gray)}
+.cal-event{font-size:13px;font-weight:600;line-height:1.35;margin-bottom:3px}
+.cal-meta{font-size:11px;color:var(--mid-gray)}
+
+/* MOST READ */
+.mr-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--light-gray);cursor:pointer;align-items:flex-start}
+.mr-item:last-child{border-bottom:none}
+.mr-item:hover .mr-title{color:var(--red)}
+.mr-rank{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--red);flex-shrink:0;line-height:1;width:24px;text-align:center}
+.mr-title{font-size:13px;font-weight:500;line-height:1.4;transition:color .2s}
+
+/* KEY FIGURES */
+.figure-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--light-gray);cursor:pointer}
+.figure-item:last-child{border-bottom:none}
+.figure-item img{width:44px;height:44px;border-radius:50%;flex-shrink:0;object-fit:cover}
+.figure-body{flex:1}
+.figure-name{font-size:13px;font-weight:700;margin-bottom:2px}
+.figure-role{font-size:11px;color:var(--mid-gray)}
+.figure-badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:10px;white-space:nowrap;flex-shrink:0}
+.figure-badge.crisis{background:#fde8e8;color:#c53030}
+.figure-badge.rising{background:#e6ffed;color:#276749}
+.figure-badge.pressure{background:#fefcbf;color:#744210}
+.figure-badge.steady{background:var(--light-gray);color:var(--dark-gray)}
+
+/* NEWSLETTER */
+.newsletter-widget{background:var(--black);border-radius:6px;padding:18px;color:#fff}
+.nl-icon{font-size:28px;margin-bottom:8px}
+.newsletter-widget h3{font-family:'Playfair Display',serif;font-size:16px;margin-bottom:8px}
+.newsletter-widget p{font-size:12px;color:#aaa;margin-bottom:14px}
+.nl-input{width:100%;padding:9px 12px;border:1px solid #444;border-radius:var(--radius);background:#1a1a1a;color:#fff;font-size:13px;margin-bottom:8px;outline:none;font-family:inherit;transition:border-color .2s}
+.nl-input:focus{border-color:var(--red)}
+.btn-red{background:var(--red);color:#fff;border:none;padding:9px 16px;border-radius:var(--radius);font-size:13px;font-weight:600;cursor:pointer;width:100%;font-family:inherit;transition:background .2s}
+.btn-red:hover{background:var(--red-dark)}
+.ad-placeholder{background:var(--light-gray);border-radius:var(--radius);height:250px;display:flex;align-items:center;justify-content:center;color:var(--mid-gray);font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:1px dashed #ccc}
+
+/* FADE UP */
+.fade-up{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* BACK TO TOP */
+.back-to-top{position:fixed;bottom:24px;right:24px;width:44px;height:44px;background:var(--red);color:#fff;border:none;border-radius:50%;font-size:18px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:var(--shadow-md);z-index:150;transition:background .2s,transform .2s}
+.back-to-top.visible{display:flex}
+.back-to-top:hover{background:var(--red-dark);transform:translateY(-2px)}
+
+/* FOOTER */
+footer{background:var(--black);color:#888;margin-top:40px}
+.footer-main{max-width:1200px;margin:0 auto;padding:36px 16px 24px;display:grid;grid-template-columns:220px 1fr 1fr 1fr;gap:32px}
+.footer-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:#fff;margin-bottom:10px}
+.footer-tagline{font-size:12px;line-height:1.6;margin-bottom:16px}
+.footer-socials{display:flex;gap:10px}
+.social-btn{width:32px;height:32px;background:#222;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;transition:background .2s}
+.social-btn:hover{background:var(--red);color:#fff}
+.footer-col h4{color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.footer-col a{display:block;font-size:12px;color:#777;margin-bottom:8px;transition:color .2s}
+.footer-col a:hover,.footer-col a.active-link{color:#fff}
+.footer-bottom{border-top:1px solid #222;max-width:1200px;margin:0 auto;padding:16px;display:flex;justify-content:space-between;font-size:11px;flex-wrap:wrap;gap:8px}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .page-grid{grid-template-columns:1fr 260px;gap:24px}
+  .lead-card{grid-template-columns:1fr 340px}
+  .section-banner-title{font-size:44px}
+  .footer-main{grid-template-columns:180px 1fr 1fr 1fr;gap:20px}
+}
+@media(max-width:900px){
+  nav{display:none}.hamburger{display:flex}.header-search{display:none}.search-toggle{display:flex}
+  .logo{font-size:22px}
+  .lead-card{grid-template-columns:1fr}
+  .lead-img{aspect-ratio:16/9}
+  .lead-body{padding:20px}
+  .stories-grid{grid-template-columns:repeat(2,1fr)}
+  .opinion-row{grid-template-columns:1fr 1fr}
+  .page-grid{grid-template-columns:1fr}
+  .side-col{order:-1;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .sidebar-widget{margin-bottom:0}
+  .footer-main{grid-template-columns:1fr 1fr}
+  .footer-brand{grid-column:1/-1}
+  .poll-party{grid-template-columns:90px 1fr 36px 44px}
+}
+@media(max-width:768px){
+  .section-banner-title{font-size:34px}
+  .section-banner{padding:32px 16px}
+  .opinion-row{grid-template-columns:1fr}
+  .side-col{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .stories-grid{grid-template-columns:1fr}
+  .section-banner-title{font-size:28px}
+  .lead-title{font-size:20px}
+  .poll-party{grid-template-columns:80px 1fr 32px 40px;gap:8px}
+  .footer-main{grid-template-columns:1fr}
+  .footer-col{display:none}
+  .footer-col:first-of-type{display:block}
+}
+@media(max-width:480px){
+  .wrapper{padding:0 12px}header{padding:0 12px}
+  .section-banner-title{font-size:24px}
+  .sub-nav-btn{padding:10px 12px;font-size:12px}
+}
+@media(hover:none){
+  .story-card:hover{transform:none;box-shadow:none}
+  .lead-card:hover .lead-img img{transform:none}
+}
+</style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <span id="datetime"></span>
+    <div class="topbar-right">
+      <a href="../html/login.html">Sign In</a>
+      <a href="../html/login.html">Subscribe</a>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="../index.html" class="logo">
+        <div class="logo-icon">DP</div>DailyPulse
+      </a>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="#">World</a>
+        <a href="#" class="active">Politics</a>
+        <a href="#">Tech</a>
+        <a href="#">Business</a>
+        <a href="#">Science</a>
+        <a href="#">Culture</a>
+        <a href="#">Sport</a>
+      </nav>
+      <div class="header-search">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search politics…" id="searchInput">
+      </div>
+      <button class="search-toggle" id="searchToggle">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+    </div>
+    <div class="mobile-search" id="mobileSearch">
+      <div class="mobile-search-inner">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search politics…" id="mobileSearchInput">
+        <button id="mobileSearchClose">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAV DRAWER -->
+  <div class="nav-drawer" id="navDrawer">
+    <div class="nav-drawer-inner">
+      <a href="../index.html">Home</a>
+      <a href="#">World</a><a href="#" class="active">Politics</a>
+      <a href="#">Tech</a><a href="#">Business</a>
+      <a href="#">Science</a><a href="#">Culture</a><a href="#">Sport</a>
+      <div class="nav-drawer-divider"></div>
+      <a href="../html/login.html">Sign In</a>
+      <a href="../html/login.html">Subscribe</a>
+    </div>
+  </div>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <!-- SECTION BANNER -->
+  <div class="section-banner">
+    <div class="section-banner-inner">
+      <div class="section-eyebrow">Section</div>
+      <h1 class="section-banner-title">Politics</h1>
+      <p class="section-banner-desc">In-depth coverage of government, elections, policy, and the forces shaping our democracies.</p>
+    </div>
+  </div>
+
+  <!-- SUB-NAV -->
+  <div class="sub-nav">
+    <div class="sub-nav-inner">
+      <button class="sub-nav-btn active" data-filter="all">All</button>
+      <button class="sub-nav-btn" data-filter="elections">Elections</button>
+      <button class="sub-nav-btn" data-filter="parliament">Parliament</button>
+      <button class="sub-nav-btn" data-filter="policy">Policy</button>
+      <button class="sub-nav-btn" data-filter="foreign">Foreign Affairs</button>
+      <button class="sub-nav-btn" data-filter="analysis">Analysis</button>
+    </div>
+  </div>
+
+  <div class="wrapper">
+    <div class="page-grid">
+
+      <!-- MAIN -->
+      <main class="main-col">
+
+        <!-- LEAD STORY -->
+        <div class="fade-up">
+          <div class="sec-header"><div class="sec-title">Lead Story</div></div>
+          <div class="lead-card" data-cat="parliament">
+            <div class="lead-img">
+              <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800&h=480&fit=crop" alt="">
+              <span class="live-badge"><span class="live-dot"></span>Live</span>
+            </div>
+            <div class="lead-body">
+              <div class="pill">Parliament</div>
+              <h2 class="lead-title">Prime Minister Faces Confidence Vote After Budget Fallout</h2>
+              <p class="lead-desc">Opposition parties from across the spectrum have united to table the motion, with a vote expected before end of next week. Government whips worked through the night to secure backbench support.</p>
+              <div class="lead-meta">
+                <img class="author-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop&crop=face" alt="">
+                <span>By Rebecca Walsh</span><span>·</span><span>2 hours ago</span>
+                <span class="reading-chip">4 min read</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LATEST STORIES -->
+        <div class="fade-up">
+          <div class="sec-header">
+            <div class="sec-title">Latest</div>
+            <span class="results-label" id="resultsLabel">12 stories</span>
+          </div>
+          <div class="stories-grid" id="storiesGrid">
+            <div class="story-card" data-cat="elections"><div class="story-img"><img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=500&h=300&fit=crop" alt=""></div><div class="story-body"><div class="pill pill-sm">Elections</div><div class="story-title">National Election Polling Shows Three-Way Tie With Six Weeks to Go</div><div class="story-desc">New data from four polling firms puts the race in uncharted territory ahead of the most closely watched vote in a generation.</div><div class="story-meta"><span>4h ago</span><span class="reading-chip">5 min</span></div></div></div>
+            <div class="story-card" data-cat="policy"><div class="story-img"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=500&h=300&fit=crop" alt=""></div><div class="story-body"><div class="pill pill-sm">Policy</div><div class="story-title">New Housing Bill Would Build One Million Homes by 2030</div><div class="story-desc">The government's flagship housing reform faces fierce opposition from planning authorities and rural councils.</div><div class="story-meta"><span>5h ago</span><span class="reading-chip">4 min</span></div></div></div>
+            <div class="story-card" data-cat="foreign"><div class="story-img"><img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=500&h=300&fit=crop" alt=""></div><div class="story-body"><div class="pill pill-sm">Foreign Affairs</div><div class="story-title">Foreign Secretary Calls Emergency Talks After Diplomatic Expulsion</div><div class="story-desc">Relations deteriorate rapidly after a tit-for-tat expulsion of diplomats over alleged espionage activities.</div><div class="story-meta"><span>6h ago</span><span class="reading-chip">3 min</span></div></div></div>
+            <div class="story-card" data-cat="analysis"><div class="story-img"><img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=500&h=300&fit=crop" alt=""></div><div class="story-body"><div class="pill pill-sm">Analysis</div><div class="story-title">What the Confidence Vote Means for the Next 18 Months</div><div class="story-desc">Even if the government survives, the political damage could define the remaining term. Our political editor analyses every scenario.</div><div class="story-meta"><span>7h ago</span><span class="reading-chip">8 min</span></div></div></div>
+            <div class="story-card" data-cat="parliament"><div class="story-img"><img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=500&h=300&fit=crop" alt=""></div><div class="story-body"><div class="pill pill-sm">Parliament</div><div class="story-title">Speaker Rules Three Government Amendments Out of Order</div><div class="story-desc">The ruling triggers constitutional crisis warnings as ministers consider next steps for the stalled Finance Bill.</div><div class="story-meta"><span>9h ago</span><span class="reading-chip">3 min</span></div></div></div>
+            <div class="story-card" data-cat="elections"><div class="story-img"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=500&h=300&fit=crop" alt=""></div><div class="story-body"><div class="pill pill-sm">Elections</div><div class="story-title">By-Election Shock as Opposition Takes Safe Government Seat</div><div class="story-desc">A 14,000 majority overturned in what analysts are calling the most significant by-election result in over a decade.</div><div class="story-meta"><span>11h ago</span><span class="reading-chip">4 min</span></div></div></div>
+            <div class="story-card" data-cat="policy"><div class="story-img"><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=500&h=300&fit=crop" alt=""></div><div class="story-body"><div class="pill pill-sm">Policy</div><div class="story-title">NHS Reform Plan Leaked: 40 Hospitals Earmarked for Merger</div><div class="story-desc">A draft government document reveals controversial consolidation plans that could reshape regional healthcare.</div><div class="story-meta"><span>Yesterday</span><span class="reading-chip">6 min</span></div></div></div>
+            <div class="story-card" data-cat="foreign"><div class="story-img"><img src="https://images.unsplash.com/photo-1559526324-593bc073d938?w=500&h=300&fit=crop" alt=""></div><div class="story-body"><div class="pill pill-sm">Foreign Affairs</div><div class="story-title">Trade Talks With US Restart After 18-Month Stalemate</div><div class="story-desc">Senior negotiators confirmed the resumption of formal discussions with a new framework focused on digital trade and agriculture.</div><div class="story-meta"><span>Yesterday</span><span class="reading-chip">5 min</span></div></div></div>
+            <div class="story-card" data-cat="analysis"><div class="story-img"><img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500&h=300&fit=crop" alt=""></div><div class="story-body"><div class="pill pill-sm">Analysis</div><div class="story-title">How the Chancellor Lost the Room — and What Comes Next</div><div class="story-desc">A forensic look at decisions that turned a majority government into a political crisis within one budget cycle.</div><div class="story-meta"><span>2 days ago</span><span class="reading-chip">10 min</span></div></div></div>
+            <div class="story-card" data-cat="parliament"><div class="story-img"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=500&h=300&fit=crop" alt=""></div><div class="story-body"><div class="pill pill-sm">Parliament</div><div class="story-title">Lords Reject Key Clause of Online Safety Amendment Bill</div><div class="story-desc">The upper chamber votes 214 to 189 to remove a controversial provision critics said would undermine encryption.</div><div class="story-meta"><span>2 days ago</span><span class="reading-chip">4 min</span></div></div></div>
+            <div class="story-card" data-cat="elections"><div class="story-img"><img src="https://images.unsplash.com/photo-1494172961521-33799ddd43a5?w=500&h=300&fit=crop" alt=""></div><div class="story-body"><div class="pill pill-sm">Elections</div><div class="story-title">Opposition Leader Unveils Economic Plan Ahead of Election Campaign</div><div class="story-desc">A 47-page document outlines spending commitments, tax reforms, and a ten-year infrastructure investment programme.</div><div class="story-meta"><span>3 days ago</span><span class="reading-chip">5 min</span></div></div></div>
+            <div class="story-card" data-cat="policy"><div class="story-img"><img src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?w=500&h=300&fit=crop" alt=""></div><div class="story-body"><div class="pill pill-sm">Policy</div><div class="story-title">Benefits Overhaul: Two Million Households Face New Means Test</div><div class="story-desc">The welfare reform proposal would require recipients to complete regular income and assets reviews under revised Universal Credit.</div><div class="story-meta"><span>3 days ago</span><span class="reading-chip">6 min</span></div></div></div>
+          </div>
+          <div class="load-more-wrap fade-up">
+            <button class="load-more-btn" id="loadMoreBtn">Load More Stories</button>
+          </div>
+        </div>
+
+        <!-- OPINION -->
+        <div class="fade-up" style="margin-top:8px">
+          <div class="sec-header">
+            <div class="sec-title">Opinion &amp; Analysis</div>
+            <a href="#" class="sec-more">More opinion →</a>
+          </div>
+          <div class="opinion-row">
+            <div class="opinion-card"><img class="opinion-author-img" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face" alt=""><div class="opinion-body"><div class="opinion-tag">Comment</div><div class="opinion-title">The Government Has Lost Its Economic Narrative — and That's Unrecoverable</div><div class="opinion-byline">Tom Hargreaves, Political Editor</div></div></div>
+            <div class="opinion-card"><img class="opinion-author-img" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=80&h=80&fit=crop&crop=face" alt=""><div class="opinion-body"><div class="opinion-tag">Analysis</div><div class="opinion-title">Why Backbenchers Are the Real Power Brokers This Parliament</div><div class="opinion-byline">Dr. Clare Sutton, Constitutional Affairs</div></div></div>
+            <div class="opinion-card"><img class="opinion-author-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt=""><div class="opinion-body"><div class="opinion-tag">Debate</div><div class="opinion-title">Electoral Reform Is Now Inevitable — the Only Question Is When</div><div class="opinion-byline">Prof. James Okafor, Electoral Studies</div></div></div>
+          </div>
+        </div>
+
+        <!-- POLL TRACKER -->
+        <div class="fade-up poll-tracker">
+          <div class="sec-header">
+            <div class="sec-title">Poll Tracker</div>
+            <span class="sec-note">Updated daily · Aggregate of 6 firms</span>
+          </div>
+          <div class="poll-grid">
+            <div class="poll-party"><div class="poll-name">Labour</div><div class="poll-bar-wrap"><div class="poll-bar" style="width:38%;background:#E4003B"></div></div><div class="poll-pct">38%</div><div class="poll-change up">▲ 2</div></div>
+            <div class="poll-party"><div class="poll-name">Conservative</div><div class="poll-bar-wrap"><div class="poll-bar" style="width:26%;background:#0087DC"></div></div><div class="poll-pct">26%</div><div class="poll-change down">▼ 3</div></div>
+            <div class="poll-party"><div class="poll-name">Lib Dem</div><div class="poll-bar-wrap"><div class="poll-bar" style="width:18%;background:#FAA61A"></div></div><div class="poll-pct">18%</div><div class="poll-change up">▲ 1</div></div>
+            <div class="poll-party"><div class="poll-name">Green</div><div class="poll-bar-wrap"><div class="poll-bar" style="width:9%;background:#02A95B"></div></div><div class="poll-pct">9%</div><div class="poll-change neutral">–</div></div>
+            <div class="poll-party"><div class="poll-name">Reform</div><div class="poll-bar-wrap"><div class="poll-bar" style="width:7%;background:#12B6CF"></div></div><div class="poll-pct">7%</div><div class="poll-change up">▲ 1</div></div>
+            <div class="poll-party"><div class="poll-name">Other</div><div class="poll-bar-wrap"><div class="poll-bar" style="width:2%;background:#aaa"></div></div><div class="poll-pct">2%</div><div class="poll-change neutral">–</div></div>
+          </div>
+          <div class="poll-note">Last updated: Saturday 6 June 2026 · Margin of error ±2%</div>
+        </div>
+
+      </main>
+
+      <!-- SIDEBAR -->
+      <aside class="side-col">
+
+        <div class="sidebar-widget fade-up">
+          <div class="widget-title">Political Calendar</div>
+          <div class="calendar-list">
+            <div class="cal-item today"><div class="cal-date"><span class="cal-day">6</span><span class="cal-month">Jun</span></div><div class="cal-body"><div class="cal-event">Emergency PMQs on Confidence Motion</div><div class="cal-meta">House of Commons · 12:00 BST</div></div></div>
+            <div class="cal-item"><div class="cal-date"><span class="cal-day">9</span><span class="cal-month">Jun</span></div><div class="cal-body"><div class="cal-event">Confidence Vote — Full House Debate</div><div class="cal-meta">Parliament · All day</div></div></div>
+            <div class="cal-item"><div class="cal-date"><span class="cal-day">12</span><span class="cal-month">Jun</span></div><div class="cal-body"><div class="cal-event">US–UK Trade Talks Round 2</div><div class="cal-meta">Washington DC</div></div></div>
+            <div class="cal-item"><div class="cal-date"><span class="cal-day">18</span><span class="cal-month">Jun</span></div><div class="cal-body"><div class="cal-event">Party Conference — Opposition</div><div class="cal-meta">Manchester Central · 3 days</div></div></div>
+            <div class="cal-item"><div class="cal-date"><span class="cal-day">24</span><span class="cal-month">Jun</span></div><div class="cal-body"><div class="cal-event">Budget Autumn Statement Pre-Brief</div><div class="cal-meta">HM Treasury · 09:30 BST</div></div></div>
+          </div>
+        </div>
+
+        <div class="sidebar-widget fade-up">
+          <div class="widget-title">Most Read</div>
+          <div class="most-read-list">
+            <div class="mr-item"><span class="mr-rank">1</span><span class="mr-title">PM confidence vote: everything you need to know</span></div>
+            <div class="mr-item"><span class="mr-rank">2</span><span class="mr-title">The five backbenchers who could decide the government's fate</span></div>
+            <div class="mr-item"><span class="mr-rank">3</span><span class="mr-title">Election poll tracker: where every party stands right now</span></div>
+            <div class="mr-item"><span class="mr-rank">4</span><span class="mr-title">Housing bill: what does it mean for your area?</span></div>
+            <div class="mr-item"><span class="mr-rank">5</span><span class="mr-title">NHS merger plans — full leaked document analysis</span></div>
+          </div>
+        </div>
+
+        <div class="sidebar-widget fade-up">
+          <div class="widget-title">Key Figures</div>
+          <div class="figures-list">
+            <div class="figure-item"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=60&h=60&fit=crop&crop=face" alt=""><div class="figure-body"><div class="figure-name">James Hartley</div><div class="figure-role">Prime Minister</div></div><div class="figure-badge crisis">In Crisis</div></div>
+            <div class="figure-item"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=60&h=60&fit=crop&crop=face" alt=""><div class="figure-body"><div class="figure-name">Sarah Okonkwo</div><div class="figure-role">Leader of the Opposition</div></div><div class="figure-badge rising">Rising</div></div>
+            <div class="figure-item"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=60&h=60&fit=crop&crop=face" alt=""><div class="figure-body"><div class="figure-name">David Marsh</div><div class="figure-role">Chancellor of the Exchequer</div></div><div class="figure-badge pressure">Under Pressure</div></div>
+            <div class="figure-item"><img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=60&h=60&fit=crop&crop=face" alt=""><div class="figure-body"><div class="figure-name">Linda Pearce</div><div class="figure-role">Home Secretary</div></div><div class="figure-badge steady">Steady</div></div>
+          </div>
+        </div>
+
+        <div class="sidebar-widget fade-up">
+          <div class="newsletter-widget">
+            <div class="nl-icon">🏛️</div>
+            <h3>Politics Briefing</h3>
+            <p>Westminster's biggest stories every weekday morning at 7am.</p>
+            <input class="nl-input" type="email" placeholder="your@email.com" id="emailInput">
+            <button class="btn-red" id="subscribeBtn">Subscribe Free</button>
+          </div>
+        </div>
+
+        <div class="sidebar-widget fade-up">
+          <div class="ad-placeholder">Advertisement</div>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="backToTop">↑</button>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="footer-logo">DailyPulse</div>
+        <div class="footer-tagline">Independent journalism that informs, challenges, and connects the world since 1995.</div>
+        <div class="footer-socials"><div class="social-btn">𝕏</div><div class="social-btn">f</div><div class="social-btn">in</div><div class="social-btn">▶</div></div>
+      </div>
+      <div class="footer-col"><h4>News</h4><a href="../index.html">Home</a><a href="#">World</a><a href="#" class="active-link">Politics</a><a href="#">Business</a></div>
+      <div class="footer-col"><h4>Politics</h4><a href="#">Elections</a><a href="#">Parliament</a><a href="#">Policy</a><a href="#">Foreign Affairs</a></div>
+      <div class="footer-col"><h4>About</h4><a href="#">About Us</a><a href="#">Privacy Policy</a><a href="#">Advertise</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DailyPulse Ltd. All rights reserved.</span>
+      <span>Terms · Privacy · Cookies · Accessibility</span>
+    </div>
+  </footer>
+
+<script>
+/* DATETIME */
+const dtEl=document.getElementById('datetime');
+if(dtEl)dtEl.textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+/* FADE IN */
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:0.08});
+document.querySelectorAll('.fade-up').forEach((el,i)=>{el.style.transitionDelay=i*50+'ms';obs.observe(el);});
+
+/* HAMBURGER */
+const ham=document.getElementById('hamburger'),drawer=document.getElementById('navDrawer'),ov=document.getElementById('navOverlay');
+function openD(){ham.classList.add('open');drawer.classList.add('open');ov.classList.add('open');document.body.style.overflow='hidden';}
+function closeD(){ham.classList.remove('open');drawer.classList.remove('open');ov.classList.remove('open');document.body.style.overflow='';}
+ham.addEventListener('click',()=>ham.classList.contains('open')?closeD():openD());
+ov.addEventListener('click',closeD);
+document.querySelectorAll('.nav-drawer-inner a').forEach(a=>a.addEventListener('click',closeD));
+
+/* MOBILE SEARCH */
+const stog=document.getElementById('searchToggle'),ms=document.getElementById('mobileSearch'),msc=document.getElementById('mobileSearchClose'),msi=document.getElementById('mobileSearchInput');
+stog.addEventListener('click',()=>{ms.classList.toggle('open');if(ms.classList.contains('open'))msi.focus();});
+msc.addEventListener('click',()=>ms.classList.remove('open'));
+
+/* SUB-NAV FILTER */
+const cards=document.querySelectorAll('#storiesGrid .story-card');
+const label=document.getElementById('resultsLabel');
+document.querySelectorAll('.sub-nav-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.sub-nav-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f=btn.dataset.filter;
+    let count=0;
+    cards.forEach(c=>{const show=f==='all'||c.dataset.cat===f;c.classList.toggle('hidden',!show);if(show)count++;});
+    label.textContent=f==='all'?`${cards.length} stories`:`${count} ${f} stories`;
+  });
+});
+
+/* LOAD MORE */
+const extra=[
+  {cat:'elections',img:'https://images.unsplash.com/photo-1494172961521-33799ddd43a5?w=500&h=300&fit=crop',title:'Regional Mayors Break With Party Over Housing Targets',desc:'Four metropolitan mayors issue joint statement rejecting central government housing mandates.',time:'4 days ago',read:'4 min'},
+  {cat:'policy',img:'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?w=500&h=300&fit=crop',title:'Energy Price Cap Extended for Another Six Months',desc:'Households will continue to benefit from the current limits as wholesale gas prices remain volatile.',time:'4 days ago',read:'3 min'},
+  {cat:'analysis',img:'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500&h=300&fit=crop',title:'Three Things That Could Still Save This Government',desc:'Our political editor outlines the narrow but real paths to recovery ahead of the confidence vote.',time:'5 days ago',read:'7 min'},
+];
+const lmBtn=document.getElementById('loadMoreBtn'),grid=document.getElementById('storiesGrid');
+lmBtn.addEventListener('click',()=>{
+  lmBtn.textContent='Loading…';lmBtn.disabled=true;
+  setTimeout(()=>{
+    extra.forEach(a=>{
+      const card=document.createElement('div');
+      card.className='story-card';card.dataset.cat=a.cat;
+      card.innerHTML=`<div class="story-img"><img src="${a.img}" alt=""></div><div class="story-body"><div class="pill pill-sm">${a.cat.charAt(0).toUpperCase()+a.cat.slice(1)}</div><div class="story-title">${a.title}</div><div class="story-desc">${a.desc}</div><div class="story-meta"><span>${a.time}</span><span class="reading-chip">${a.read}</span></div></div>`;
+      card.style.opacity='0';card.style.transform='translateY(16px)';
+      grid.appendChild(card);
+      requestAnimationFrame(()=>{card.style.transition='opacity .4s,transform .4s';card.style.opacity='1';card.style.transform='';});
+    });
+    lmBtn.textContent='No More Stories';lmBtn.style.opacity='.4';
+  },800);
+});
+
+/* NEWSLETTER */
+const subBtn=document.getElementById('subscribeBtn'),emailIn=document.getElementById('emailInput');
+subBtn.addEventListener('click',()=>{
+  const v=emailIn.value.trim();
+  if(v.includes('@')&&v.includes('.')){emailIn.value='✓ Subscribed!';emailIn.style.color='#4caf50';emailIn.style.borderColor='#4caf50';emailIn.disabled=true;subBtn.textContent='Subscribed ✓';subBtn.style.background='#2a7a2a';}
+  else{emailIn.style.borderColor='#BB1919';emailIn.placeholder='Enter a valid email';emailIn.value='';emailIn.focus();}
+});
+
+/* BACK TO TOP */
+const btt=document.getElementById('backToTop');
+window.addEventListener('scroll',()=>btt.classList.toggle('visible',scrollY>400),{passive:true});
+btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+/* ESCAPE */
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeD();ms.classList.remove('open');}});
+</script>
+</body>
+</html>

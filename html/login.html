@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In – DailyPulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:wght@300;400;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <span id="datetime"></span>
+    <div class="topbar-right">
+      <a href="../index.html">Back to Home</a>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="../index.html" class="logo">
+        <div class="logo-icon">DP</div>
+        DailyPulse
+      </a>
+      <div class="header-links">
+        <span class="header-hint" id="headerHint">Don't have an account?</span>
+        <button class="header-switch-btn" id="headerSwitchBtn">Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="auth-main">
+
+    <!-- LEFT PANEL — Branding -->
+    <div class="auth-left">
+      <div class="auth-left-inner">
+        <div class="auth-brand-title">Independent journalism<br>you can trust.</div>
+        <p class="auth-brand-sub">Join millions of readers who start their day with DailyPulse. Get unlimited access to breaking news, in-depth analysis, and exclusive investigations.</p>
+        <div class="auth-benefits">
+          <div class="benefit-item">
+            <div class="benefit-icon">📰</div>
+            <div class="benefit-text">
+              <strong>Unlimited articles</strong>
+              <span>Read every story, every day, with no paywall.</span>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">🔔</div>
+            <div class="benefit-text">
+              <strong>Breaking news alerts</strong>
+              <span>Be first to know when big stories break.</span>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">📬</div>
+            <div class="benefit-text">
+              <strong>Daily newsletters</strong>
+              <span>Curated briefings delivered to your inbox.</span>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">🎙️</div>
+            <div class="benefit-text">
+              <strong>Podcasts & video</strong>
+              <span>Exclusive audio and visual journalism.</span>
+            </div>
+          </div>
+        </div>
+        <div class="auth-quote">
+          <p>"DailyPulse is the first thing I read every morning. Trustworthy, sharp, essential."</p>
+          <cite>— Sophia L., subscriber since 2021</cite>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL — Forms -->
+    <div class="auth-right">
+      <div class="auth-card">
+
+        <!-- TABS -->
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tabSignIn" data-tab="signin">Sign In</button>
+          <button class="auth-tab" id="tabSignUp" data-tab="signup">Create Account</button>
+        </div>
+
+        <!-- ── SIGN IN FORM ── -->
+        <div class="auth-form" id="formSignIn">
+          <div class="form-title">Welcome back</div>
+          <div class="form-subtitle">Sign in to your DailyPulse account</div>
+
+          <!-- SOCIAL LOGIN -->
+          <div class="social-login">
+            <button class="social-btn-auth google" id="googleSignIn">
+              <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+              Continue with Google
+            </button>
+            <button class="social-btn-auth apple" id="appleSignIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              Continue with Apple
+            </button>
+          </div>
+
+          <div class="divider"><span>or sign in with email</span></div>
+
+          <div class="form-group" id="siEmailGroup">
+            <label for="siEmail">Email address</label>
+            <div class="input-wrap">
+              <svg class="input-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+              <input type="email" id="siEmail" placeholder="your@email.com" autocomplete="email">
+            </div>
+            <span class="field-error" id="siEmailError"></span>
+          </div>
+
+          <div class="form-group" id="siPasswordGroup">
+            <label for="siPassword">
+              Password
+              <a href="#" class="forgot-link" id="forgotLink">Forgot password?</a>
+            </label>
+            <div class="input-wrap">
+              <svg class="input-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input type="password" id="siPassword" placeholder="Enter your password" autocomplete="current-password">
+              <button class="toggle-password" data-target="siPassword" type="button" aria-label="Show password">
+                <svg class="eye-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <span class="field-error" id="siPasswordError"></span>
+          </div>
+
+          <div class="form-check">
+            <input type="checkbox" id="rememberMe">
+            <label for="rememberMe">Keep me signed in for 30 days</label>
+          </div>
+
+          <button class="btn-submit" id="signInBtn">
+            <span class="btn-text">Sign In</span>
+            <span class="btn-spinner" id="siSpinner"></span>
+          </button>
+
+          <div class="form-footer">
+            Don't have an account?
+            <button class="switch-link" data-switch="signup">Create one free →</button>
+          </div>
+        </div>
+
+        <!-- ── SIGN UP FORM ── -->
+        <div class="auth-form hidden" id="formSignUp">
+          <div class="form-title">Create your account</div>
+          <div class="form-subtitle">Join DailyPulse — it's free</div>
+
+          <!-- SOCIAL LOGIN -->
+          <div class="social-login">
+            <button class="social-btn-auth google">
+              <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+              Sign up with Google
+            </button>
+            <button class="social-btn-auth apple">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              Sign up with Apple
+            </button>
+          </div>
+
+          <div class="divider"><span>or sign up with email</span></div>
+
+          <div class="form-row">
+            <div class="form-group" id="suFirstGroup">
+              <label for="suFirst">First name</label>
+              <div class="input-wrap">
+                <svg class="input-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input type="text" id="suFirst" placeholder="John" autocomplete="given-name">
+              </div>
+              <span class="field-error" id="suFirstError"></span>
+            </div>
+            <div class="form-group" id="suLastGroup">
+              <label for="suLast">Last name</label>
+              <div class="input-wrap">
+                <svg class="input-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input type="text" id="suLast" placeholder="Doe" autocomplete="family-name">
+              </div>
+              <span class="field-error" id="suLastError"></span>
+            </div>
+          </div>
+
+          <div class="form-group" id="suEmailGroup">
+            <label for="suEmail">Email address</label>
+            <div class="input-wrap">
+              <svg class="input-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+              <input type="email" id="suEmail" placeholder="your@email.com" autocomplete="email">
+            </div>
+            <span class="field-error" id="suEmailError"></span>
+          </div>
+
+          <div class="form-group" id="suPasswordGroup">
+            <label for="suPassword">Password</label>
+            <div class="input-wrap">
+              <svg class="input-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input type="password" id="suPassword" placeholder="Create a password" autocomplete="new-password">
+              <button class="toggle-password" data-target="suPassword" type="button" aria-label="Show password">
+                <svg class="eye-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <span class="field-error" id="suPasswordError"></span>
+            <!-- PASSWORD STRENGTH -->
+            <div class="password-strength" id="passwordStrength">
+              <div class="strength-bars">
+                <div class="strength-bar" id="bar1"></div>
+                <div class="strength-bar" id="bar2"></div>
+                <div class="strength-bar" id="bar3"></div>
+                <div class="strength-bar" id="bar4"></div>
+              </div>
+              <span class="strength-label" id="strengthLabel">Enter a password</span>
+            </div>
+          </div>
+
+          <div class="form-group" id="suConfirmGroup">
+            <label for="suConfirm">Confirm password</label>
+            <div class="input-wrap">
+              <svg class="input-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input type="password" id="suConfirm" placeholder="Repeat your password" autocomplete="new-password">
+              <button class="toggle-password" data-target="suConfirm" type="button" aria-label="Show password">
+                <svg class="eye-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <span class="field-error" id="suConfirmError"></span>
+          </div>
+
+          <div class="form-check">
+            <input type="checkbox" id="agreeTerms">
+            <label for="agreeTerms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+          </div>
+          <span class="field-error" id="agreeError"></span>
+
+          <div class="form-check">
+            <input type="checkbox" id="newsletter" checked>
+            <label for="newsletter">Send me the DailyPulse Morning Briefing</label>
+          </div>
+
+          <button class="btn-submit" id="signUpBtn">
+            <span class="btn-text">Create Account</span>
+            <span class="btn-spinner" id="suSpinner"></span>
+          </button>
+
+          <div class="form-footer">
+            Already have an account?
+            <button class="switch-link" data-switch="signin">Sign in →</button>
+          </div>
+        </div>
+
+        <!-- ── FORGOT PASSWORD FORM ── -->
+        <div class="auth-form hidden" id="formForgot">
+          <button class="back-btn" id="backToSignIn">← Back to sign in</button>
+          <div class="form-title">Reset your password</div>
+          <div class="form-subtitle">Enter your email and we'll send you a reset link.</div>
+
+          <div class="form-group" id="fpEmailGroup">
+            <label for="fpEmail">Email address</label>
+            <div class="input-wrap">
+              <svg class="input-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+              <input type="email" id="fpEmail" placeholder="your@email.com">
+            </div>
+            <span class="field-error" id="fpEmailError"></span>
+          </div>
+
+          <button class="btn-submit" id="resetBtn">
+            <span class="btn-text">Send Reset Link</span>
+            <span class="btn-spinner" id="fpSpinner"></span>
+          </button>
+        </div>
+
+        <!-- ── SUCCESS STATE ── -->
+        <div class="auth-form hidden" id="formSuccess">
+          <div class="success-icon">✓</div>
+          <div class="form-title" id="successTitle">You're signed in!</div>
+          <div class="form-subtitle" id="successSubtitle">Welcome back to DailyPulse. Redirecting you now…</div>
+          <div class="success-progress">
+            <div class="success-progress-bar" id="successBar"></div>
+          </div>
+          <a href="../index.html" class="btn-submit" style="text-align:center;display:block;text-decoration:none;margin-top:12px">Go to Homepage</a>
+        </div>
+
+      </div><!-- /auth-card -->
+    </div><!-- /auth-right -->
+
+  </main>
+
+  <!-- FOOTER MINI -->
+  <footer class="auth-footer">
+    <span>© 2026 DailyPulse Ltd.</span>
+    <span>·</span>
+    <a href="#">Privacy Policy</a>
+    <span>·</span>
+    <a href="#">Terms of Service</a>
+    <span>·</span>
+    <a href="#">Help Centre</a>
+  </footer>
+
+  <script src="../js/login.js"></script>
+</body>
+</html>

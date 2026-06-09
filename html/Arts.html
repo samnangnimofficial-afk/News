@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Arts News | DailyPulse</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'DM Sans',sans-serif;
+    background:#faf7f3;
+    color:#222;
+    overflow-x:hidden;
+    animation:fadePage .8s ease;
+}
+
+@keyframes fadePage{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* HEADER */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(125,76,28,.95);
+    backdrop-filter:blur(10px);
+    padding:18px 40px;
+    box-shadow:0 4px 15px rgba(0,0,0,.1);
+}
+
+.header-inner{
+    max-width:1300px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    text-decoration:none;
+    color:white;
+    font-size:34px;
+    font-family:'Playfair Display',serif;
+    font-weight:900;
+    transition:.3s;
+}
+
+.logo:hover{
+    transform:scale(1.05);
+}
+
+nav{
+    display:flex;
+    gap:25px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+}
+
+nav a:hover{
+    opacity:.8;
+}
+
+/* HERO */
+
+.hero{
+    height:85vh;
+    background:
+    linear-gradient(rgba(0,0,0,.55),
+    rgba(0,0,0,.55)),
+    url('https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=1600');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+}
+
+.hero-content{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    color:white;
+}
+
+.hero-tag{
+    display:inline-block;
+    background:#f59e0b;
+    padding:8px 18px;
+    border-radius:30px;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:72px;
+    font-family:'Playfair Display',serif;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:700px;
+    font-size:20px;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+.home-btn{
+    display:inline-block;
+    background:#f59e0b;
+    color:white;
+    text-decoration:none;
+    padding:14px 24px;
+    border-radius:10px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.home-btn:hover{
+    transform:translateY(-4px);
+}
+
+/* SECTION */
+
+.section{
+    max-width:1300px;
+    margin:80px auto;
+    padding:0 20px;
+}
+
+.section-title{
+    font-size:42px;
+    margin-bottom:30px;
+    font-family:'Playfair Display',serif;
+}
+
+/* FEATURED */
+
+.featured{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:25px;
+}
+
+.feature-card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.35s;
+}
+
+.feature-card:hover{
+    transform:translateY(-8px);
+}
+
+.feature-card img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+}
+
+.feature-content{
+    padding:25px;
+}
+
+.feature-content h2{
+    margin-bottom:12px;
+}
+
+.feature-content p{
+    color:#666;
+    line-height:1.7;
+}
+
+/* NEWS GRID */
+
+.news-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+    transition:.35s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    transition:.6s;
+}
+
+.card:hover img{
+    transform:scale(1.08);
+}
+
+.card-content{
+    padding:20px;
+}
+
+.category{
+    display:inline-block;
+    background:#fef3c7;
+    color:#92400e;
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.card-content h3{
+    margin-bottom:10px;
+}
+
+.card-content p{
+    color:#666;
+    line-height:1.7;
+}
+
+.read-btn{
+    display:inline-block;
+    margin-top:15px;
+    text-decoration:none;
+    color:#92400e;
+    font-weight:700;
+}
+
+/* NEWSLETTER */
+
+.newsletter{
+    background:#7c2d12;
+    color:white;
+    text-align:center;
+    padding:80px 20px;
+}
+
+.newsletter h2{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.newsletter p{
+    margin-bottom:25px;
+}
+
+.newsletter input{
+    padding:14px;
+    width:320px;
+    max-width:90%;
+    border:none;
+    border-radius:8px;
+}
+
+.newsletter button{
+    padding:14px 22px;
+    border:none;
+    border-radius:8px;
+    background:white;
+    color:#7c2d12;
+    font-weight:bold;
+    cursor:pointer;
+    margin-left:8px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#111827;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.hero h1{
+    font-size:48px;
+}
+
+.featured{
+    grid-template-columns:1fr;
+}
+
+nav{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+}
+
+@media(max-width:600px){
+
+.hero{
+    height:70vh;
+}
+
+.hero h1{
+    font-size:36px;
+}
+
+.hero p{
+    font-size:16px;
+}
+
+header{
+    padding:15px;
+}
+
+.header-inner{
+    flex-direction:column;
+    gap:15px;
+}
+
+nav{
+    gap:12px;
+}
+
+.section-title{
+    font-size:32px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<header>
+
+<div class="header-inner">
+
+<a href="../index.html" class="logo">
+DailyPulse
+</a>
+
+<nav>
+<a href="../index.html">Home</a>
+<a href="World.html">World</a>
+<a href="Politics.html">Politics</a>
+<a href="Technology.html">Technology</a>
+<a href="Arts.html">Arts</a>
+</nav>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="hero-tag">
+🎨 Arts & Culture
+</div>
+
+<h1>Celebrating Creativity Around The World</h1>
+
+<p>
+Discover the latest stories from the worlds of art, design, photography,
+music, literature, film, and culture.
+</p>
+
+<a href="../index.html" class="home-btn">
+🏠 Back To Home
+</a>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">
+Featured Stories
+</h2>
+
+<div class="featured">
+
+<div class="feature-card">
+
+<img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=1200">
+
+<div class="feature-content">
+
+<h2>Modern Art Exhibition Draws Global Attention</h2>
+
+<p>
+Thousands of visitors attend an international exhibition showcasing
+innovative contemporary artworks from emerging artists.
+</p>
+
+</div>
+
+</div>
+
+<div class="feature-card">
+
+<img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=1200">
+
+<div class="feature-content">
+
+<h2>Film Festival Celebrates Independent Cinema</h2>
+
+<p>
+Award-winning directors and filmmakers gather to present groundbreaking stories.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">
+Latest Arts News
+</h2>
+
+<div class="news-grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800">
+<div class="card-content">
+<span class="category">Photography</span>
+<h3>Photo Exhibition Explores Urban Life</h3>
+<p>Photographers capture powerful moments from cities around the world.</p>
+<a href="#" class="read-btn">Read More →</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=800">
+<div class="card-content">
+<span class="category">Music</span>
+<h3>Global Music Festival Announces Lineup</h3>
+<p>Top performers and rising stars prepare for the biggest event of the year.</p>
+<a href="#" class="read-btn">Read More →</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800">
+<div class="card-content">
+<span class="category">Cinema</span>
+<h3>Independent Films Gain Worldwide Recognition</h3>
+<p>Critics praise a new wave of storytelling and visual creativity.</p>
+<a href="#" class="read-btn">Read More →</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800">
+<div class="card-content">
+<span class="category">Books</span>
+<h3>Bestselling Authors Release New Works</h3>
+<p>Publishers expect record-breaking sales for highly anticipated novels.</p>
+<a href="#" class="read-btn">Read More →</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=800">
+<div class="card-content">
+<span class="category">Museums</span>
+<h3>Historic Museum Reopens After Renovation</h3>
+<p>Visitors can now experience redesigned galleries and interactive exhibits.</p>
+<a href="#" class="read-btn">Read More →</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800">
+<div class="card-content">
+<span class="category">Design</span>
+<h3>Creative Design Trends Shaping 2026</h3>
+<p>Experts highlight the visual styles influencing modern branding and media.</p>
+<a href="#" class="read-btn">Read More →</a>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section class="newsletter">
+
+<h2>Subscribe To Arts Updates</h2>
+
+<p>
+Get the latest news from the world of arts and culture delivered weekly.
+</p>
+
+<input type="email" placeholder="Enter your email">
+<button>Subscribe</button>
+
+</section>
+
+<footer>
+© 2026 DailyPulse Arts News
+</footer>
+
+</body>
+</html>

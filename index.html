@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DailyPulse – News</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:wght@300;400;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <span id="datetime"></span>
+    <div class="topbar-right">
+      <a href="html/login.html">Sign In</a>
+      <a href="html/login.html">Subscribe</a>
+      <a href="#" class="topbar-hide-sm">Newsletter</a>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">DP</div>
+        DailyPulse
+      </div>
+
+      <!-- HAMBURGER -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="mainNav">
+        <a href="index.html" class="active">Home</a>
+        <a href="html/Category.html?cat=world">World</a>
+        <a href="html/Category.html?cat=politics">Politics</a>
+        <a href="html/Category.html?cat=tech">Tech</a>
+        <a href="html/Category.html?cat=business">Business</a>
+        <a href="html/Category.html?cat=science">Science</a>
+        <a href="html/Category.html?cat=culture">Culture</a>
+        <a href="html/Category.html?cat=sport">Sport</a>
+      </nav>
+
+      <div class="header-search" id="headerSearch">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Search news…" id="searchInput">
+      </div>
+
+      <!-- SEARCH ICON for mobile -->
+      <button class="search-toggle" id="searchToggle" aria-label="Toggle search">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.35-4.35"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- MOBILE SEARCH BAR -->
+    <div class="mobile-search" id="mobileSearch">
+      <div class="mobile-search-inner">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Search news…" id="mobileSearchInput">
+        <button id="mobileSearchClose">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAV DRAWER -->
+  <div class="nav-drawer" id="navDrawer">
+    <div class="nav-drawer-inner">
+      <a href="index.html" class="active">Home</a>
+      <a href="html/World.html">World</a>
+      <a href="html/Politics.html">Politics</a>
+      <a href="html/Technology.html">Technology</a>
+      <a href="html/Business.html">Business</a>
+      <a href="html/Science.html">Science</a>
+      <a href="html/Culture.html">Culture</a>
+      <a href="html/Sport.html">Sport</a>
+      <a href="html/UK.html">UK</a>
+      <div class="nav-drawer-divider"></div>
+      <a href="html/login.html">Sign In</a>
+      <a href="html/login.html">Subscribe</a>
+      <a href="#">Newsletter</a>
+    </div>
+  </div>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-label">Breaking</div>
+    <div class="ticker-overflow">
+      <div class="ticker-track" id="ticker">
+        <span>G7 Summit reaches landmark climate agreement</span>
+        <span>Tech giant announces record quarterly earnings</span>
+        <span>Scientists discover new exoplanet with water signals</span>
+        <span>Central bank holds interest rates for third month</span>
+        <span>Major earthquake strikes Pacific region — no tsunami warning</span>
+        <span>AI regulation bill passes Senate committee</span>
+        <span>International space mission launches successfully</span>
+        <span>Global food prices fall for fourth consecutive month</span>
+        <span>G7 Summit reaches landmark climate agreement</span>
+        <span>Tech giant announces record quarterly earnings</span>
+        <span>Scientists discover new exoplanet with water signals</span>
+        <span>Central bank holds interest rates for third month</span>
+        <span>Major earthquake strikes Pacific region — no tsunami warning</span>
+        <span>AI regulation bill passes Senate committee</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORY BAND -->
+  <div class="cat-band">
+    <div class="cat-band-inner">
+      <a href="index.html"            class="cat-link active">Top Stories</a>
+      <a href="html/World.html"        class="cat-link">World</a>
+      <a href="html/UK.html"           class="cat-link">UK</a>
+      <a href="html/Politics.html"     class="cat-link">Politics</a>
+      <a href="html/Business.html"     class="cat-link">Business</a>
+      <a href="html/Technology.html"   class="cat-link">Technology</a>
+      <a href="html/Science.html"      class="cat-link">Science</a>
+      <a href="html/Health.html"       class="cat-link">Health</a>
+      <a href="html/Environment.html"  class="cat-link">Environment</a>
+      <a href="html/Arts.html"         class="cat-link">Arts</a>
+      <a href="html/Sport.html"        class="cat-link">Sport</a>
+      <a href="html/Travel.html"       class="cat-link">Travel</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="wrapper">
+    <section class="hero-section fade-up">
+      <div class="hero-grid">
+
+        <!-- HERO MAIN — links to Article page -->
+        <a href="html/Article.html?id=hero" class="hero-main">
+          <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900&h=600&fit=crop" alt="Top Story">
+          <div class="hero-main-overlay">
+            <span class="live-badge"><span class="live-dot"></span>Live</span>
+            <div style="height:8px"></div>
+            <div class="story-tag">World</div>
+            <h1 class="hero-main-title">G7 Leaders Agree on Historic Climate Funding Package at Summit</h1>
+            <p class="hero-main-sub">World leaders commit $500 billion to green energy transition, marking the most ambitious climate deal in a decade</p>
+            <div class="hero-meta">
+              <span>By Sarah Mitchell</span>
+              <span>2 hours ago</span>
+              <span class="reading-chip">5 min read</span>
+            </div>
+          </div>
+        </a>
+
+        <div class="hero-side">
+          <a href="html/Article.html?id=ai-regulation" class="hero-card">
+            <div class="hero-card-img">
+              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=300&h=200&fit=crop" alt="">
+            </div>
+            <div class="hero-card-body">
+              <div class="story-tag" style="font-size:9px;padding:2px 6px;margin-bottom:6px">Tech</div>
+              <div class="hero-card-title">AI Regulation Bill Passes Senate Committee Vote</div>
+              <div class="hero-card-meta">1 hour ago · 4 min read</div>
+            </div>
+          </a>
+
+          <a href="html/Article.html?id=markets" class="hero-card">
+            <div class="hero-card-img">
+              <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=300&h=200&fit=crop" alt="">
+            </div>
+            <div class="hero-card-body">
+              <div class="story-tag" style="font-size:9px;padding:2px 6px;margin-bottom:6px">Business</div>
+              <div class="hero-card-title">Markets Rally as Fed Signals Rate Pause Through Q3</div>
+              <div class="hero-card-meta">3 hours ago · 3 min read</div>
+            </div>
+          </a>
+
+          <a href="html/Article.html?id=exoplanet" class="hero-card">
+            <div class="hero-card-img">
+              <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=300&h=200&fit=crop" alt="">
+            </div>
+            <div class="hero-card-body">
+              <div class="story-tag" style="font-size:9px;padding:2px 6px;margin-bottom:6px">Science</div>
+              <div class="hero-card-title">New Exoplanet Shows Strongest Signs of Liquid Water Yet</div>
+              <div class="hero-card-meta">4 hours ago · 6 min read</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="wrapper">
+    <div class="content-row">
+
+      <!-- LEFT COL -->
+      <div class="main-col">
+
+        <!-- Latest News -->
+        <div class="fade-up">
+          <div class="section-header">
+            <div class="section-title">Latest News</div>
+            <a href="html/Category.html" class="section-more">All stories →</a>
+          </div>
+          <div class="article-grid-3">
+
+            <a href="html/Article.html?id=pm-vote" class="article-card">
+              <div class="article-card-img">
+                <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=500&h=300&fit=crop" alt="">
+              </div>
+              <div class="article-card-body">
+                <div class="article-card-category">Politics</div>
+                <div class="article-card-title">Prime Minister Faces Confidence Vote After Budget Fallout</div>
+                <div class="article-card-desc">Opposition parties united to call for emergency debate as economy data worsens.</div>
+                <div class="article-card-meta"><span>5h ago</span><span class="reading-chip">4 min</span></div>
+              </div>
+            </a>
+
+            <a href="html/Article.html?id=antibiotic" class="article-card">
+              <div class="article-card-img">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=500&h=300&fit=crop" alt="">
+              </div>
+              <div class="article-card-body">
+                <div class="article-card-category">Health</div>
+                <div class="article-card-title">WHO Warns of Antibiotic Resistance Reaching Critical Levels</div>
+                <div class="article-card-desc">New report says resistant infections now kill more than HIV and malaria combined.</div>
+                <div class="article-card-meta"><span>6h ago</span><span class="reading-chip">5 min</span></div>
+              </div>
+            </a>
+
+            <a href="html/Article.html?id=ai-hospital" class="article-card">
+              <div class="article-card-img" style="position:relative">
+                <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=500&h=300&fit=crop" alt="">
+                <div class="video-badge">▶ Video</div>
+              </div>
+              <div class="article-card-body">
+                <div class="article-card-category">Technology</div>
+                <div class="article-card-title">Inside the World's First AI-Designed Hospital</div>
+                <div class="article-card-desc">Architects worked with machine learning to optimise patient flow and natural light.</div>
+                <div class="article-card-meta"><span>7h ago</span><span class="reading-chip">3 min</span></div>
+              </div>
+            </a>
+
+          </div>
+        </div>
+
+        <!-- Features & Analysis -->
+        <div class="fade-up">
+          <div class="section-header">
+            <div class="section-title">Features &amp; Analysis</div>
+            <a href="html/Category.html" class="section-more">More analysis →</a>
+          </div>
+          <div class="article-grid-2">
+
+            <a href="html/Article.html?id=food-system" class="featured-card">
+              <img src="https://images.unsplash.com/photo-1569163139394-de4e4f43e4e3?w=700&h=500&fit=crop" alt="">
+              <div class="featured-overlay">
+                <div class="story-tag" style="margin-bottom:8px">In Depth</div>
+                <div class="article-card-title">The Hidden Cost of the Global Food System</div>
+                <div class="article-card-desc">A year-long investigation into how subsidies distort markets and drive hunger.</div>
+                <div class="article-card-meta"><span>Emma Clarke</span><span>Yesterday</span></div>
+              </div>
+            </a>
+
+            <a href="html/Article.html?id=women-tech" class="featured-card">
+              <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=700&h=500&fit=crop" alt="">
+              <div class="featured-overlay">
+                <div class="story-tag" style="margin-bottom:8px">Analysis</div>
+                <div class="article-card-title">Why Women in Tech Are Still Leaving at Alarming Rates</div>
+                <div class="article-card-desc">New data reveals structural barriers persist despite industry pledges.</div>
+                <div class="article-card-meta"><span>Dr. Priya Sharma</span><span>2 days ago</span></div>
+              </div>
+            </a>
+
+          </div>
+        </div>
+
+        <!-- World -->
+        <div class="fade-up">
+          <div class="section-header">
+            <div class="section-title">World</div>
+            <a href="html/Category.html?cat=world" class="section-more">All world →</a>
+          </div>
+          <div class="article-grid-3">
+
+            <a href="html/Article.html?id=taiwan" class="article-card">
+              <div class="article-card-img">
+                <img src="https://images.unsplash.com/photo-1607453998774-d533f65dac99?w=500&h=300&fit=crop" alt="">
+              </div>
+              <div class="article-card-body">
+                <div class="article-card-category">Asia Pacific</div>
+                <div class="article-card-title">Taiwan Strait Tensions Rise After Naval Exercises</div>
+                <div class="article-card-meta"><span>8h ago</span><span class="reading-chip">5 min</span></div>
+              </div>
+            </a>
+
+            <a href="html/Article.html?id=peace-talks" class="article-card">
+              <div class="article-card-img">
+                <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=500&h=300&fit=crop" alt="">
+              </div>
+              <div class="article-card-body">
+                <div class="article-card-category">Middle East</div>
+                <div class="article-card-title">Peace Talks Resume in Geneva With New Framework</div>
+                <div class="article-card-meta"><span>9h ago</span><span class="reading-chip">4 min</span></div>
+              </div>
+            </a>
+
+            <a href="html/Article.html?id=kenya-solar" class="article-card">
+              <div class="article-card-img">
+                <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?w=500&h=300&fit=crop" alt="">
+              </div>
+              <div class="article-card-body">
+                <div class="article-card-category">Africa</div>
+                <div class="article-card-title">Solar Revolution Powers Rural Kenya's Economic Boom</div>
+                <div class="article-card-meta"><span>10h ago</span><span class="reading-chip">6 min</span></div>
+              </div>
+            </a>
+
+          </div>
+        </div>
+
+        <!-- Science & Environment -->
+        <div class="fade-up">
+          <div class="section-header">
+            <div class="section-title">Science &amp; Environment</div>
+            <a href="html/Category.html?cat=science" class="section-more">More →</a>
+          </div>
+          <div class="article-grid-2">
+
+            <a href="html/Article.html?id=amazon" class="article-card horiz">
+              <div class="article-card-img horiz-img">
+                <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=300&h=250&fit=crop" alt="">
+              </div>
+              <div class="article-card-body">
+                <div class="article-card-category">Environment</div>
+                <div class="article-card-title">Amazon Deforestation Hits Five-Year Low</div>
+                <div class="article-card-desc">Satellite data shows conservation efforts are finally working.</div>
+                <div class="article-card-meta"><span>11h ago</span></div>
+              </div>
+            </a>
+
+            <a href="html/Article.html?id=gene-therapy" class="article-card horiz">
+              <div class="article-card-img horiz-img">
+                <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=300&h=250&fit=crop" alt="">
+              </div>
+              <div class="article-card-body">
+                <div class="article-card-category">Science</div>
+                <div class="article-card-title">Gene Therapy Trial Reverses Type 1 Diabetes in 12 Patients</div>
+                <div class="article-card-desc">Early trial results described as "extraordinary" by researchers.</div>
+                <div class="article-card-meta"><span>12h ago</span></div>
+              </div>
+            </a>
+
+          </div>
+        </div>
+
+      </div><!-- /main-col -->
+
+      <!-- SIDEBAR -->
+      <aside class="side-col">
+
+        <div class="sidebar-widget fade-up">
+          <div class="weather-widget">
+            <div class="weather-icon">⛅</div>
+            <div class="weather-city">Phnom Penh, KH</div>
+            <div class="weather-temp">32°</div>
+            <div class="weather-desc">Partly cloudy · Feels like 36°</div>
+            <div class="weather-row">
+              <span>Humidity 78%</span>
+              <span>Wind 14 km/h</span>
+              <span>UV High</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-widget fade-up">
+          <div class="widget-title">Most Read</div>
+          <div id="most-read">
+            <a href="html/Article.html?id=hero"         class="most-read-item"><div class="most-read-rank">1</div><div class="most-read-title">The five biggest questions from the G7 climate summit deal</div></a>
+            <a href="html/Article.html?id=ai-hospital"  class="most-read-item"><div class="most-read-rank">2</div><div class="most-read-title">How AI is rewriting the rules of journalism — and what we lose</div></a>
+            <a href="html/Article.html?id=antibiotic"   class="most-read-item"><div class="most-read-rank">3</div><div class="most-read-title">Antibiotic resistance: what you need to know to protect yourself</div></a>
+            <a href="html/Article.html?id=gene-therapy" class="most-read-item"><div class="most-read-rank">4</div><div class="most-read-title">Gene therapy reverses diabetes — what this means for 500 million people</div></a>
+            <a href="html/Article.html?id=markets"      class="most-read-item"><div class="most-read-rank">5</div><div class="most-read-title">Markets at record high as Fed signals steady rates for rest of year</div></a>
+          </div>
+        </div>
+
+        <div class="sidebar-widget fade-up">
+          <div class="newsletter-widget">
+            <h3>Morning Briefing</h3>
+            <p>The day's biggest stories delivered to your inbox by 7am.</p>
+            <input class="newsletter-input" type="email" placeholder="your@email.com" id="emailInput">
+            <button class="btn-red" id="subscribeBtn">Subscribe Free</button>
+          </div>
+        </div>
+
+        <div class="sidebar-widget fade-up">
+          <div class="ad-placeholder">Advertisement</div>
+        </div>
+
+        <div class="sidebar-widget fade-up">
+          <div class="widget-title">Sport</div>
+          <a href="html/Article.html?id=champions-league" class="list-article">
+            <div class="list-article-num">1</div>
+            <div class="list-article-body"><div class="list-article-title">Champions League Final Preview: Both Sides Hungry for Glory</div><div class="list-article-meta">Sport · 3h ago</div></div>
+            <div class="list-article-img"><img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=100&h=80&fit=crop" alt=""></div>
+          </a>
+          <a href="html/Article.html?id=wimbledon" class="list-article">
+            <div class="list-article-num">2</div>
+            <div class="list-article-body"><div class="list-article-title">Wimbledon Wildcard Shocks World No.1 in Straight Sets</div><div class="list-article-meta">Sport · 5h ago</div></div>
+            <div class="list-article-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=100&h=80&fit=crop" alt=""></div>
+          </a>
+          <a href="html/Article.html?id=olympics" class="list-article">
+            <div class="list-article-num">3</div>
+            <div class="list-article-body"><div class="list-article-title">Olympic Qualifier Results: Team Selection Drama Unfolds</div><div class="list-article-meta">Sport · 7h ago</div></div>
+            <div class="list-article-img"><img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=100&h=80&fit=crop" alt=""></div>
+          </a>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+
+  <!-- BACK TO TOP -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="footer-logo">DailyPulse</div>
+        <div class="footer-tagline">Independent journalism that informs, challenges, and connects the world since 1995.</div>
+        <div class="footer-socials">
+          <div class="social-btn">𝕏</div>
+          <div class="social-btn">f</div>
+          <div class="social-btn">in</div>
+          <div class="social-btn">▶</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>News</h4>
+        <a href="index.html">Home</a>
+        <a href="html/Category.html?cat=world">World</a>
+        <a href="html/UK.html">UK</a>
+        <a href="html/Category.html?cat=politics">Politics</a>
+        <a href="html/Category.html?cat=business">Business</a>
+        <a href="html/Category.html?cat=science">Science</a>
+      </div>
+      <div class="footer-col">
+        <h4>Features</h4>
+        <a href="html/Category.html">Analysis</a>
+        <a href="html/Category.html">Investigations</a>
+        <a href="#">Podcasts</a>
+        <a href="#">Video</a>
+        <a href="#">Newsletters</a>
+        <a href="#">Live Blog</a>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <a href="#">About Us</a>
+        <a href="#">Editorial Standards</a>
+        <a href="#">Corrections</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookie Settings</a>
+        <a href="#">Advertise</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DailyPulse Ltd. All rights reserved.</span>
+      <span class="footer-bottom-links">Terms · Privacy · Cookies · Accessibility</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
